@@ -1,0 +1,53 @@
+name: kaggle-run
+# Se déclenche quand Claude dépose une demande dans runs/*.json
+on:
+  push:
+    paths: ['runs/*.json']
+  workflow_dispatch:
+    inputs:
+      run_file: {description: 'chemin du fichier runs/*.json', required: true}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: navi1492
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Trouver la demande
+        id: req
+        run: |
+          if [ -n "${{ github.event.inputs.run_file }}" ]; then F="${{ github.event.inputs.run_file }}";
+          else F=$(git diff --name-only HEAD~1 HEAD -- 'runs/*.json' | tail -1); fi
+          echo "file=$F" >> $GITHUB_OUTPUT; cat "$F"
+      - run: pip install -q --upgrade kaggle
+      - name: Préparer et envoyer le notebook
+        id: push
+        run: |
+          python3 .github/scripts/prepare.py "${{ steps.req.outputs.file }}" /tmp/k
+          cat /tmp/k/kernel-metadata.json
+          kaggle kernels push -p /tmp/k
+          echo "slug=$(python3 -c "import json;print(json.load(open('/tmp/k/kernel-metadata.json'))['id'])")" >> $GITHUB_OUTPUT
+      - name: Attendre la fin (vérifie toutes les 5 min)
+        run: |
+          for i in $(seq 1 68); do
+            sleep 300
+            S=$(kaggle kernels status "${{ steps.push.outputs.slug }}" 2>&1 || true); echo "$(date +%H:%M) $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break
+          done
+      - name: Récupérer les résultats
+        if: always()
+        run: |
+          mkdir -p out && kaggle kernels output "${{ steps.push.outputs.slug }}" -p out || true
+          ls -la out
+      - name: Publier les résultats (release)
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          TAG="run-$(basename '${{ steps.req.outputs.file }}' .json)-$(date +%Y%m%d%H%M)"
+          FILES=$(ls out/*.zip out/*.log 2>/dev/null || true)
+          gh release create "$TAG" $FILES --title "$TAG" --notes "Résultats Kaggle pour ${{ steps.req.outputs.file }}" || true
