@@ -1,0 +1,32 @@
+name: kaggle-suivi
+# 2) Toutes les 30 min : vérifie les lancements en cours ; s'ils sont finis, publie les résultats (release)
+on:
+  schedule: [{cron: '*/30 * * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  suivi:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: navi1492
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --upgrade kaggle
+      - name: Vérifier
+        run: |
+          shopt -s nullglob; changed=0
+          for f in runs/en_cours/*.json; do
+            SLUG=$(python3 -c "import json;print(json.load(open('$f'))['slug'])")
+            S=$(kaggle kernels status "$SLUG" 2>&1 || true); echo "$f : $S"
+            if echo "$S" | grep -qiE 'complete|error|cancel'; then
+              rm -rf out && mkdir out && kaggle kernels output "$SLUG" -p out || true
+              ETAT=$(echo "$S" | grep -oiE 'complete|error|cancel' | head -1)
+              TAG="res-$(basename $f .json)-$(date +%Y%m%d%H%M)"
+              gh release create "$TAG" $(ls out/*.zip out/*.log 2>/dev/null) --title "$TAG ($ETAT)" --notes "$S" || true
+              mkdir -p runs/fini && git mv "$f" runs/fini/ && changed=1
+            fi
+          done
+          if [ $changed = 1 ]; then git config user.name "robot-louloup"; git config user.email "robot@users.noreply.github.com"; git commit -m "Résultats publiés" && git push; fi
