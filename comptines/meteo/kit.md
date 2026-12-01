@@ -4,7 +4,7 @@ Production : samedi 26 décembre. Publication : du jeudi 31 décembre au mercred
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en météorologue, le(s) décor(s), les 8 personnages.
-2. **Suno** : coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
+2. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
 4. **Déposer** (navigateur, pas l'appli GitHub) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/meteo/depot
    Noms : `louloup.png`, `1_soleil.png`, `2_nuage.png`, `3_pluie.png`, `4_eclair.png`, `5_tonnerre.png`, `6_vent.png`, `7_flocon.png`, `8_arc_en_ciel.png`, `decor_chanson.png` + `decor_quiz.png` + `decor_ombres.png`, `chanson.mp3`, `voix_off.mp3` → bouton vert « Commit changes ».
@@ -14,6 +14,8 @@ Production : samedi 26 décembre. Publication : du jeudi 31 décembre au mercred
 ---
 
 ## 1. Suno
+
+⚠️ **Avant de générer** : dans Suno, touche **Persona** et choisis **« Voix de Louloup »**. Sans elle, la voix change.
 
 Titre
 ```

@@ -4,7 +4,7 @@ Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 déce
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en chef d'orchestre, le(s) décor(s), les 8 personnages.
-2. **Suno** : coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
+2. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
 4. **Déposer** (navigateur, pas l'appli GitHub) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/orchestre/depot
    Noms : `louloup.png`, `1_tambour.png`, `2_trompette.png`, `3_triangle.png`, `4_violon.png`, `5_maracas.png`, `6_piano.png`, `7_xylophone.png`, `8_guitare.png`, `decor_chanson.png` + `decor_quiz.png` + `decor_ombres.png`, `chanson.mp3`, `voix_off.mp3` → bouton vert « Commit changes ».
@@ -14,6 +14,8 @@ Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 déce
 ---
 
 ## 1. Suno
+
+⚠️ **Avant de générer** : dans Suno, touche **Persona** et choisis **« Voix de Louloup »**. Sans elle, la voix change.
 
 Titre
 ```

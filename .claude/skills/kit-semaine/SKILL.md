@@ -23,7 +23,7 @@ Structure ~2 min 20, en français simple pour 2-6 ans :
 - Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, cri, action (le quiz en dépend).
 
 ## 3. Style Suno
-Une ligne, < 200 caractères, avec : genre adapté au thème, « children's song, joyful, catchy, clear male voice, 110-120 bpm, French lyrics, instrumental outro ». Voix : « Voix de Louloup » (persona Suno d'Ivan). Titre : « <Thème> avec Louloup ».
+Une ligne, < 200 caractères, avec : genre adapté au thème, « children's song, joyful, catchy, clear male voice, 110-120 bpm, French lyrics, instrumental outro ». Voix : **toujours rappeler à Ivan de choisir la persona Suno « Voix de Louloup »** (en tête de la section Suno du kit ET dans la liste des tâches), sinon la voix change et il perd des crédits. Titre : « <Thème> avec Louloup ».
 
 ## 4. Textes pour les images (outil d'Ivan, avec l'image de référence de Louloup)
 - **Louloup de la semaine** : même loup (référence), tenue du thème, pose neutre debout de face, bras le long du corps, vu en entier, **fond vert uni (#00FF00)**, sans ombre, sans texte, 16:9.

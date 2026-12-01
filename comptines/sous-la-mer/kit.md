@@ -3,7 +3,7 @@
 Production : samedi 5 décembre. Publication : du jeudi 10 au mercredi 16 décembre.
 
 ## Tes tâches (dans l'ordre)
-1. **Suno** : coller les paroles, le style et le titre → choisir la meilleure version → télécharger le MP3.
+1. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller les paroles, le style et le titre → choisir la meilleure version → télécharger le MP3.
 2. **Images** (avec l'image de référence de Louloup) : Louloup plongeur, le décor, les 8 personnages (un texte par image).
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
 4. **Déposer sur GitHub** : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/sous-la-mer/depot
@@ -13,6 +13,8 @@ Production : samedi 5 décembre. Publication : du jeudi 10 au mercredi 16 décem
 ---
 
 ## 1. Suno
+
+⚠️ **Avant de générer** : dans Suno, touche **Persona** et choisis **« Voix de Louloup »**. Sans elle, la voix change.
 
 Titre
 ```

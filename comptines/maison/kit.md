@@ -4,7 +4,7 @@ Production : samedi 9 janvier. Publication : du jeudi 14 au mercredi 20 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en pyjama, le(s) décor(s), les 8 personnages.
-2. **Suno** : coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
+2. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
 4. **Déposer** (navigateur, pas l'appli GitHub) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/maison/depot
    Noms : `louloup.png`, `1_reveil.png`, `2_aspirateur.png`, `3_bouilloire.png`, `4_robinet.png`, `5_machine_a_laver.png`, `6_porte.png`, `7_telephone.png`, `8_lit.png`, `decor_chanson.png` + `decor_quiz.png` + `decor_ombres.png`, `chanson.mp3`, `voix_off.mp3` → bouton vert « Commit changes ».
@@ -14,6 +14,8 @@ Production : samedi 9 janvier. Publication : du jeudi 14 au mercredi 20 janvier.
 ---
 
 ## 1. Suno
+
+⚠️ **Avant de générer** : dans Suno, touche **Persona** et choisis **« Voix de Louloup »**. Sans elle, la voix change.
 
 Titre
 ```

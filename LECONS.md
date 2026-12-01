@@ -8,6 +8,9 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
 - Maquette avant tout nouvel écran.
 
+## Suno
+- **Toujours la persona Suno « Voix de Louloup »** (la voix des premières comptines). Le kit doit le rappeler en gros avant de générer, sinon la voix change et Ivan gaspille ses crédits.
+
 ## Les images d'Ivan
 - **Personnages / animaux générés sur fond vert uni** (fond magenta si le personnage est vert). Le décor est une image séparée sans personnage. Sinon le détourage est sale (morceaux de sol, petites planètes, contours en escalier).
 - Louloup de la semaine : sur fond vert, pose neutre (sert à l'habillage Kaggle).
@@ -78,3 +81,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-11-30 : Quiz V1 refusé (coupes visibles, lèvres décalées) → V2 validée (clips entiers, synchro par clip).
 - 2026-12-01 : Jeu « Qui se cache ? » et Shorts validés ; personnages sur fond vert à l'avenir ; ordre de publication et format des textes décidés ; couleurs/poses différentes pour les miniatures des Shorts.
 - 2026-12-01 : Ivan peut envoyer une planche de plusieurs choix et dire lequel garder → l'agent recadre le choix (fond vert complété en 16:9) et garde la planche dans `depot/originaux/`.
+- 2026-12-01 : Sous la mer, chanson Suno générée avec la mauvaise voix (le kit ne rappelait pas la persona « Voix de Louloup ») → rappel ajouté dans tous les kits.
