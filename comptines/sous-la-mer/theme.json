@@ -1,5 +1,17 @@
-{"theme": "sous-la-mer", "titre": "Sous la mer avec Louloup", "dossier_pc": "Louloup sous la mer",
- "personnages": ["1_poisson_clown", "2_pieuvre", "3_baleine", "4_crabe", "5_tortue", "6_meduse", "7_etoile_de_mer", "8_dauphin"],
+{
+ "theme": "sous-la-mer",
+ "titre": "Sous la mer avec Louloup",
+ "dossier_pc": "Louloup sous la mer",
+ "personnages": [
+  "1_poisson_clown",
+  "2_pieuvre",
+  "3_baleine",
+  "4_crabe",
+  "5_tortue",
+  "6_meduse",
+  "7_etoile_de_mer",
+  "8_dauphin"
+ ],
  "suivant": "l'atelier du Père Noël",
  "actions": {
   "1_poisson_clown": "The cute orange clownfish swims happily in place, wiggling its fins and tail, it blows small bubbles, smiles and blinks.",
@@ -12,14 +24,96 @@
   "8_dauphin": "The playful dolphin bobs and wiggles happily, nodding its head as if laughing, it smiles and blinks."
  },
  "quiz": [
-  ["Comment est le poisson-clown ?", ["joyeux", "endormi"], "mot", "1_poisson_clown", 0],
-  ["Qui fait « Sploutch sploutch » ?", ["4_crabe", "2_pieuvre"], "img", null, 1],
-  ["Que fait la baleine ?", ["elle chante", "elle marche de côté"], "mot", "3_baleine", 0],
-  ["Qui fait « Clic clac clic » ?", ["4_crabe", "5_tortue"], "img", null, 0],
-  ["Comment est la tortue ?", ["pressée", "tranquille"], "mot", "5_tortue", 1],
-  ["Que fait la méduse ?", ["elle danse", "elle saute"], "mot", "6_meduse", 0],
-  ["Comment est l'étoile de mer ?", ["géante", "câline"], "mot", "7_etoile_de_mer", 1],
-  ["Qui fait « Hi hi hi » ?", ["8_dauphin", "3_baleine"], "img", null, 0]
+  [
+   "Comment est le poisson-clown ?",
+   [
+    "joyeux",
+    "endormi"
+   ],
+   "mot",
+   "1_poisson_clown",
+   0
+  ],
+  [
+   "Qui fait « Sploutch sploutch » ?",
+   [
+    "4_crabe",
+    "2_pieuvre"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait la baleine ?",
+   [
+    "elle chante",
+    "elle marche de côté"
+   ],
+   "mot",
+   "3_baleine",
+   0
+  ],
+  [
+   "Qui fait « Clic clac clic » ?",
+   [
+    "4_crabe",
+    "5_tortue"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est la tortue ?",
+   [
+    "pressée",
+    "tranquille"
+   ],
+   "mot",
+   "5_tortue",
+   1
+  ],
+  [
+   "Que fait la méduse ?",
+   [
+    "elle danse",
+    "elle saute"
+   ],
+   "mot",
+   "6_meduse",
+   0
+  ],
+  [
+   "Comment est l'étoile de mer ?",
+   [
+    "géante",
+    "câline"
+   ],
+   "mot",
+   "7_etoile_de_mer",
+   1
+  ],
+  [
+   "Qui fait « Hi hi hi » ?",
+   [
+    "8_dauphin",
+    "3_baleine"
+   ],
+   "img",
+   null,
+   0
+  ]
  ],
- "ombres_ordre": ["4_crabe", "3_baleine", "1_poisson_clown", "2_pieuvre", "7_etoile_de_mer", "5_tortue", "6_meduse", "8_dauphin"]
+ "ombres_ordre": [
+  "4_crabe",
+  "3_baleine",
+  "1_poisson_clown",
+  "2_pieuvre",
+  "7_etoile_de_mer",
+  "5_tortue",
+  "6_meduse",
+  "8_dauphin"
+ ],
+ "tenue_en": "a blue and yellow scuba diving wetsuit, a diving mask pushed up on his forehead, a small yellow oxygen tank on his back, blue flippers and black glasses"
 }

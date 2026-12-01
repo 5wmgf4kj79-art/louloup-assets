@@ -1,0 +1,10 @@
+{
+ "notebook": "notebooks/louloup_semaine.ipynb",
+ "slug": "louloup-test-semaine",
+ "title": "louloup-test-semaine",
+ "params": {
+  "COMPTINE": "test-robot",
+  "FAIRE_LOULOUP": false,
+  "FAIRE_PERSOS": true
+ }
+}

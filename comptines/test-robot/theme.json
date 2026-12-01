@@ -1,0 +1,10 @@
+{
+ "theme": "test-robot",
+ "personnages": [
+  "1_fusee"
+ ],
+ "actions": {
+  "1_fusee": "The cute cartoon rocket gently wobbles in place, its orange flame and puffs of smoke flicker and swirl, its happy face smiles and blinks, the stars twinkle softly."
+ },
+ "tenue_en": "test"
+}
