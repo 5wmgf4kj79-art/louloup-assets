@@ -84,3 +84,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-01 : Ivan peut envoyer une planche de plusieurs choix et dire lequel garder → l'agent recadre le choix (fond vert complété en 16:9) et garde la planche dans `depot/originaux/`.
 - 2026-12-01 : Sous la mer, chanson Suno générée avec la mauvaise voix (le kit ne rappelait pas la persona « Voix de Louloup ») → rappel ajouté dans tous les kits.
 - 2026-12-01 : style Suno de Sous la mer refusé (« trop enfant, du réchauffé ») → styles modernes différents pour tous les kits (sous la mer = pop-punk rock 2000).
+- 2026-12-01 : le fichier .m4a de Suno contient les paroles minutées (piste sous-titres) → extraites dans `paroles_suno.srt`, utile pour le montage.
