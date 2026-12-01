@@ -1,0 +1,78 @@
+# Leçons apprises (mémoire de l'agent)
+
+Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle » et « Dans l'espace » (répétition générale du 29 nov. au 1er déc. 2026). **Ces règles priment sur tes idées.** Ajoute les nouvelles en bas (Journal) et remonte les règles durables dans la bonne section.
+
+## Ce qu'Ivan aime / déteste (général)
+- Il veut un travail soigné : « ne bâcle pas ». Vérifie toi-même avant d'envoyer.
+- Mouvements de Louloup **fluides**. Il déteste : les allers-retours (« robotique »), les saccades, les images figées, la synchro syllabe par syllabe, les coupes trop nombreuses, les coupes visibles sur Louloup.
+- Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
+- Maquette avant tout nouvel écran.
+
+## Les images d'Ivan
+- **Personnages / animaux générés sur fond vert uni** (fond magenta si le personnage est vert). Le décor est une image séparée sans personnage. Sinon le détourage est sale (morceaux de sol, petites planètes, contours en escalier).
+- Louloup de la semaine : sur fond vert, pose neutre (sert à l'habillage Kaggle).
+
+## Clips de Louloup (habillage Kaggle, 7 clips)
+- Clips : `1_attente_coucou`, `2_montre`, `3_reflechit_pouce`, `4_applaudit_saute`, `5_chante`, `6_danse_marche`, `7_parle_ecoute`. 640×368, fond vert, 121 images à 24 i/s.
+- Tous commencent ET finissent sur la même pose neutre → enchaîner des clips **entiers** = aucune coupe visible. Utiliser les images 2 à 118 (l'image 0 est plus claire). Fondu de 3 images au raccord.
+- **Toujours jouer vers l'avant.** Jamais d'aller-retour, jamais de changement de sens ou de vitesse brusque. Vitesse entre 0,75× et 1,7×, fondu entre images voisines pour les positions non entières.
+- Bouche qui bouge : `5_chante` images 14→90, `7_parle_ecoute` 33→90 (fermée vers 50→66). Les autres clips ont la bouche fermée ou figée.
+- Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
+- Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
+
+## Chanson seule (validée en V5)
+- Carton titre (décor flou + titre jaune qui rebondit) jusqu'à la 1re parole.
+- Louloup sur le décor (échelle 0,82 du cadre 640×368 → 1574×905, centré, remonté de 130 px).
+- Une coupe à chaque phrase chantée, en alternant `5_chante` (départ image 14) et `7_parle_ecoute` (départ 30) : chaque plan démarre bouche qui bouge.
+- **Changement de plan à chaque coupe** : large (1,0), moyen (×1,3 centré sur le corps), gros plan (×1,8 sur la tête, rare : ~3 fois). Jamais 2 fois le même cadrage de suite. Zoom lent +5 % pendant chaque plan.
+- Couplets : chaque personnage en plein écran (animation Kaggle en boucle parfaite). Pont : alternance rapide.
+- La phrase qui annonce le quiz est retirée : fondu 0,25 s vers la fin instrumentale, défilé des 8 personnages (1,2 s chacun), Louloup applaudit + titre.
+- Paroles : sous-titres ASS brûlés, Fredoka 78, blanc, contour #1B3A6B 7 px, en bas. Petit titre jaune #FFD23F en haut à droite.
+- Script : `outils/montage/render_chanson.py`.
+
+## Chanson + quiz (validée en V2)
+- La chanson (avec la phrase du quiz), fondu 1 s vers le quiz. Louloup ne parle qu'après.
+- Écran : décor flouté et assombri, question jaune en haut, Louloup **en miroir** en bas à gauche (tourné vers les réponses), cartes images ou cartes mots blanches, rond blanc du compte à rebours (chiffre rouge). Réponse : bonne en vert avec coche, mauvaise assombrie.
+- 8 questions qui alternent adjectif / cri / action ; 2 choix ; la bonne réponse change de côté.
+- **Synchro labiale par clip** : pour chaque phrase de voix off, la zone où la bouche bouge dure exactement la phrase (vitesse ajustée), la voix démarre pile au début de la zone. La timeline s'adapte aux clips, pas l'inverse.
+- Question = `7_parle_ecoute` (main à l'oreille) → compte à rebours **7 s** (tic chaque seconde) : `2_montre` puis `3_reflechit_pouce` 2→70 pour que **le pouce se lève pile au ding** → 70→118 → réponse avec `5_chante`.
+- Fin : « Bravo… » + annonce du thème suivant (chante + parle), puis `4_applaudit_saute` + « Bravo ! À bientôt ! ».
+- Musique de fond : fin instrumentale de la chanson en boucle à 0,22.
+- Scripts : `render_quiz.py` (moteur) + `render_quiz2.py` (plan de Louloup) + `plan_lou.py`.
+
+## Jeu « Qui se cache ? » (validé)
+- Rond de lumière au centre-droite, ombre bleu nuit (#1B2450) du personnage qui bouge un peu, compte à rebours **5 s**, ding, l'ombre se colore avec un petit rebond + nom en jaune. Fin : les 8 personnages qui flottent + « Bravo ! À bientôt ! ». Louloup = même méthode que le quiz.
+- Script : `render_ombres.py`.
+
+## Shorts (validés)
+- 1080×1920, ~36-41 s, 2 questions (ou 2 ombres) chacun, compte à rebours 5 s, Louloup face caméra en bas (pas de miroir).
+- Quiz : « Le quiz de Louloup » en haut ; accroche « C'est l'heure du quiz ! Ouvre grand tes oreilles ! » (couper « Alors maintenant ») ; questions sans numéro (couper « Et la dernière question ») ; fin « À très bientôt ! » + applaudit.
+- Ombres : « Qui se cache ? » + rond de lumière ; accroche du jeu ; fin « À très bientôt avec Loulou ! ».
+- Scripts : `render_shorts.py`, `render_shorts_ombres.py`.
+
+## Miniatures (validées)
+- Longues 1280×720 : fond en rayons, Louloup détouré avec contour blanc, personnages ou cartes, gros titre jaune contour bleu.
+- Shorts 1080×1920 : **les 2 Shorts d'un même jour ont des couleurs différentes**, **chaque miniature a une pose de Louloup différente**.
+- Script : `miniatures.py`.
+
+## Ordre de publication (fixe, toutes les semaines)
+J1 Chanson seule · J2 Short quiz 1 + Short ombres 1 · J3 Chanson + quiz · J4 Shorts 2 · J5 Jeu « Qui se cache ? » · J6 Shorts 3 · J7 Shorts 4. Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
+Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz_1.mp4`, `J2_Short_ombres_1.mp4`… et miniatures `J1_Chanson_seule.jpg`, etc.
+
+## Textes YouTube
+- Un seul fichier `TEXTES_YOUTUBE.md`, dans l'ordre J1 → J7. Pour chaque vidéo : nom du fichier, puis **Titre** (une ligne) et **Description**, chacun dans son propre bloc de code séparé (Ivan copie d'un double/triple clic). Pas d'explication collée au texte.
+- Titre avec émoji. Description chaleureuse pour les parents (ce que l'enfant apprend, les personnages), jamais d'appel à commenter, chapitres pour les vidéos longues à questions, `#Shorts` pour les Shorts. Vidéos « conçues pour les enfants ».
+
+## Technique (pièges déjà rencontrés)
+- Whisper : `faster-whisper` modèle `small`, passer l'audio en tableau numpy float32 16 kHz (le chargement par fichier plante avec PyAV). `word_timestamps=True`.
+- Police : `npm pack @fontsource/fredoka`, convertir `fredoka-latin-700-normal.woff2` en TTF avec fontTools (+ `pip install brotli`). Nom interne « Fredoka Light », style Bold. Installer dans `~/.fonts`.
+- ffmpeg dans une boucle : toujours `-nostdin`.
+- Détourage sur fond chargé : rembg `isnet-anime` (https://huggingface.co/tomjackson2023/rembg/resolve/main/isnet-anime.onnx dans `~/.u2net/`) puis GrabCut initialisé par le masque, puis retirer sol et petits objets. Sur fond vert : chroma simple.
+- Rendu : 2 processus en parallèle (2 CPU) en coupant la timeline en deux, puis concat.
+- Synchro labiale « vraie » : LatentSync (Kaggle) ne reconnaît pas le visage de Louloup → ne pas réessayer. Kling Lip Sync pas encore testé.
+- Kaggle : les lancements en arrière-plan peuvent rester des heures en file d'attente (novembre 2026) mais ont fini par passer. Lancer le plus tôt possible.
+
+## Journal
+- 2026-11-29 : Chanson seule V1→V5 (lèvres, allers-retours refusés, coupes + changements de plan validés).
+- 2026-11-30 : Quiz V1 refusé (coupes visibles, lèvres décalées) → V2 validée (clips entiers, synchro par clip).
+- 2026-12-01 : Jeu « Qui se cache ? » et Shorts validés ; personnages sur fond vert à l'avenir ; ordre de publication et format des textes décidés ; couleurs/poses différentes pour les miniatures des Shorts.

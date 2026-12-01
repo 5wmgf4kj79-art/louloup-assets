@@ -1,0 +1,62 @@
+---
+name: kit-semaine
+description: Le lundi, préparer le kit de la prochaine comptine Louloup pour Ivan (paroles + style Suno, textes des images sur fond vert, texte de la voix off ElevenLabs, liste de ses tâches et des fichiers à déposer).
+---
+
+# Kit de la semaine (lundi)
+
+But : Ivan reçoit tout ce qu'il doit coller dans Suno, son outil d'images et ElevenLabs, et la liste exacte des fichiers à déposer avant samedi.
+
+## 1. Choisir le thème
+- Prends le prochain thème de `THEMES.md` (celui annoncé à la fin de la voix off précédente : « La semaine prochaine, on … avec Loulou ! »). Garde toujours 2 thèmes d'avance dans `THEMES.md` ; ajoute-en si besoin (idées : sous la mer, banquise, pompier, chevalier, dinosaures, couleurs, famille…).
+- Crée `comptines/<theme>/` avec `depot/` vide (fichier `.gitkeep`) et `kit.md`.
+
+## 2. Paroles (modèle : `comptines/espace/paroles.txt`)
+Structure ~2 min 20, en français simple pour 2-6 ans :
+- `[Intro]` 2 lignes parlées de Loulou (« Allô, allô, ici Loulou ! … »).
+- `[Chorus]` 4 lignes sur Loulou (« Vole, vole avec Loulou, … »).
+- `[Verse 1]` à `[Verse 4]` : **8 personnages, 2 par couplet**. Chaque personnage = 2 lignes : *adjectif + action* puis *cri (onomatopée) + fin de rime*. Ex. « La fusée est rapide, elle file vers la Lune, / Vrouuum vrouuum vrouuum, elle passe les dunes ! »
+- `[Chorus]` entre les couplets 2 et 3.
+- `[Bridge]` « Tout le monde compte : 5, 4, 3, 2, 1 ! / Tout le monde [action] … / Et maintenant… on chante ! »
+- `[Final Chorus]` 2 lignes du refrain + « Maintenant, petit malin, / Réponds aux questions de Loulou, à la fin ! »
+- Terminer par `[Instrumental outro]` (≈15 s sans voix = musique de fond du quiz).
+- Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, cri, action (le quiz en dépend).
+
+## 3. Style Suno
+Une ligne, < 200 caractères, avec : genre adapté au thème, « children's song, joyful, catchy, clear male voice, 110-120 bpm, French lyrics, instrumental outro ». Voix : « Voix de Louloup » (persona Suno d'Ivan). Titre : « <Thème> avec Louloup ».
+
+## 4. Textes pour les images (outil d'Ivan, avec l'image de référence de Louloup)
+- **Louloup de la semaine** : même loup (référence), tenue du thème, pose neutre debout de face, bras le long du corps, vu en entier, **fond vert uni (#00FF00)**, sans ombre, sans texte, 16:9.
+- **Décor chanson** et **décor quiz** (le quiz peut réutiliser le décor chanson) : paysage du thème, sans personnage, sans texte, 16:9, couleurs douces.
+- **8 personnages** (un texte chacun) : personnage mignon du thème avec visage souriant, style illustration enfants, contours propres, couleurs unies, vu en entier, **fond vert uni (#00FF00)** — **fond magenta (#FF00FF) si le personnage est vert** —, sans ombre, sans sol, sans texte, 16:9.
+- Style commun à rappeler dans chaque texte : « Illustration sobre pour enfants, contours propres, couleurs douces et unies, pas de reflets brillants, pas d'effets, pas de texte. »
+
+## 5. Texte de la voix off (ElevenLabs, voix « Nolan », Eleven v4, stabilité ~40 %)
+UN seul texte (une seule génération par semaine), modèle : `comptines/espace/reference/voix_off.txt`. Balises d'émotion déjà incluses ([excited], [curious], [happy]…). Une phrase par ligne, avec une courte pause entre chaque.
+1. Quiz : « Coucou les amis ! C'est moi Loulou ! / Tu as bien chanté avec moi <thème> ? / Alors maintenant, c'est l'heure du quiz ! / Ouvre grand tes oreilles ! »
+2. 8 questions qui alternent **adjectif / cri / action** (« Comment est … ? », « Qui fait « … » ? », « Que fait … ? »), chacune suivie de sa réponse + un encouragement (« Bravo ! », « Super ! », « Bien joué ! »). La 8e commence par « Et la dernière question, … ».
+3. Fin du quiz : « Bravo ! Tu as répondu à toutes les questions ! / La semaine prochaine, on <thème suivant> avec Loulou ! / À très bientôt ! »
+4. Jeu des ombres : « Coucou les amis ! / C'est l'heure du jeu Qui se cache ? / Regarde bien l'ombre et devine qui c'est. » puis pour chaque personnage (dans l'ordre de ton choix, varié) : une question courte (« Qui se cache derrière cette ombre ? », « Et celle-ci, qui est-ce ? ») puis « C'est <personnage> ! <cri> ! ».
+5. Fin du jeu : « Bravo ! Tu as trouvé tout le monde ! / Tu es un vrai champion <thème> ! / À très bientôt avec Loulou ! »
+Écrire **Loulou** sans p.
+Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne réponse (servira au montage).
+
+## 6. Liste des tâches d'Ivan (à mettre en tête du kit)
+1. Suno : coller les paroles, le style, le titre ; choisir la meilleure version ; télécharger le MP3.
+2. Images : générer Louloup, le(s) décor(s), les 8 personnages (un par un, avec les textes).
+3. ElevenLabs : coller le texte de la voix off, générer UNE fois, télécharger le MP3.
+4. Déposer sur GitHub, dans `comptines/<theme>/depot/` (navigateur web, bouton « Add file » → « Upload files ») :
+   - `chanson.mp3`, `voix_off.mp3`
+   - `louloup.png` (fond vert)
+   - `decor_chanson.png` (+ `decor_quiz.png` si différent)
+   - `1_<nom>.png` … `8_<nom>.png` dans l'ordre de la chanson (fond vert)
+   Lien direct : `https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/<theme>/depot`
+5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.
+
+## 7. Écrire aussi
+- `comptines/<theme>/theme.json` : `{"theme": "...", "titre": "<Thème> avec Louloup", "personnages": ["1_...", ...], "suivant": "..."}` + les 8 actions en anglais (pour Kaggle, modèle `comptines/espace/personnages/actions.json`).
+- `comptines/<theme>/paroles.txt` (paroles exactes, servira aux sous-titres).
+- Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
+
+## 8. Envoyer
+Commit + push. Notification à Ivan : « Le kit <thème> est prêt » + lien vers `comptines/<theme>/kit.md` sur GitHub. Le kit lui-même doit avoir chaque texte à coller dans son propre bloc de code, avec au-dessus le nom du champ où le coller.

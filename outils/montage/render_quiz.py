@@ -1,5 +1,5 @@
 import sys, subprocess, numpy as np, cv2
-sys.path.insert(0, '/home/claude/montage')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import config as CFG
 from PIL import Image, ImageDraw
 import quiz_gfx as G
 import render_chanson as R
@@ -138,7 +138,7 @@ def load(path, a=None, b=None):
 def build_audio(out):
     n = int(TOTAL * SR) + SR
     mix = np.zeros((n, 2), np.float32)
-    song = load('/home/claude/montage/chanson.mp3')
+    song = load(CFG.CHANSON)
     s_end = int((SONG_END + XF) * SR)
     seg = song[:s_end].copy(); fl = int(XF * SR)
     seg[-fl:] *= np.linspace(1, 0, fl)[:, None]
@@ -151,7 +151,7 @@ def build_audio(out):
         m = min(len(b), n - p); mix[p:p + m] += b[:m]; p += len(b) - int(0.5 * SR)
     fo = int(2 * SR); e = int(TOTAL * SR)
     mix[e - fo:e] *= np.linspace(1, 0, fo)[:, None]; mix[e:] = 0
-    vo = load('/home/claude/montage/vo_a.mp3')
+    vo = load(CFG.VOIX)
     for t0, a, b in voice:
         c = vo[int(a * SR):int(b * SR)].copy(); f = int(0.01 * SR)
         c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]

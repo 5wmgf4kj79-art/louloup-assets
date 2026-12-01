@@ -1,0 +1,35 @@
+---
+name: kaggle-animation
+description: Lancer les animations Louloup sur Kaggle (GPU gratuit) via le robot GitHub dès que Louloup en tenue et les 8 personnages sont déposés, puis suivre et récupérer les résultats.
+---
+
+# Animations sur Kaggle (via le robot GitHub)
+
+Kaggle = GPU T4 gratuit, **30 h par semaine, remis à zéro le samedi à 1 h**. Une comptine ≈ 3 h 30 (7 clips de Louloup ~20 min + 8 personnages ~13 min). Les lancements en arrière-plan peuvent attendre des heures en file : **lancer dès que les fichiers sont là**, ne pas attendre samedi.
+
+## Quand lancer
+Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…`8_*.png` présents, et pas déjà de demande en cours ou finie pour ce thème (`runs/en_cours/`, `runs/fini/`).
+
+## Comment ça marche
+1. Tu crées un fichier `runs/<theme>_anim.json` puis commit + push :
+   ```json
+   {"notebook": "notebooks/louloup_semaine.ipynb", "slug": "louloup-<theme>", "title": "louloup-<theme>",
+    "params": {"COMPTINE": "<theme>"}}
+   ```
+2. Le workflow `.github/workflows/kaggle.yml` envoie le notebook à Kaggle (`kaggle kernels push`, secret `KAGGLE_API_TOKEN`, utilisateur `navi1492`) et écrit `runs/en_cours/<theme>_anim.json`.
+3. `.github/workflows/kaggle-suivi.yml` (toutes les 30 min) regarde l'état ; quand c'est fini il publie la sortie en **release GitHub** `res-<slug>` et déplace la demande dans `runs/fini/`.
+4. Tu télécharges la release (`gh release download res-louloup-<theme>`), tu décompresses dans `comptines/<theme>/anim/` : `louloup/<clip>.mp4` (7 clips fond vert 640×368, 121 images) et `personnages/<n>.mp4` (768×432, 81 images à 16 i/s, boucle parfaite).
+
+## Le notebook
+- `notebooks/louloup_semaine.ipynb` = habillage de Louloup (Wan Animate 2 distillé int8, ComfyUI, `--lowvram --reserve-vram 1`, 640×368, length 121, cache_device cpu) **+** animation des 8 personnages (Wan 2.2 I2V A14B GGUF Q4_K_M + LoRA lightx2v 4 étapes, WanFirstLastFrameToVideo avec la même image au début et à la fin = boucle parfaite, 768×432, 81 images). Il lit les images depuis ce dépôt public (`comptines/<theme>/depot/`) et les actions depuis `comptines/<theme>/theme.json`.
+- Les 7 clips maîtres (Louloup sans habits, fond vert) sont la référence de mouvement : `notebooks/maitres/` (release `maitres`).
+- S'il n'existe pas encore en version fusionnée, utiliser `notebooks/louloup_animation_personnages.ipynb` (personnages) et l'habillage d'origine (Kaggle de Ivan : `louloup_habillage_auto`).
+
+## Si ça bloque
+- En file d'attente > 12 h : prévenir Ivan par notification ; plan B = il ouvre le notebook sur kaggle.com et clique « Run All » en session interactive (PC allumé, navigateur ouvert).
+- Erreur mémoire GPU : garder `--lowvram`, 640×368, cache_device cpu.
+- Fond néon / clip trop court : prompts 604/605 neutres, length 121.
+- ComfyUI tué par l'arrêt d'une cellule : le lancer avec `start_new_session=True`.
+
+## Après
+Mettre à jour `STATUT.md` (lancé à …, fini à …, résultats dans `comptines/<theme>/anim/`). Vérifier quelques images de chaque clip (planche) avant le montage : bon personnage, boucle sans saut, fond vert propre pour Louloup.

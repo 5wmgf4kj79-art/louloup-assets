@@ -1,5 +1,5 @@
 import sys, subprocess, numpy as np, cv2
-sys.path.insert(0, '/home/claude/montage')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import config as CFG
 from PIL import Image, ImageDraw, ImageFilter
 import quiz_gfx as G
 from plan_lou import Plan
@@ -8,7 +8,7 @@ from render_quiz import QS
 
 W, H, FPS = 1080, 1920, 24
 CD = 5
-d0 = Image.open('/home/claude/montage/decor_chanson.png').convert('RGB')
+d0 = Image.open(CFG.DECOR).convert('RGB')
 d0 = d0.resize((int(d0.width * H / d0.height), H), Image.LANCZOS)
 x0 = (d0.width - W) // 2 + 150
 BG = d0.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(6))
@@ -86,7 +86,7 @@ def make_frame(P, ev):
 PAIRS = [(0, 1), (2, 3), (4, 5), (6, 7)]
 if __name__ == '__main__':
     k = int(sys.argv[1]); P, ev, ticks, dings, total = build(PAIRS[k])
-    out = f'/home/claude/montage/espace_short_quiz_{k + 1}.mp4'
+    out = f'{CFG.WORK}/short_quiz_{k + 1}.mp4'
     audio_mix.mix(f'/tmp/sh{k}.wav', total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     fr = make_frame(P, ev)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',

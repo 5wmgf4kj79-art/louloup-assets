@@ -1,5 +1,5 @@
 import sys, subprocess, numpy as np, cv2
-sys.path.insert(0, '/home/claude/montage')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import config as CFG
 from PIL import Image, ImageDraw, ImageFilter
 import quiz_gfx as G
 from plan_lou import Plan
@@ -15,7 +15,7 @@ ROUNDS = [('1_fusee', 'La fusée !', (55.60, 57.54), (57.54, 60.34)),
           ('3_etoile', "L'étoile filante !", (77.30, 78.48), (78.48, 81.04)),
           ('4_alien', 'Le petit alien !', (81.04, 82.90), (82.90, 85.70)),
           ('8_soucoupe', 'La soucoupe volante !', (85.70, 87.66), (88.18, 91.14))]
-CUT = {n: Image.open(f'/home/claude/montage/cut/{n}.png') for n, *_ in ROUNDS}
+CUT = {n: Image.open(f'{CFG.CUT}/{n}.png') for n, *_ in ROUNDS}
 def fit(im, box):
     s = min(box / im.width, box / im.height); return im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
 SIL = {}; COL = {}

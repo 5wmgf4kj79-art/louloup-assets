@@ -1,12 +1,13 @@
+import config as CFG
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F='/root/.fonts/Fredoka-Bold.ttf'
-BG=Image.open('/home/claude/montage/decor_chanson.png').convert('RGB').filter(ImageFilter.GaussianBlur(6))
+BG=Image.open(CFG.DECOR).convert('RGB').filter(ImageFilter.GaussianBlur(6))
 BG=Image.blend(BG,Image.new('RGB',BG.size,(10,20,60)),0.25).convert('RGBA')
 _fc={}
 def frame(n):
     if n not in _fc:
-        cap=cv2.VideoCapture(f'/home/claude/anim/{n}.mp4'); ok,f=cap.read()
+        cap=cv2.VideoCapture(f'{CFG.ANIM}/{n}.mp4'); ok,f=cap.read()
         _fc[n]=Image.fromarray(cv2.cvtColor(f,cv2.COLOR_BGR2RGB))
     return _fc[n]
 def font(s): return ImageFont.truetype(F,s)
@@ -28,7 +29,7 @@ def mark(cd,state):
 _lc={}
 def lou_frames(clip):
     if clip not in _lc:
-        cap=cv2.VideoCapture(f'/home/claude/res/astronaute/astronaute_{clip}.mp4'); fr=[]
+        cap=cv2.VideoCapture(f'{CFG.CLIPS}/{CFG.CLIP_PREFIX}{clip}.mp4'); fr=[]
         while True:
             ok,f=cap.read()
             if not ok: break

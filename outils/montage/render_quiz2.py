@@ -1,5 +1,5 @@
 import sys, numpy as np, cv2
-sys.path.insert(0, '/home/claude/montage')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import config as CFG
 from PIL import Image
 import render_quiz as Q
 import quiz_gfx as G

@@ -1,0 +1,60 @@
+---
+name: montage-louloup
+description: Le samedi, monter les 3 vidéos longues (Chanson seule, Chanson + quiz, jeu Qui se cache ?) et les 8 Shorts d'une comptine Louloup à partir des fichiers d'Ivan et des animations Kaggle, en adaptant les scripts validés de outils/montage.
+---
+
+# Montage de la semaine
+
+**Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` ont été validés sur l'espace : tu les **adaptes** au thème (constantes marquées ci-dessous), tu ne changes pas leur logique sans raison. Prends ton temps : tu as la journée.
+
+## 0. Préparer la machine (≈5 min)
+```bash
+pip install --break-system-packages faster-whisper "rembg[cpu]" opencv-python-headless pillow numpy scipy fonttools brotli
+mkdir -p ~/.fonts ~/.u2net && cd /tmp && npm pack @fontsource/fredoka && tar xzf fontsource-fredoka-*.tgz
+python3 -c "from fontTools.ttLib import TTFont; f=TTFont('package/files/fredoka-latin-700-normal.woff2'); f.flavor=None; f.save('$HOME/.fonts/Fredoka-Bold.ttf')" && fc-cache -f
+# (seulement si personnages sur fond chargé) curl -sL -o ~/.u2net/isnet-anime.onnx https://huggingface.co/tomjackson2023/rembg/resolve/main/isnet-anime.onnx
+```
+
+## 1. Dossier de travail
+```bash
+export LOULOUP_WORK=/tmp/<theme>            # tout le travail ici
+export LOULOUP_CLIPS=$LOULOUP_WORK/clips LOULOUP_CLIP_PREFIX=""   # 7 clips : 1_attente_coucou.mp4 … 7_parle_ecoute.mp4
+export LOULOUP_ANIM=$LOULOUP_WORK/anim       # 1_xxx.mp4 … 8_xxx.mp4 (Kaggle)
+```
+Copier dedans : `chanson.mp3`, `vo_a.mp3` (= voix_off.mp3), `decor_chanson.png` (1920×1080 ; redimensionner si besoin), les clips et animations de la release Kaggle. Copier aussi `outils/montage/*.py` dans `$LOULOUP_WORK/scripts/` (tu modifies cette copie, puis tu remonteras les améliorations génériques dans le dépôt).
+
+## 2. Comprendre l'audio (le plus important pour la synchro)
+- `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json`.
+- Sur la chanson, repère : intro parlée, refrains, chaque couplet (début/fin par personnage), pont, refrain final, **phrase du quiz** (« Maintenant, petit malin… »), début de l'**instrumental final** (vérifier avec `ffmpeg -af volumedetect` qu'il n'y a plus de voix).
+- Sur la voix off : début/fin de chaque phrase (intro quiz, 8 questions, 8 réponses, fin, intro du jeu, 8 ombres question/réponse, fin du jeu). Coupe aux silences, jamais au milieu d'un mot. Whisper déforme les mots (« Rompch » pour « Ron pchhh ») : c'est normal, seuls les temps comptent.
+- Note tout dans `comptines/<theme>/montage.md` (tableau des temps) : c'est ta source pour toutes les vidéos.
+
+## 3. Détourer les personnages → `$LOULOUP_WORK/cut/<n>.png`
+- Fond vert/magenta : chroma (même seuils que Louloup), garder la plus grande forme + petites formes collées, lisser le bord.
+- Sinon : rembg isnet-anime + GrabCut (voir `LECONS.md` › Technique), puis retirer sol et petits objets.
+- Faire une planche des 8 (en couleur + en ombre) et la regarder.
+
+## 4. Constantes à adapter, script par script
+| Script | À changer |
+|---|---|
+| `render_chanson.py` | `CUT0, CUT1` (début phrase du quiz → début instrumental) ; textes du carton titre (`title_img`) ; la liste `T` (temps des sections : titre, intro, refrains, chaque couplet → personnage, pont, refrain final) ; `names` (8 personnages) ; la chaîne `SEQ` des cadrages (une lettre par plan de Louloup, jamais 2 fois la même de suite, G rare). |
+| sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `ch.json` + `paroles.txt`, puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. Pour la vidéo quiz, garder les 2 lignes de la phrase du quiz et titre jusqu'à la fin de la chanson. |
+| `render_quiz.py` | `SONG_END` (= début instrumental) ; les 3 dernières entrées de `T2` (refrain final + phrase du quiz) ; `QS` : 8 × (question, [2 choix], 'img' ou 'mot', personnage au centre si 'mot', index bonne réponse, (début, fin) voix question, (début, fin) voix réponse). La bonne réponse change de côté. |
+| `render_quiz2.py` | temps de l'intro (2 morceaux), `QUIZTXT` (« c'est l'heure du quiz » dans la voix), temps de la fin du quiz (2 morceaux). |
+| `render_ombres.py` | `ROUNDS` : 8 × (personnage, « Le nom ! », (voix question), (voix réponse)) dans l'ordre de la voix off ; temps intro/fin du jeu. |
+| `render_shorts.py` | accroche (de « c'est l'heure du quiz » à « oreilles »), `QV[7]` (question 8 sans « Et la dernière question »), phrase de fin « À très bientôt ». |
+| `render_shorts_ombres.py` | accroche du jeu, phrase de fin. |
+| `audio_mix.py` / `render_quiz.py` | `125.2` / `140.2` = début / fin de l'instrumental final de la chanson (musique de fond). |
+| `miniatures.py` | titres (« Dans l'espace ! » → thème), personnages des cartes, couleurs (2 Shorts du même jour = couleurs différentes, poses de Louloup toutes différentes). |
+
+Avant de rendre une vidéo entière, rends **6 images clés** (`python -c "import render_x as r; cv2.imwrite(..., r.frame(t))"`) et regarde-les.
+
+## 5. Rendu (24 i/s, libx264 crf 19 veryfast)
+- Chanson seule : `render_chanson.py out.mp4`, puis ffmpeg : audio de la chanson avec la phrase du quiz retirée (`atrim` + `acrossfade=d=0.25`) + `ass=chanson.ass`.
+- Chanson + quiz : `render_quiz2.py audio quiz.wav`, puis la vidéo en 2 moitiés en parallèle (`render_quiz2.py partA.mp4 0 <milieu>` et `… partB.mp4 <milieu>` ; le milieu × 24 doit être entier), concat + `ass=quiz.ass` + `quiz.wav`.
+- Jeu : `render_ombres.py audio jeu.wav`, puis 2 moitiés, concat.
+- Shorts : `render_shorts.py 0..3` et `render_shorts_ombres.py 0..3` (2 à la fois).
+- Durées de l'espace pour comparer : chanson 2 min 13, quiz 4 min 35, jeu 2 min 12, Shorts 35-41 s.
+
+## 6. Ensuite
+Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans `STATUT.md` chaque vidéo terminée (si la session s'arrête, la suivante reprend là).

@@ -1,12 +1,13 @@
+import config as CFG
 import numpy as np, cv2, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1920, 1080, 24
 CUT0, CUT1 = 118.0, 125.2          # phrase du quiz retirée
 DUR = 140.4 - (CUT1 - CUT0)        # 133.2 s
-RES = '/home/claude/res/astronaute/astronaute_'
-ANIM = '/home/claude/anim/'
-FONT = '/root/.fonts/Fredoka-Bold.ttf'
+RES = f'{CFG.CLIPS}/{CFG.CLIP_PREFIX}'
+ANIM = CFG.ANIM + '/'
+FONT = CFG.FONT
 TITRE = "Dans l'espace avec Louloup"
 
 def load(path, w=None, h=None):
@@ -24,7 +25,7 @@ parts = {'chante': ('5_chante', 14, 90), 'parle': ('7_parle_ecoute', 30, 90),
 def pingpong(a, b): return list(range(a, b + 1)) + list(range(b - 1, a, -1))
 seqs = {k: (v[0], pingpong(v[1], v[2])) for k, v in parts.items()}
 
-bg = cv2.imread('/home/claude/montage/decor_chanson.png')[:, :, :3].astype(np.float32)
+bg = cv2.imread(CFG.DECOR)[:, :, :3].astype(np.float32)
 S = 0.82; LW, LH = int(1920 * S), int(1104 * S)
 LX, LY = (W - LW) // 2, H - LH + 40 - 130
 
@@ -98,13 +99,7 @@ for n in names:
 T.append((o, DUR, 'L:bravo'))
 FIN_TITRE = o
 
-import lipplan
-SHOTS=[]
-PLAN={}
-for k,(a,b,c) in enumerate(SHOTS):
-    seq=lipplan.shot(c,a,b); mir=False
-    f0=int(round(a*FPS))
-    for j,i in enumerate(seq): PLAN[f0+j]=('5_chante' if c=='chante' else '7_parle_ecoute',i,mir)
+PLAN={}  # (ancien essai de synchro syllabe par syllabe : refusé par Ivan, ne pas réutiliser)
 
 CAD={'L':(1.0,960,540),'M':(1.3,960,560),'G':(1.8,960,420)}
 SEQ=iter('LM'+'LGML'+'M'+'MLGL'+'M'+'M'+'GLML')
