@@ -77,3 +77,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-11-29 : Chanson seule V1→V5 (lèvres, allers-retours refusés, coupes + changements de plan validés).
 - 2026-11-30 : Quiz V1 refusé (coupes visibles, lèvres décalées) → V2 validée (clips entiers, synchro par clip).
 - 2026-12-01 : Jeu « Qui se cache ? » et Shorts validés ; personnages sur fond vert à l'avenir ; ordre de publication et format des textes décidés ; couleurs/poses différentes pour les miniatures des Shorts.
+- 2026-12-01 : Ivan peut envoyer une planche de plusieurs choix et dire lequel garder → l'agent recadre le choix (fond vert complété en 16:9) et garde la planche dans `depot/originaux/`.
