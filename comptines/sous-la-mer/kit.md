@@ -170,7 +170,7 @@ A cute playful grey-blue dolphin jumping, big friendly eyes and a big laughing s
 [happy] Le dauphin ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !
-[cheerful] La semaine prochaine, on glisse sur la banquise avec Loulou !
+[cheerful] La semaine prochaine, on prépare Noël avec Loulou !
 [warm] À très bientôt !
 
 [excited] Coucou les amis !

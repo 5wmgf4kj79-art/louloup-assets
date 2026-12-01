@@ -1,6 +1,6 @@
 {"theme": "sous-la-mer", "titre": "Sous la mer avec Louloup", "dossier_pc": "Louloup sous la mer",
  "personnages": ["1_poisson_clown", "2_pieuvre", "3_baleine", "4_crabe", "5_tortue", "6_meduse", "7_etoile_de_mer", "8_dauphin"],
- "suivant": "la banquise",
+ "suivant": "l'atelier du Père Noël",
  "actions": {
   "1_poisson_clown": "The cute orange clownfish swims happily in place, wiggling its fins and tail, it blows small bubbles, smiles and blinks.",
   "2_pieuvre": "The friendly purple octopus waves its eight arms gracefully as if juggling, it smiles and blinks.",
