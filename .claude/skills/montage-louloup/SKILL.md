@@ -42,7 +42,7 @@ Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond ver
 ## 4. Constantes à adapter, script par script
 | Script | À changer |
 |---|---|
-| `config.py` | **Temps de la chanson, uniquement ici** : `CUT0` (début de la phrase du quiz), `INSTRU_DEBUT` / `INSTRU_FIN` (début / fin de l'instrumental final). Utilisés par `render_chanson.py`, `render_quiz.py` et `audio_mix.py`. |
+| `config.py` | **Temps de la chanson, uniquement ici** : `CUT0` (début de la phrase du quiz), `INSTRU_DEBUT` / `INSTRU_FIN` (début / fin de l'instrumental final). `FIN_CHANSON` (durée totale de la chanson, donne la durée de la vidéo Chanson). Utilisés par `render_chanson.py`, `render_quiz.py` et `audio_mix.py`. |
 | `render_chanson.py` | textes du carton titre (`title_img`) ; la liste `T` (temps des sections : titre, intro, refrains, chaque couplet → personnage, pont, refrain final) ; `names` (8 personnages) ; la chaîne `SEQ` des cadrages (une lettre par plan de Louloup, jamais 2 fois la même de suite, G rare). |
 | sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `ch.json` + `paroles.txt`, puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. Pour la vidéo quiz, garder les 2 lignes de la phrase du quiz et titre jusqu'à la fin de la chanson. |
 | `render_quiz.py` | les 3 dernières entrées de `T2` (refrain final + phrase du quiz) ; `QS` : 8 × (question, [2 choix], 'img' ou 'mot', personnage au centre si 'mot', index bonne réponse, (début, fin) voix question, (début, fin) voix réponse). La bonne réponse change de côté. |

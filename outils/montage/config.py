@@ -15,3 +15,4 @@ FONT = os.path.expanduser('~/.fonts/Fredoka-Bold.ttf')
 CUT0 = 118.0          # début de la phrase du quiz
 INSTRU_DEBUT = 125.2  # début de l'instrumental final
 INSTRU_FIN = 140.2    # fin de l'instrumental final
+FIN_CHANSON = 140.4   # durée totale de la chanson (fin du MP3)

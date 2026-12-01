@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1920, 1080, 24
 CUT0, CUT1 = CFG.CUT0, CFG.INSTRU_DEBUT        # phrase du quiz retirée
-DUR = 140.4 - (CUT1 - CUT0)        # 133.2 s
+DUR = CFG.FIN_CHANSON - (CUT1 - CUT0)        # 133.2 s (espace)
 RES = f'{CFG.CLIPS}/{CFG.CLIP_PREFIX}'
 ANIM = CFG.ANIM + '/'
 FONT = CFG.FONT
