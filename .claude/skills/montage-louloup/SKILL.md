@@ -21,7 +21,12 @@ export LOULOUP_WORK=/tmp/<theme>            # tout le travail ici
 export LOULOUP_CLIPS=$LOULOUP_WORK/clips LOULOUP_CLIP_PREFIX=""   # 7 clips : 1_attente_coucou.mp4 … 7_parle_ecoute.mp4
 export LOULOUP_ANIM=$LOULOUP_WORK/anim       # 1_xxx.mp4 … 8_xxx.mp4 (Kaggle)
 ```
-Copier dedans : `chanson.mp3`, `vo_a.mp3` (= voix_off.mp3), les décors (1920×1080 ; redimensionner si besoin). **Décors : `decor_chanson.png` pour la chanson, `decor_quiz.png` pour le quiz et les Shorts quiz, `decor_ombres.png` pour le jeu et les Shorts ombres ; s'il en manque, utiliser `decor_chanson.png` partout** (changer `CFG.DECOR` par vidéo ou faire un config par vidéo), les clips et animations de la release Kaggle. Copier aussi `outils/montage/*.py` dans `$LOULOUP_WORK/scripts/` (tu modifies cette copie, puis tu remonteras les améliorations génériques dans le dépôt).
+Récupérer les animations : `gh`/`curl` sur la release `res-<theme>_anim-…` du dépôt louloup-assets (fichier `<theme>_anim.zip` : `louloup/` 7 clips, `personnages/` 8 boucles). Copier dedans : `chanson.mp3`, `vo_a.mp3` (= voix_off.mp3), les décors (1920×1080 ; redimensionner si besoin). **Décors : `decor_chanson.png` pour la chanson, `decor_quiz.png` pour le quiz et les Shorts quiz, `decor_ombres.png` pour le jeu et les Shorts ombres ; s'il en manque, utiliser `decor_chanson.png` partout** (changer `CFG.DECOR` par vidéo ou faire un config par vidéo), les clips et animations de la release Kaggle. Copier aussi `outils/montage/*.py` dans `$LOULOUP_WORK/scripts/` (tu modifies cette copie, puis tu remonteras les améliorations génériques dans le dépôt).
+
+## 1 bis. Personnages sur fond vert (à partir de « Sous la mer »)
+Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond vert** (magenta si le personnage est vert). Donc :
+- Couplets de la chanson : incruster l'animation du personnage (chroma vert ou magenta, même méthode que Louloup) **sur le décor de la chanson** (légèrement flouté), personnage centré et grand — au lieu de l'animation plein écran de l'espace. Faire une maquette d'une image et l'envoyer à Ivan la première fois.
+- Cartes du quiz, ombres, miniatures : détourage par chroma (propre), plus besoin de rembg.
 
 ## 2. Comprendre l'audio (le plus important pour la synchro)
 - `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json`.

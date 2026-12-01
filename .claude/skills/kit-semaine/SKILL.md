@@ -54,7 +54,7 @@ Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne répons
 5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.
 
 ## 7. Écrire aussi
-- `comptines/<theme>/theme.json` : `{"theme": "...", "titre": "<Thème> avec Louloup", "personnages": ["1_...", ...], "suivant": "..."}` + les 8 actions en anglais (pour Kaggle, modèle `comptines/espace/personnages/actions.json`).
+- `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage, sans parler du fond), `quiz` (8 × [question, [2 choix], 'mot'|'img', personnage au centre, index bonne réponse]), `ombres_ordre`.
 - `comptines/<theme>/paroles.txt` (paroles exactes, servira aux sous-titres).
 - Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
 

@@ -18,12 +18,13 @@ Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…
    ```
 2. Le workflow `.github/workflows/kaggle.yml` envoie le notebook à Kaggle (`kaggle kernels push`, secret `KAGGLE_API_TOKEN`, utilisateur `navi1492`) et écrit `runs/en_cours/<theme>_anim.json`.
 3. `.github/workflows/kaggle-suivi.yml` (toutes les 30 min) regarde l'état ; quand c'est fini il publie la sortie en **release GitHub** `res-<slug>` et déplace la demande dans `runs/fini/`.
-4. Tu télécharges la release (`gh release download res-louloup-<theme>`), tu décompresses dans `comptines/<theme>/anim/` : `louloup/<clip>.mp4` (7 clips fond vert 640×368, 121 images) et `personnages/<n>.mp4` (768×432, 81 images à 16 i/s, boucle parfaite).
+4. La release s'appelle `res-<theme>_anim-<date>` ; tu la télécharges via l'API REST GitHub (`curl -L` sur l'URL de l'asset ; `gh release` en GraphQL ne marche pas ici), tu décompresses dans `comptines/<theme>/anim/` : `louloup/<clip>.mp4` (7 clips fond vert 640×368, 121 images) et `personnages/<n>.mp4` (768×432, 81 images à 16 i/s, boucle parfaite).
 
 ## Le notebook
 - `notebooks/louloup_semaine.ipynb` = habillage de Louloup (Wan Animate 2 distillé int8, ComfyUI, `--lowvram --reserve-vram 1`, 640×368, length 121, cache_device cpu) **+** animation des 8 personnages (Wan 2.2 I2V A14B GGUF Q4_K_M + LoRA lightx2v 4 étapes, WanFirstLastFrameToVideo avec la même image au début et à la fin = boucle parfaite, 768×432, 81 images). Il lit les images depuis ce dépôt public (`comptines/<theme>/depot/`) et les actions depuis `comptines/<theme>/theme.json`.
-- Les 7 clips maîtres (Louloup sans habits, fond vert) sont la référence de mouvement : `notebooks/maitres/` (release `maitres`).
-- S'il n'existe pas encore en version fusionnée, utiliser `notebooks/louloup_animation_personnages.ipynb` (personnages) et l'habillage d'origine (Kaggle de Ivan : `louloup_habillage_auto`).
+- Paramètres possibles dans la demande : `COMPTINE`, `FAIRE_LOULOUP` (true/false), `FAIRE_PERSOS` (true/false), `SEULEMENT` (liste de personnages). Exemple : relancer un seul personnage raté.
+- Il lit `comptines/<theme>/theme.json` : `personnages` (noms des fichiers), `actions` (anglais), `tenue_en` (description anglaise de la tenue de Louloup).
+- Les 7 clips maîtres sont dans `notebooks/maitres/`.
 
 ## Si ça bloque
 - En file d'attente > 12 h : prévenir Ivan par notification ; plan B = il ouvre le notebook sur kaggle.com et clique « Run All » en session interactive (PC allumé, navigateur ouvert).
