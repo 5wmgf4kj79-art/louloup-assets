@@ -27,6 +27,7 @@ Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaqu
 
 ## 4. Textes pour les images (outil d'Ivan, avec l'image de référence de Louloup)
 - **Louloup de la semaine** : même loup (référence), tenue du thème, pose neutre debout de face, bras le long du corps, vu en entier, **fond vert uni (#00FF00)**, sans ombre, sans texte, 16:9.
+- **Personnages** : chaque texte commence par « Use the attached image (Louloup en tenue sur fond vert) ONLY as a style reference… Do NOT draw the wolf. » (Ivan joint Louloup en tenue).
 - **3 décors** (Ivan peut n'en faire qu'un) : `decor_chanson.png`, `decor_quiz.png`, `decor_ombres.png` : paysage du thème, sans personnage, sans texte, 16:9, couleurs douces. Variantes : quiz = coin calme avec de la place pour les cartes ; ombres = ambiance plus sombre/mystérieuse.
 - **8 personnages** (un texte chacun) : personnage mignon du thème avec visage souriant, style illustration enfants, contours propres, couleurs unies, vu en entier, **fond vert uni (#00FF00)** — **fond magenta (#FF00FF) si le personnage est vert** —, sans ombre, sans sol, sans texte, 16:9.
 - Style commun à rappeler dans chaque texte : « Illustration sobre pour enfants, contours propres, couleurs douces et unies, pas de reflets brillants, pas d'effets, pas de texte. »
