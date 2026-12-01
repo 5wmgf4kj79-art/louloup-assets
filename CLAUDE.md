@@ -26,6 +26,9 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
 - Dépôt privé `5wmgf4kj79-art/louloup-videos` : vidéos finies (jamais publiques).
 - PC d'Ivan : `Bureau/Chante avec Louloup/<Thème>/2_videos_pretes` (copie seulement quand son PC est allumé).
 
+## Quand Ivan t'envoie ses fichiers dans la conversation
+Ivan travaille surtout depuis son téléphone. Il peut joindre ses images et MP3 directement dans la conversation au lieu de les déposer sur GitHub. Dans ce cas : regarde chaque fichier, reconnais de quoi il s'agit (Louloup en tenue, décor, quel personnage, chanson, voix off), renomme-le avec le nom exact attendu (`theme.json` / kit), dépose-le dans `comptines/<theme>/depot/`, commit + push, mets à jour `STATUT.md`, et réponds-lui en une ligne : ce que tu as reçu et ce qui manque encore. Si Louloup + les 8 personnages sont complets, lance aussi les animations (skill `kaggle-animation`).
+
 ## Règles absolues
 - Ne jamais supprimer un fichier original d'Ivan. Ne jamais rendre une vidéo publique.
 - Ne jamais demander à Ivan une clé, un mot de passe ou une info bancaire. Il se connecte lui-même aux sites.
