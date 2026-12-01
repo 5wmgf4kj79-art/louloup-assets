@@ -5,7 +5,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
-| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | 1/12 (louloup) | — | — |
+| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | louloup + 3 décors | — | — |
 | noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
 | orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
