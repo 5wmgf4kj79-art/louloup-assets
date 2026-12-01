@@ -10,3 +10,8 @@ CHANSON = os.path.join(WORK, 'chanson.mp3')
 VOIX = os.path.join(WORK, 'vo_a.mp3')
 MINI = os.path.join(WORK, 'miniatures')
 FONT = os.path.expanduser('~/.fonts/Fredoka-Bold.ttf')
+
+# Temps de la chanson du thème (secondes) — à adapter à chaque thème
+CUT0 = 118.0          # début de la phrase du quiz
+INSTRU_DEBUT = 125.2  # début de l'instrumental final
+INSTRU_FIN = 140.2    # fin de l'instrumental final

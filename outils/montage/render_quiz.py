@@ -5,12 +5,12 @@ import quiz_gfx as G
 import render_chanson as R
 
 FPS = 24; W, H = 1920, 1080; SR = 48000
-SONG_END = 125.2; XF = 1.0
+SONG_END = CFG.INSTRU_DEBUT; XF = 1.0
 
 # ---------------- chanson (avec la phrase du quiz)
 P, C = 'S:7_parle_ecoute:30', 'S:5_chante:14'
 T2 = [e for e in R.T if e[0] < 114.3]
-T2 += [(114.3, 118.0, C), (118.0, 121.96, P), (121.96, SONG_END + XF, C)]
+T2 += [(114.3, CFG.CUT0, C), (CFG.CUT0, 121.96, P), (121.96, SONG_END + XF, C)]
 for e, f in zip(T2[-3:], 'GLM'): R.FRAMING[e] = f
 def song_frame(t):
     for a, b, k in T2:
@@ -143,7 +143,7 @@ def build_audio(out):
     seg = song[:s_end].copy(); fl = int(XF * SR)
     seg[-fl:] *= np.linspace(1, 0, fl)[:, None]
     mix[:len(seg)] += seg
-    bed = song[int(125.2 * SR):int(140.2 * SR)] * 0.22
+    bed = song[int(CFG.INSTRU_DEBUT * SR):int(CFG.INSTRU_FIN * SR)] * 0.22
     p = int(SONG_END * SR); first = True
     while p < n - SR:
         b = bed.copy()

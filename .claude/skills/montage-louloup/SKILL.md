@@ -42,14 +42,14 @@ Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond ver
 ## 4. Constantes à adapter, script par script
 | Script | À changer |
 |---|---|
-| `render_chanson.py` | `CUT0, CUT1` (début phrase du quiz → début instrumental) ; textes du carton titre (`title_img`) ; la liste `T` (temps des sections : titre, intro, refrains, chaque couplet → personnage, pont, refrain final) ; `names` (8 personnages) ; la chaîne `SEQ` des cadrages (une lettre par plan de Louloup, jamais 2 fois la même de suite, G rare). |
+| `config.py` | **Temps de la chanson, uniquement ici** : `CUT0` (début de la phrase du quiz), `INSTRU_DEBUT` / `INSTRU_FIN` (début / fin de l'instrumental final). Utilisés par `render_chanson.py`, `render_quiz.py` et `audio_mix.py`. |
+| `render_chanson.py` | textes du carton titre (`title_img`) ; la liste `T` (temps des sections : titre, intro, refrains, chaque couplet → personnage, pont, refrain final) ; `names` (8 personnages) ; la chaîne `SEQ` des cadrages (une lettre par plan de Louloup, jamais 2 fois la même de suite, G rare). |
 | sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `ch.json` + `paroles.txt`, puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. Pour la vidéo quiz, garder les 2 lignes de la phrase du quiz et titre jusqu'à la fin de la chanson. |
-| `render_quiz.py` | `SONG_END` (= début instrumental) ; les 3 dernières entrées de `T2` (refrain final + phrase du quiz) ; `QS` : 8 × (question, [2 choix], 'img' ou 'mot', personnage au centre si 'mot', index bonne réponse, (début, fin) voix question, (début, fin) voix réponse). La bonne réponse change de côté. |
+| `render_quiz.py` | les 3 dernières entrées de `T2` (refrain final + phrase du quiz) ; `QS` : 8 × (question, [2 choix], 'img' ou 'mot', personnage au centre si 'mot', index bonne réponse, (début, fin) voix question, (début, fin) voix réponse). La bonne réponse change de côté. |
 | `render_quiz2.py` | temps de l'intro (2 morceaux), `QUIZTXT` (« c'est l'heure du quiz » dans la voix), temps de la fin du quiz (2 morceaux). |
 | `render_ombres.py` | `ROUNDS` : 8 × (personnage, « Le nom ! », (voix question), (voix réponse)) dans l'ordre de la voix off ; temps intro/fin du jeu. |
 | `render_shorts.py` | accroche (de « c'est l'heure du quiz » à « oreilles »), `QV[7]` (question 8 sans « Et la dernière question »), phrase de fin « À très bientôt ». |
 | `render_shorts_ombres.py` | accroche du jeu, phrase de fin. |
-| `audio_mix.py` / `render_quiz.py` | `125.2` / `140.2` = début / fin de l'instrumental final de la chanson (musique de fond). |
 | `miniatures.py` | titres (« Dans l'espace ! » → thème), personnages des cartes, couleurs (2 Shorts du même jour = couleurs différentes, poses de Louloup toutes différentes). |
 
 Avant de rendre une vidéo entière, rends **6 images clés** (`python -c "import render_x as r; cv2.imwrite(..., r.frame(t))"`) et regarde-les.

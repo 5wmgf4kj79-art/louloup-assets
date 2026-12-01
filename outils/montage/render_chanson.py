@@ -3,7 +3,7 @@ import numpy as np, cv2, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1920, 1080, 24
-CUT0, CUT1 = 118.0, 125.2          # phrase du quiz retirée
+CUT0, CUT1 = CFG.CUT0, CFG.INSTRU_DEBUT        # phrase du quiz retirée
 DUR = 140.4 - (CUT1 - CUT0)        # 133.2 s
 RES = f'{CFG.CLIPS}/{CFG.CLIP_PREFIX}'
 ANIM = CFG.ANIM + '/'
