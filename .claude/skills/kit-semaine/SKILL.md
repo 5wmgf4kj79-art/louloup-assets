@@ -27,7 +27,7 @@ Une ligne, < 200 caractères, avec : genre adapté au thème, « children's song
 
 ## 4. Textes pour les images (outil d'Ivan, avec l'image de référence de Louloup)
 - **Louloup de la semaine** : même loup (référence), tenue du thème, pose neutre debout de face, bras le long du corps, vu en entier, **fond vert uni (#00FF00)**, sans ombre, sans texte, 16:9.
-- **Décor chanson** et **décor quiz** (le quiz peut réutiliser le décor chanson) : paysage du thème, sans personnage, sans texte, 16:9, couleurs douces.
+- **3 décors** (Ivan peut n'en faire qu'un) : `decor_chanson.png`, `decor_quiz.png`, `decor_ombres.png` : paysage du thème, sans personnage, sans texte, 16:9, couleurs douces. Variantes : quiz = coin calme avec de la place pour les cartes ; ombres = ambiance plus sombre/mystérieuse.
 - **8 personnages** (un texte chacun) : personnage mignon du thème avec visage souriant, style illustration enfants, contours propres, couleurs unies, vu en entier, **fond vert uni (#00FF00)** — **fond magenta (#FF00FF) si le personnage est vert** —, sans ombre, sans sol, sans texte, 16:9.
 - Style commun à rappeler dans chaque texte : « Illustration sobre pour enfants, contours propres, couleurs douces et unies, pas de reflets brillants, pas d'effets, pas de texte. »
 
@@ -48,7 +48,7 @@ Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne répons
 4. Déposer sur GitHub, dans `comptines/<theme>/depot/` (navigateur web, bouton « Add file » → « Upload files ») :
    - `chanson.mp3`, `voix_off.mp3`
    - `louloup.png` (fond vert)
-   - `decor_chanson.png` (+ `decor_quiz.png` si différent)
+   - `decor_chanson.png` (+ `decor_quiz.png` et `decor_ombres.png` s'il les fait)
    - `1_<nom>.png` … `8_<nom>.png` dans l'ordre de la chanson (fond vert)
    Lien direct : `https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/<theme>/depot`
 5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.

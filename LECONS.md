@@ -11,6 +11,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Les images d'Ivan
 - **Personnages / animaux générés sur fond vert uni** (fond magenta si le personnage est vert). Le décor est une image séparée sans personnage. Sinon le détourage est sale (morceaux de sol, petites planètes, contours en escalier).
 - Louloup de la semaine : sur fond vert, pose neutre (sert à l'habillage Kaggle).
+- Décors (1er déc.) : jusqu'à 3 décors (chanson, quiz, ombres). S'il n'en envoie qu'un, l'utiliser partout. Ivan laisse l'agent faire les adaptations (flou, recadrage).
 
 ## Clips de Louloup (habillage Kaggle, 7 clips)
 - Clips : `1_attente_coucou`, `2_montre`, `3_reflechit_pouce`, `4_applaudit_saute`, `5_chante`, `6_danse_marche`, `7_parle_ecoute`. 640×368, fond vert, 121 images à 24 i/s.
