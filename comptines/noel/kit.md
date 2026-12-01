@@ -24,7 +24,7 @@ L'atelier du Père Noël avec Louloup
 
 Style
 ```
-French children's Christmas song, festive pop, sleigh bells, glockenspiel, warm and magical, clear warm male voice, catchy and joyful, 110-120 bpm, French lyrics, instrumental outro
+modern electro-pop Christmas anthem, bright synths, sleigh bells, four-on-the-floor beat, big festive chorus, 120 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

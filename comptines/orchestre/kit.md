@@ -24,7 +24,7 @@ L'orchestre de Louloup
 
 Style
 ```
-French children's song, playful orchestral pop, drums, trumpet, xylophone, piano and strings, clear warm male voice, catchy and joyful, 110-120 bpm, French lyrics, instrumental outro
+cinematic orchestral hip-hop, big brass, strings, punchy drums, heroic and fun, catchy hook, 95 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

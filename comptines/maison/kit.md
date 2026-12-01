@@ -24,7 +24,7 @@ La maison qui fait du bruit avec Louloup
 
 Style
 ```
-French children's song, cozy playful pop, piano, glockenspiel, household sound effects, clear warm male voice, catchy and joyful, 110-120 bpm, French lyrics, instrumental outro
+modern feel-good house, piano chords, deep groovy bass, claps, uplifting dance chorus, 122 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

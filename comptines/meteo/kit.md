@@ -24,7 +24,7 @@ Quel temps fait-il ? avec Louloup
 
 Style
 ```
-French children's song, bright and bouncy pop, ukulele, glockenspiel, rain and wind sound effects, clear warm male voice, catchy and joyful, 110-120 bpm, French lyrics, instrumental outro
+modern afro-pop dancehall, sunny groove, warm synths, catchy hook, feel-good summer vibe, 105 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

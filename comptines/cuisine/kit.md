@@ -24,7 +24,7 @@ La cuisine magique de Louloup
 
 Style
 ```
-French children's song, funky and playful pop, marimba, plucked bass, kitchen percussion sounds, clear warm male voice, catchy and joyful, 110-120 bpm, French lyrics, instrumental outro
+nu-disco funk, slap bass, groovy rhythm guitar, disco strings, dance beat, catchy chorus, 118 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

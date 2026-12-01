@@ -9,6 +9,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Maquette avant tout nouvel écran.
 
 ## Suno
+- **Style musical moderne, jamais « comptine »** : on modernise (espace = électro). Un genre actuel différent chaque semaine (pop-rock 2000, électro-pop, disco-funk, house…). Ne pas écrire « children's song », ukulélé, glockenspiel.
 - **Toujours la persona Suno « Voix de Louloup »** (la voix des premières comptines). Le kit doit le rappeler en gros avant de générer, sinon la voix change et Ivan gaspille ses crédits.
 
 ## Les images d'Ivan
@@ -82,3 +83,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-01 : Jeu « Qui se cache ? » et Shorts validés ; personnages sur fond vert à l'avenir ; ordre de publication et format des textes décidés ; couleurs/poses différentes pour les miniatures des Shorts.
 - 2026-12-01 : Ivan peut envoyer une planche de plusieurs choix et dire lequel garder → l'agent recadre le choix (fond vert complété en 16:9) et garde la planche dans `depot/originaux/`.
 - 2026-12-01 : Sous la mer, chanson Suno générée avec la mauvaise voix (le kit ne rappelait pas la persona « Voix de Louloup ») → rappel ajouté dans tous les kits.
+- 2026-12-01 : style Suno de Sous la mer refusé (« trop enfant, du réchauffé ») → styles modernes différents pour tous les kits (sous la mer = pop-punk rock 2000).

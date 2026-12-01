@@ -23,7 +23,7 @@ Sous la mer avec Louloup
 
 Style
 ```
-French children's song, joyful underwater pop, ukulele, marimba, bubbly synths, playful and catchy, clear warm male voice, 115 bpm, instrumental outro
+2000s pop-punk rock, energetic electric guitars, punchy live drums, driving bass, big singalong chorus, upbeat and fun, 150 bpm, French lyrics, guitar outro
 ```
 
 Paroles
