@@ -1,0 +1,119 @@
+{
+ "theme": "cuisine",
+ "titre": "La cuisine magique de Louloup",
+ "dossier_pc": "Louloup cuisine magique",
+ "personnages": [
+  "1_carotte",
+  "2_tomate",
+  "3_banane",
+  "4_fromage",
+  "5_casserole",
+  "6_grille_pain",
+  "7_citron",
+  "8_gateau"
+ ],
+ "suivant": "la maison qui fait du bruit",
+ "tenue_en": "a white chef jacket, a tall white chef hat, a red apron, holding a small wooden spoon, and black glasses",
+ "actions": {
+  "1_carotte": "The carrot hops up and down happily, its leaves bounce, it smiles and blinks.",
+  "2_tomate": "The round tomato rolls a little left and right, it smiles and blinks.",
+  "3_banane": "The banana wiggles and dances, its peel flaps, it smiles and blinks.",
+  "4_fromage": "The cheese wiggles cheekily, little smelly wavy lines float above it, it smiles and blinks.",
+  "5_casserole": "The pot bubbles, its lid jiggles up and down, it smiles and blinks.",
+  "6_grille_pain": "The toaster bounces and pops its two toasts up, it smiles and blinks.",
+  "7_citron": "The lemon makes funny sour faces and shakes its head, it blinks.",
+  "8_gateau": "The cake bounces happily, its cherry wobbles, it smiles and blinks."
+ },
+ "quiz": [
+  [
+   "Comment est la carotte ?",
+   [
+    "croquante",
+    "molle"
+   ],
+   "mot",
+   "1_carotte",
+   0
+  ],
+  [
+   "Qui fait « Splotch splotch » ?",
+   [
+    "3_banane",
+    "2_tomate"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait la banane ?",
+   [
+    "elle enlève sa peau",
+    "elle dort"
+   ],
+   "mot",
+   "3_banane",
+   0
+  ],
+  [
+   "Qui fait « Blop blop » ?",
+   [
+    "5_casserole",
+    "7_citron"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est le fromage ?",
+   [
+    "tout petit",
+    "coquin"
+   ],
+   "mot",
+   "4_fromage",
+   1
+  ],
+  [
+   "Que fait le grille-pain ?",
+   [
+    "il fait sauter les tartines",
+    "il chante"
+   ],
+   "mot",
+   "6_grille_pain",
+   0
+  ],
+  [
+   "Comment est le citron ?",
+   [
+    "sucré",
+    "acide"
+   ],
+   "mot",
+   "7_citron",
+   1
+  ],
+  [
+   "Qui fait « Miam miam » ?",
+   [
+    "8_gateau",
+    "1_carotte"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "2_tomate",
+  "6_grille_pain",
+  "1_carotte",
+  "4_fromage",
+  "8_gateau",
+  "3_banane",
+  "5_casserole",
+  "7_citron"
+ ]
+}

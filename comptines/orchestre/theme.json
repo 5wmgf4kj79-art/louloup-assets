@@ -1,0 +1,119 @@
+{
+ "theme": "orchestre",
+ "titre": "L'orchestre de Louloup",
+ "dossier_pc": "Louloup orchestre",
+ "personnages": [
+  "1_tambour",
+  "2_trompette",
+  "3_triangle",
+  "4_violon",
+  "5_maracas",
+  "6_piano",
+  "7_xylophone",
+  "8_guitare"
+ ],
+ "suivant": "quel temps fait-il",
+ "tenue_en": "an elegant black conductor tailcoat, a white shirt with a red bow tie, holding a small white conductor baton, and black glasses",
+ "actions": {
+  "1_tambour": "The drum bounces up and down, its drumsticks tap on top, it smiles and blinks.",
+  "2_trompette": "The trumpet sways proudly, puffing little music notes, it smiles and blinks.",
+  "3_triangle": "The little triangle swings and sparkles gently, it smiles and blinks.",
+  "4_violon": "The violin sways softly while its bow glides gently, it smiles and blinks.",
+  "5_maracas": "The two maracas shake and dance happily, it smiles and blinks.",
+  "6_piano": "The piano keys go up and down by themselves, the piano bobs gently, it smiles and blinks.",
+  "7_xylophone": "The xylophone hops happily while its mallets tap the colored bars, it smiles and blinks.",
+  "8_guitare": "The cool guitar dances side to side, its strings vibrate, it smiles and blinks."
+ },
+ "quiz": [
+  [
+   "Comment est le tambour ?",
+   [
+    "fort",
+    "fragile"
+   ],
+   "mot",
+   "1_tambour",
+   0
+  ],
+  [
+   "Qui fait « Tut tut tuuut » ?",
+   [
+    "4_violon",
+    "2_trompette"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait le violon ?",
+   [
+    "il berce",
+    "il sautille"
+   ],
+   "mot",
+   "4_violon",
+   0
+  ],
+  [
+   "Qui fait « Tchic tchac » ?",
+   [
+    "5_maracas",
+    "6_piano"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est le triangle ?",
+   [
+    "géant",
+    "tout petit"
+   ],
+   "mot",
+   "3_triangle",
+   1
+  ],
+  [
+   "Que fait le xylophone ?",
+   [
+    "il sautille",
+    "il dort"
+   ],
+   "mot",
+   "7_xylophone",
+   0
+  ],
+  [
+   "Comment est la guitare ?",
+   [
+    "grognon",
+    "cool"
+   ],
+   "mot",
+   "8_guitare",
+   1
+  ],
+  [
+   "Qui fait « Plink plonk » ?",
+   [
+    "6_piano",
+    "1_tambour"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "2_trompette",
+  "8_guitare",
+  "1_tambour",
+  "4_violon",
+  "5_maracas",
+  "3_triangle",
+  "7_xylophone",
+  "6_piano"
+ ]
+}

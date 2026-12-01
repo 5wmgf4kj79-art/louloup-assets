@@ -7,9 +7,9 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
 
 ## Avant tout travail
 1. Lis `LECONS.md` (ce qu'Ivan a validé ou refusé : c'est ta mémoire, elle prime sur tes idées).
-2. Lis `STATUT.md` (où en est la semaine).
+2. Lis `STATUT.md` (tableau de tous les thèmes : kit, fichiers reçus, Kaggle, montage). Plusieurs thèmes peuvent avancer en parallèle.
 3. Ouvre la skill qui correspond à la tâche (`.claude/skills/`) :
-   - `kit-semaine` : le lundi, préparer le kit de la comptine suivante.
+   - `kit-semaine` : préparer le kit d'un nouveau thème (les kits sont faits d'avance pour tous les thèmes validés de `THEMES.md`).
    - `kaggle-animation` : dès que Louloup en tenue + les 8 personnages sont déposés, lancer les animations sur Kaggle.
    - `montage-louloup` : le samedi, monter les 3 vidéos + 8 Shorts.
    - `miniatures-textes` : miniatures + textes YouTube J1→J7.

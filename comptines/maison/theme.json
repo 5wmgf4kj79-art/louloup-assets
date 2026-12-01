@@ -1,0 +1,119 @@
+{
+ "theme": "maison",
+ "titre": "La maison qui fait du bruit avec Louloup",
+ "dossier_pc": "Louloup maison qui fait du bruit",
+ "personnages": [
+  "1_reveil",
+  "2_aspirateur",
+  "3_bouilloire",
+  "4_robinet",
+  "5_machine_a_laver",
+  "6_porte",
+  "7_telephone",
+  "8_lit"
+ ],
+ "suivant": "à choisir",
+ "tenue_en": "a light blue pyjama with little yellow stars, cozy slippers, a matching nightcap, and black glasses",
+ "actions": {
+  "1_reveil": "The alarm clock shakes and rings, its bells jiggle, it smiles and blinks.",
+  "2_aspirateur": "The vacuum cleaner wiggles and sucks up little crumbs, it smiles and blinks.",
+  "3_bouilloire": "The kettle whistles, steam puffs out of its spout, it smiles and blinks.",
+  "4_robinet": "The tap lets little drops fall one by one and chats happily, it smiles and blinks.",
+  "5_machine_a_laver": "The washing machine spins its round window full of bubbles and wobbles, it smiles and blinks.",
+  "6_porte": "The grumpy door creaks open and closed a little, it blinks.",
+  "7_telephone": "The telephone jumps and rings impatiently, its handset jiggles, it smiles and blinks.",
+  "8_lit": "The cozy bed breathes slowly, its blanket rises and falls gently, it smiles sleepily."
+ },
+ "quiz": [
+  [
+   "Comment est le réveil ?",
+   [
+    "pressé",
+    "câlin"
+   ],
+   "mot",
+   "1_reveil",
+   0
+  ],
+  [
+   "Qui fait « Vrrr vrrr » ?",
+   [
+    "3_bouilloire",
+    "2_aspirateur"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait le robinet ?",
+   [
+    "il goutte",
+    "il siffle"
+   ],
+   "mot",
+   "4_robinet",
+   0
+  ],
+  [
+   "Qui fait « Glou glou » ?",
+   [
+    "5_machine_a_laver",
+    "6_porte"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est la porte ?",
+   [
+    "chaude",
+    "grincheuse"
+   ],
+   "mot",
+   "6_porte",
+   1
+  ],
+  [
+   "Que fait le téléphone ?",
+   [
+    "il sonne",
+    "il dort"
+   ],
+   "mot",
+   "7_telephone",
+   0
+  ],
+  [
+   "Comment est le lit ?",
+   [
+    "pressé",
+    "câlin"
+   ],
+   "mot",
+   "8_lit",
+   1
+  ],
+  [
+   "Qui fait « Pfuiii » ?",
+   [
+    "3_bouilloire",
+    "1_reveil"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "7_telephone",
+  "2_aspirateur",
+  "1_reveil",
+  "5_machine_a_laver",
+  "8_lit",
+  "3_bouilloire",
+  "6_porte",
+  "4_robinet"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "theme": "meteo",
+ "titre": "Quel temps fait-il ? avec Louloup",
+ "dossier_pc": "Louloup quel temps fait-il",
+ "personnages": [
+  "1_soleil",
+  "2_nuage",
+  "3_pluie",
+  "4_eclair",
+  "5_tonnerre",
+  "6_vent",
+  "7_flocon",
+  "8_arc_en_ciel"
+ ],
+ "suivant": "la cuisine magique",
+ "tenue_en": "a bright yellow raincoat with a hood down, yellow rain boots, holding a small blue umbrella, and black glasses",
+ "actions": {
+  "1_soleil": "The sun's rays pulse and wiggle gently, he tilts his head happily, it smiles and blinks.",
+  "2_nuage": "The grumpy cloud puffs up and pouts, wobbling gently, it blinks.",
+  "3_pluie": "The raindrop bounces up and down like in a puddle, little splashes appear, it smiles and blinks.",
+  "4_eclair": "The lightning bolt zigzags and flashes playfully, it smiles and blinks.",
+  "5_tonnerre": "The storm cloud bangs its little drum and rumbles, it smiles and blinks.",
+  "6_vent": "The wind swirls and blows, puffing its cheeks, little leaves fly around, it smiles and blinks.",
+  "7_flocon": "The snowflake slowly floats down and spins gently, it smiles and blinks.",
+  "8_arc_en_ciel": "The rainbow glows and its colors shimmer softly, the little clouds bounce, it smiles and blinks."
+ },
+ "quiz": [
+  [
+   "Comment est le nuage ?",
+   [
+    "grognon",
+    "chaud"
+   ],
+   "mot",
+   "2_nuage",
+   0
+  ],
+  [
+   "Qui fait « Plic ploc » ?",
+   [
+    "4_eclair",
+    "3_pluie"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait le vent ?",
+   [
+    "il souffle",
+    "il dort"
+   ],
+   "mot",
+   "6_vent",
+   0
+  ],
+  [
+   "Qui fait « Badaboum » ?",
+   [
+    "5_tonnerre",
+    "7_flocon"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est le flocon ?",
+   [
+    "bruyant",
+    "léger"
+   ],
+   "mot",
+   "7_flocon",
+   1
+  ],
+  [
+   "Que fait l'arc-en-ciel ?",
+   [
+    "il colorie le ciel",
+    "il gronde"
+   ],
+   "mot",
+   "8_arc_en_ciel",
+   0
+  ],
+  [
+   "Comment est le soleil ?",
+   [
+    "mouillé",
+    "chaud"
+   ],
+   "mot",
+   "1_soleil",
+   1
+  ],
+  [
+   "Qui fait « Zip zip » ?",
+   [
+    "4_eclair",
+    "1_soleil"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "1_soleil",
+  "5_tonnerre",
+  "3_pluie",
+  "6_vent",
+  "2_nuage",
+  "7_flocon",
+  "4_eclair",
+  "8_arc_en_ciel"
+ ]
+}

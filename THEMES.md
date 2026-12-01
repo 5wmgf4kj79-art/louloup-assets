@@ -1,6 +1,7 @@
 # Thèmes à venir (validés par Ivan le 1er déc. 2026)
 
 Positionnement : se démarquer des comptines classiques d'animaux → **le quotidien de l'enfant prend vie** (objets, météo, instruments, cuisine…). Cris = onomatopées du quotidien. Louloup change de tenue à chaque thème.
+Les 6 dossiers et leurs kits sont créés d'avance (1er déc.) : `comptines/sous-la-mer`, `noel`, `orchestre`, `meteo`, `cuisine`, `maison`.
 Calendrier : production le samedi, Ivan programme du dimanche au mercredi, publication du jeudi au mercredi suivant.
 
 | Production | Publication | Thème | Louloup en | 8 personnages (adjectif · cri · action) |

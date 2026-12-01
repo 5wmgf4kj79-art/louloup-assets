@@ -1,0 +1,119 @@
+{
+ "theme": "noel",
+ "titre": "L'atelier du Père Noël avec Louloup",
+ "dossier_pc": "Louloup atelier du Père Noël",
+ "personnages": [
+  "1_renne",
+  "2_bonhomme_de_neige",
+  "3_cadeau",
+  "4_sapin",
+  "5_lutin",
+  "6_grelot",
+  "7_pain_d_epices",
+  "8_boule_de_noel"
+ ],
+ "suivant": "l'orchestre de Louloup",
+ "tenue_en": "a cute red and white Christmas elf outfit, a pointy red hat with a white pompom, small golden bells, red curly shoes and black glasses",
+ "actions": {
+  "1_renne": "The cute reindeer hops happily in place, bobbing its head, its red nose glows, it smiles and blinks.",
+  "2_bonhomme_de_neige": "The round snowman shivers and trembles with cold, his scarf flutters, it smiles and blinks.",
+  "3_cadeau": "The present box shakes and wiggles mysteriously, its bow bounces, it smiles and blinks.",
+  "4_sapin": "The Christmas tree sways gently, its garlands and lights twinkle one after another, it smiles and blinks.",
+  "5_lutin": "The little elf giggles and taps his toy hammer playfully, it smiles and blinks.",
+  "6_grelot": "The golden jingle bell swings left and right as if ringing, its ribbon flutters, it smiles and blinks.",
+  "7_pain_d_epices": "The gingerbread man dances happily, swinging his arms and legs, it smiles and blinks.",
+  "8_boule_de_noel": "The Christmas bauble slowly spins and sways gently, sparkling softly, it smiles and blinks."
+ },
+ "quiz": [
+  [
+   "Comment est le renne ?",
+   [
+    "rapide",
+    "fragile"
+   ],
+   "mot",
+   "1_renne",
+   0
+  ],
+  [
+   "Qui fait « Brrr brrr » ?",
+   [
+    "3_cadeau",
+    "2_bonhomme_de_neige"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait le sapin ?",
+   [
+    "il brille",
+    "il danse"
+   ],
+   "mot",
+   "4_sapin",
+   0
+  ],
+  [
+   "Qui fait « Tchic tchic » ?",
+   [
+    "3_cadeau",
+    "6_grelot"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Comment est le lutin ?",
+   [
+    "tout rond",
+    "farceur"
+   ],
+   "mot",
+   "5_lutin",
+   1
+  ],
+  [
+   "Que fait le grelot ?",
+   [
+    "il sonne",
+    "il tremble"
+   ],
+   "mot",
+   "6_grelot",
+   0
+  ],
+  [
+   "Comment est la boule de Noël ?",
+   [
+    "croustillante",
+    "fragile"
+   ],
+   "mot",
+   "8_boule_de_noel",
+   1
+  ],
+  [
+   "Qui fait « Crounch crounch » ?",
+   [
+    "7_pain_d_epices",
+    "1_renne"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "6_grelot",
+  "1_renne",
+  "3_cadeau",
+  "4_sapin",
+  "2_bonhomme_de_neige",
+  "8_boule_de_noel",
+  "5_lutin",
+  "7_pain_d_epices"
+ ]
+}
