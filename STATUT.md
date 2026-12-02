@@ -17,6 +17,12 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 ## Questions pour Ivan
 - aucune
 
+## Série « Jeu des 3 différences » (en discussion, 2 déc.)
+- Idée d'Ivan : 7 Shorts par semaine (1 par jour, images en haut / en bas) + 1 vidéo longue de ~20 min. L'agent compose les scènes à partir des décors et personnages détourés.
+- Images d'origine reçues le 2 déc. : `comptines/a-la-ferme/depot/originaux/` (canard, chat, chien + mouton, cochon, mouton, poule, Louloup chante ; fond bleu uni) et `comptines/dans-la-jungle/depot/originaux/` (les 8 animaux + 4 Louloup explorateur, sur le décor jungle).
+- Manque pour la ferme : vache, cheval, décor de la ferme (à demander à Ivan).
+- En attente de la réponse d'Ivan : maquette d'un Short, voix (phrases génériques à générer une seule fois) et musique.
+
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
 - Test robot Kaggle : `comptines/test-robot` — échoué le 1er déc. (Hugging Face 429 « trop de requêtes » au téléchargement des modèles, lancé en même temps que Sous la mer). Pas relancé : la vraie demande Sous la mer a validé tout le robot. À supprimer lors d'une prochaine séance si Ivan est d'accord. Leçon : ne pas lancer 2 demandes Kaggle en même temps (limite Hugging Face sans jeton).
