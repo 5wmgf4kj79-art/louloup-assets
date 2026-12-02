@@ -95,15 +95,15 @@ def raw_frames(clip):
 def lou_img(clip, i):
     k = (clip, i)
     if k not in _lc:
-        if len(_lc) > 400: _lc.clear()
+        if len(_lc) > 160: _lc.clear()
         f = raw_frames(clip)[i].astype(np.int16); b, g, r = f[..., 0], f[..., 1], f[..., 2]
         key = (g > 150) & (g > r + 60) & (g > b + 60)
         f[..., 1] = np.minimum(g, np.maximum(r, b) + 8)          # supprime le liseré vert
         a = cv2.erode(np.where(key, 0, 255).astype(np.uint8), np.ones((3, 3), np.uint8))
         a = cv2.GaussianBlur(a, (3, 3), 0)
         rgba = np.dstack([cv2.cvtColor(f.astype(np.uint8), cv2.COLOR_BGR2RGB), a])
-        _lc[k] = cv2.resize(rgba, (LW, LH), interpolation=cv2.INTER_AREA).astype(np.float32)
-    return _lc[k]
+        _lc[k] = cv2.resize(rgba, (LW, LH), interpolation=cv2.INTER_AREA)
+    return _lc[k].astype(np.float32)
 def lou_at(tl, t):
     """Image RGBA (float) de Louloup à l'instant t (en images). Fondu entre images voisines + fondu de 3 images au raccord."""
     segs = tl.segs; j = 0
@@ -154,7 +154,7 @@ _cache = {}
 def game_screen(i, appear, progs, found):
     key = (i, round(appear, 2), tuple(round(p, 2) for p in progs), found)
     if key in _cache: return _cache[key]
-    if len(_cache) > 60: _cache.clear()
+    if len(_cache) > 12: _cache.clear()
     im = base_bg().copy(); pa, pb, circ = panels(i)
     for k, pn in enumerate([pa, pb]):
         if appear < 1:
@@ -166,7 +166,7 @@ def game_screen(i, appear, progs, found):
         lay = circles_layer(circ, progs)
         for k in range(2): im.alpha_composite(lay, (XS[k] + 12, Y0 + 12))
     d = ImageDraw.Draw(im); check_draw(d, found)
-    arr = np.asarray(im.convert('RGB')).astype(np.float32); _cache[key] = arr; return arr
+    arr = np.asarray(im.convert('RGB')); _cache[key] = arr; return arr.astype(np.float32)
 FRIENDS = None
 def title_screen(kind, t):
     global FRIENDS
@@ -254,7 +254,7 @@ def audio(tl, games, out):
         if k + 1 < len(chg): env[-xf:] = np.minimum(env[-xf:], np.linspace(1, 0, xf))
         bed[a:b] += seg * env[:, None]
     duck = np.convolve(vmask, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
-    m += bed * (0.24 - 0.11 * np.clip(duck * 1.5, 0, 1))[:, None]
+    m += bed * (0.30 - 0.16 * np.clip(duck * 1.5, 0, 1))[:, None]
     tt = np.arange(int(0.05 * SR)) / SR; tick = (np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 90) * 0.3).astype(np.float32)
     td = np.arange(int(1.2 * SR)) / SR
     ding = (sum(np.sin(2 * np.pi * f * td) * w for f, w in [(1318, 1), (2637, 0.4), (3951, 0.15)]) * np.exp(-td * 4) * 0.33).astype(np.float32)
