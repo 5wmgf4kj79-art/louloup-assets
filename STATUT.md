@@ -33,7 +33,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 ## Shorts espace à refaire (2 déc.)
 - Vidéos longues : on garde, rien à refaire.
 - Quiz : débordement du texte corrigé dans `quiz_gfx.card_word` (à re-rendre).
-- Ombres : nouveau concept (ombre + 3 choix) — maquette `comptines/espace/maquette_shorts/`, **attente validation Ivan**.
-- Reçus le 2 déc. : chanson, voix off, Louloup astronaute (`comptines/espace/depot/`). Les 8 Shorts espace sont programmés (publication 3→9 déc.) : on les refait tous, Ivan les remplace.
+- Ombres : nouveau concept (ombre + 3 choix) — maquette `comptines/espace/maquette_shorts/`, validé par Ivan le 2 déc. (« fais au mieux »).
+- Reçus le 2 déc. : chanson, Louloup astronaute (la voix off reçue était celle de la JUNGLE → rangée dans dans-la-jungle/depot ; **voix off espace à redemander**) (`comptines/espace/depot/`). Les 8 Shorts espace sont programmés (publication 3→9 déc.) : on les refait tous, Ivan les remplace.
 - Kaggle lancé le 2 déc. 23 h : 7 clips Louloup astronaute seulement (`runs/espace_anim.json`, branche claude/bold-lamport-u5p6xn ; suivi à lancer à la main sur cette branche : workflow kaggle-suivi).
-- Quiz : nouveau concept « réponses en images » — maquette `comptines/espace/maquette_shorts/quiz_*.jpg`, **attente validation Ivan**. Après validation : revoir les questions quiz des kits Noël et suivants (voix pas encore générées).
+- Quiz : nouveau concept « réponses en images » — maquette `comptines/espace/maquette_shorts/quiz_*.jpg`, validé par Ivan le 2 déc. (« fais au mieux »). Après validation : revoir les questions quiz des kits Noël et suivants (voix pas encore générées).
