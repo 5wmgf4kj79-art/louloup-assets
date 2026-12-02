@@ -18,10 +18,11 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - aucune
 
 ## Série « Jeu des 3 différences » (en discussion, 2 déc.)
-- Idée d'Ivan : 7 Shorts par semaine (1 par jour, images en haut / en bas) + 1 vidéo longue de ~20 min. L'agent compose les scènes à partir des décors et personnages détourés.
+- Décidé : 2 vidéos longues de 20 min par semaine (~22 jeux chacune), montées le samedi avec la comptine. L'agent compose les scènes à partir des décors et personnages détourés.
 - Images d'origine reçues le 2 déc. : `comptines/a-la-ferme/depot/originaux/` (canard, chat, chien + mouton, cochon, mouton, poule, Louloup chante ; fond bleu uni) et `comptines/dans-la-jungle/depot/originaux/` (les 8 animaux + 4 Louloup explorateur, sur le décor jungle).
 - Manque pour la ferme : vache, cheval, décor de la ferme (à demander à Ivan).
-- En attente de la réponse d'Ivan : maquette d'un Short, voix (phrases génériques à générer une seule fois) et musique.
+- Reçus le 2 déc. : 4 instrumentales (ferme, jungle, espace, sous la mer) + voix off générique ElevenLabs (à vérifier). Pas encore sur GitHub (dépôt bloqué par le système, à refaire).
+- Prochaine étape : maquette d'un jeu à faire valider par Ivan.
 
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
