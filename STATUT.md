@@ -23,7 +23,8 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Manque pour la ferme : vache, cheval, décor de la ferme (à demander à Ivan).
 - Reçus le 2 déc. : 4 instrumentales (ferme, jungle, espace, sous la mer) + voix off générique ElevenLabs (à vérifier). Pas encore sur GitHub (dépôt bloqué par le système, à refaire).
 - Voix off vérifiée (25 phrases OK, transcription dans `comptines/3-differences/voix/`).
-- Maquette envoyée le 2 déc. (`comptines/3-differences/maquette/`, script `outils/differences/`) : en attente de validation d'Ivan avant la 1re vidéo de 20 min.
+- Maquette validée le 2 déc. Vidéo 1 montée le 2 déc. (20 min 18, 25 jeux : sous la mer 7, jungle 6, ferme 6, espace 6 ; plan `comptines/3-differences/plan_video_01.json`) et envoyée à Ivan dans la conversation : **en attente de son avis**. Ensuite : miniature + texte YouTube, puis 2 vidéos chaque samedi.
+- Livraison : les releases GitHub sont refusées dans les sessions cloud → envoyer la vidéo dans la conversation (+ copie compressée dans `louloup-videos/3-differences/`).
 
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.

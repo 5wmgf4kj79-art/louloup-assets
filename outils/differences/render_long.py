@@ -253,7 +253,8 @@ def audio(tl, games, out):
         if k > 0: env[:xf] = np.linspace(0, 1, xf)
         if k + 1 < len(chg): env[-xf:] = np.minimum(env[-xf:], np.linspace(1, 0, xf))
         bed[a:b] += seg * env[:, None]
-    duck = np.convolve(vmask, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+    k = int(0.25 * SR); cs = np.concatenate([[0], np.cumsum(vmask)]); idx = np.arange(n)
+    duck = (cs[np.minimum(idx + k // 2, n)] - cs[np.maximum(idx - k // 2, 0)]) / k
     m += bed * (0.30 - 0.16 * np.clip(duck * 1.5, 0, 1))[:, None]
     tt = np.arange(int(0.05 * SR)) / SR; tick = (np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 90) * 0.3).astype(np.float32)
     td = np.arange(int(1.2 * SR)) / SR
