@@ -244,7 +244,7 @@ def audio(tl, games, out):
     chg = [(0.0, starts[0][1])] + [(t, mo) for (t, mo), (tp, mp) in zip(starts[1:], starts[:-1]) if mo != mp]
     bed = np.zeros((n, 2), np.float32); xf = int(1.5 * SR)
     for k, (t, mo) in enumerate(chg):
-        trk = load(MUS + mo + '.m4a'); t_end = chg[k + 1][0] if k + 1 < len(chg) else n / SR
+        trk = load(MUS + {'dans-la-jungle': 'jungle', 'a-la-ferme': 'ferme'}.get(mo, mo) + '.m4a'); t_end = chg[k + 1][0] if k + 1 < len(chg) else n / SR
         a, b = int(t * SR), min(n, int(t_end * SR) + xf); seg = np.zeros((b - a, 2), np.float32); p = 0; ov = int(1.0 * SR)
         while p < len(seg):
             c = trk.copy(); c[:ov] *= np.linspace(0, 1, ov)[:, None]; c[-ov:] *= np.linspace(1, 0, ov)[:, None]
