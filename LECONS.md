@@ -60,6 +60,12 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Shorts 1080×1920 : **les 2 Shorts d'un même jour ont des couleurs différentes**, **chaque miniature a une pose de Louloup différente**.
 - Script : `miniatures.py`.
 
+## Jeu des 3 différences (maquette validée le 2 déc.)
+- Écran 1920×1080 : fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images côte à côte (900×506, cadre blanc), Louloup en bas à gauche, compte à rebours au centre, 3 ronds qui se cochent à droite. Réponses : cercles rouges contour blanc sur les 2 images, un par un.
+- **Couleurs** : un personnage qui change de couleur doit rester bien visible sur son décor et bien différent de l'original (refusé : poisson-clown devenu bleu sur la mer bleue). Choisir la nouvelle couleur automatiquement loin de la couleur du décor autour.
+- Différences bien visibles pour les 2-6 ans : disparition, couleur, taille nettement plus grande, retourné, personnage en plus.
+- Script : `outils/differences/`.
+
 ## Ordre de publication (fixe, toutes les semaines)
 J1 Chanson seule · J2 Short quiz 1 + Short ombres 1 · J3 Chanson + quiz · J4 Shorts 2 · J5 Jeu « Qui se cache ? » · J6 Shorts 3 · J7 Shorts 4. Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz_1.mp4`, `J2_Short_ombres_1.mp4`… et miniatures `J1_Chanson_seule.jpg`, etc.
@@ -89,3 +95,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-01 : le notebook Kaggle clone la branche **main** → les fichiers d'Ivan doivent être sur main (Ivan a autorisé le push sur main). Sous la mer : 12 fichiers reçus dans la conversation, animations lancées le soir même.
 - 2026-12-02 : contrôle du soir — animations Sous la mer prêtes et vérifiées. Test robot échoué (Hugging Face 429 car 2 demandes Kaggle lancées en même temps) : espacer les lancements.
 - 2026-12-02 : nouvelle série « Jeu des 3 différences » décidée : 2 vidéos longues de 20 min par semaine (~22 jeux chacune), montées le samedi avec la comptine, Ivan programme le dimanche. 7 vidéos/semaine déconseillées (risque YouTube « contenu répétitif » + qualité). Musique = instrumentales des comptines (envoyées par Ivan via CapCut) à ~20 %. Voix off générique générée une seule fois (25 phrases, réutilisée toutes les semaines). Maquette à valider avant de produire.
+- 2026-12-02 : maquette 3 différences validée (« parfait ») avec une règle : attention aux couleurs (pas de bleu sur fond bleu).
