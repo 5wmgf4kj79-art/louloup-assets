@@ -32,7 +32,7 @@ def hue_shift(im, deg):
     out = np.concatenate([cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB), a[..., 3:]], -1)
     return Image.fromarray((out * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 
-def render_scene(decor, items, W=1600, H=900):
+def render_scene(decor, items, W=1600, H=900, shadow=True):
     """items: liste de dict(img, x, y (centre bas), h, flip, hue, hidden). Retourne image + boîtes."""
     sc = decor.convert('RGBA').resize((W, H), Image.LANCZOS); boxes = []
     for it in items:
@@ -43,8 +43,9 @@ def render_scene(decor, items, W=1600, H=900):
         x, y = int(it['x'] - w / 2), int(it['y'] - h)
         boxes.append((x, y, x + w, y + h))
         if not it.get('hidden'):
-            sh = Image.new('RGBA', (w, h // 6), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((w * .15, 0, w * .85, h // 6 - 1), fill=(0, 20, 50, 70))
-            sc.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (x, y + h - h // 12))
+            if it.get('shadow', shadow):
+              sh = Image.new('RGBA', (w, h // 6), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((w * .15, 0, w * .85, h // 6 - 1), fill=(0, 20, 50, 70))
+              sc.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (x, y + h - h // 12))
             sc.alpha_composite(im, (x, y))
     return sc, boxes
 
