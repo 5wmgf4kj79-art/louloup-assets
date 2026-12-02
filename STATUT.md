@@ -22,7 +22,8 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Images d'origine reçues le 2 déc. : `comptines/a-la-ferme/depot/originaux/` (canard, chat, chien + mouton, cochon, mouton, poule, Louloup chante ; fond bleu uni) et `comptines/dans-la-jungle/depot/originaux/` (les 8 animaux + 4 Louloup explorateur, sur le décor jungle).
 - Manque pour la ferme : vache, cheval, décor de la ferme (à demander à Ivan).
 - Reçus le 2 déc. : 4 instrumentales (ferme, jungle, espace, sous la mer) + voix off générique ElevenLabs (à vérifier). Pas encore sur GitHub (dépôt bloqué par le système, à refaire).
-- Prochaine étape : maquette d'un jeu à faire valider par Ivan.
+- Voix off vérifiée (25 phrases OK, transcription dans `comptines/3-differences/voix/`).
+- Maquette envoyée le 2 déc. (`comptines/3-differences/maquette/`, script `outils/differences/`) : en attente de validation d'Ivan avant la 1re vidéo de 20 min.
 
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
