@@ -54,7 +54,7 @@ def build(games):
     tl = TL(); rng = random.Random(7)
     # intro
     tl.ev.append(('intro', tl.t))
-    for p in ['intro_coucou', 'intro_aujourdhui', 'intro_regarde_images', 'intro_ressemblent', 'intro_cest_parti']: tl.parle(p)
+    tl.parle('intro_aujourdhui')          # intro courte (Ivan : l'intro de 20 s était beaucoup trop longue)
     starts = ['debut_maintenant', 'debut_yeux', 'debut_encore']; praises = ['bravo_oeil', 'bravo_genial', 'bravo_toutes', 'bravo']
     N = len(games)
     for i, g in enumerate(games):

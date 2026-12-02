@@ -64,6 +64,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Écran 1920×1080 : fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images côte à côte (900×506, cadre blanc), Louloup en bas à gauche, compte à rebours au centre, 3 ronds qui se cochent à droite. Réponses : cercles rouges contour blanc sur les 2 images, un par un.
 - **Couleurs** : un personnage qui change de couleur doit rester bien visible sur son décor et bien différent de l'original (refusé : poisson-clown devenu bleu sur la mer bleue). Choisir la nouvelle couleur automatiquement loin de la couleur du décor autour.
 - Différences bien visibles pour les 2-6 ans : disparition, couleur, taille nettement plus grande, retourné, personnage en plus.
+- Intro **très courte** (~5 s, une seule phrase) : l'intro de 20 s a été refusée (« beaucoup trop longue »).
 - Script : `outils/differences/`.
 
 ## Ordre de publication (fixe, toutes les semaines)
@@ -97,3 +98,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-02 : nouvelle série « Jeu des 3 différences » décidée : 2 vidéos longues de 20 min par semaine (~22 jeux chacune), montées le samedi avec la comptine, Ivan programme le dimanche. 7 vidéos/semaine déconseillées (risque YouTube « contenu répétitif » + qualité). Musique = instrumentales des comptines (envoyées par Ivan via CapCut) à ~20 %. Voix off générique générée une seule fois (25 phrases, réutilisée toutes les semaines). Maquette à valider avant de produire.
 - 2026-12-02 : maquette 3 différences validée (« parfait ») avec une règle : attention aux couleurs (pas de bleu sur fond bleu).
 - 2026-12-02 : vidéo 1 « 3 différences » montée (script `outils/differences/render_long.py`). Pièges : rendu 4 processus = manque de mémoire (un morceau tué) → caches réduits ; liseré vert autour de Louloup → despill g≤max(r,b)+8 + érosion 1 px ; Hugging Face demande us.aws.cdn.hf.co + cas-server.xethub.hf.co (environnement « louloup-assets »).
+- 2026-12-02 : Ivan a revu les Shorts espace : **texte qui déborde des cartes-réponses** (inacceptable, la taille du texte doit s'adapter au cadre) ; **jeu des ombres à revoir** (une ombre seule, l'enfant ne peut pas deviner) et détourages à soigner ; intro des 3 différences trop longue.
