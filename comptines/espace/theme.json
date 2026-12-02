@@ -1,0 +1,17 @@
+{
+ "theme": "espace",
+ "titre": "Dans l'espace avec Louloup",
+ "dossier_pc": "Louloup dans l'espace",
+ "personnages": [
+  "1_fusee",
+  "2_lune",
+  "3_etoile",
+  "4_alien",
+  "5_robot",
+  "6_saturne",
+  "7_soleil",
+  "8_soucoupe"
+ ],
+ "tenue_en": "a white and blue astronaut spacesuit with yellow details, a small white backpack, white gloves, white and blue boots and black glasses",
+ "actions": {}
+}
