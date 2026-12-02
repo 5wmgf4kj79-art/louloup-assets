@@ -87,3 +87,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-01 : le fichier .m4a de Suno contient les paroles minutées (piste sous-titres) → extraites dans `paroles_suno.srt`, utile pour le montage.
 - 2026-12-01 : Ivan joint l'image de Louloup en tenue (fond vert) quand il génère les personnages → les textes des personnages commencent par « utiliser l'image jointe seulement comme référence de style, ne pas dessiner le loup ».
 - 2026-12-01 : le notebook Kaggle clone la branche **main** → les fichiers d'Ivan doivent être sur main (Ivan a autorisé le push sur main). Sous la mer : 12 fichiers reçus dans la conversation, animations lancées le soir même.
+- 2026-12-02 : contrôle du soir — animations Sous la mer prêtes et vérifiées. Test robot échoué (Hugging Face 429 car 2 demandes Kaggle lancées en même temps) : espacer les lancements.
