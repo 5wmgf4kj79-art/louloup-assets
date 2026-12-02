@@ -1,0 +1,30 @@
+[excited] Coucou les amis ! C'est moi Loulou !
+[cheerful] Aujourd'hui, on joue au jeu des 3 différences !
+[playful] Regarde bien les deux images. Elles se ressemblent... mais 3 choses ont changé !
+[excited] Tu es prêt ? C'est parti !
+
+[excited] Est-ce que tu peux trouver les 3 différences ?
+
+[curious] Trouve les 3 différences !
+[curious] Et maintenant, regarde bien !
+[curious] Ouvre grand tes yeux !
+[playful] Encore un jeu ! Cherche bien !
+[playful] Celle-ci est un peu plus difficile !
+[mysterious] Et la dernière, la plus difficile !
+
+[whispers] Regarde bien partout...
+[playful] Plus que quelques secondes !
+
+[cheerful] Voilà les réponses !
+[happy] Et d'une !
+[happy] Et de deux !
+[happy] Et de trois !
+
+[happy] Bravo !
+[happy] Super ! Tu as l'œil !
+[excited] Génial, bien joué !
+[happy] Tu les as toutes trouvées ? Bravo !
+
+[cheerful] Bravo ! Tu as trouvé toutes les différences !
+[excited] Tu es un vrai champion !
+[happy] À très bientôt avec Loulou !
