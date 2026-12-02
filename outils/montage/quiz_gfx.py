@@ -16,8 +16,23 @@ def txt(d,xy,s,size,fill='#FFD23F',anchor='mm',sw=8):
 def card_img(n,w=600,h=338):
     img=frame(n).resize((w,h),Image.LANCZOS); m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),36,fill=255)
     out=Image.new('RGBA',(w+24,h+24),(0,0,0,0)); ImageDraw.Draw(out).rounded_rectangle((0,0,w+23,h+23),46,fill='white'); out.paste(img,(12,12),m); return out
+def fit_lines(s,maxw,maxh,size=78,mini=34):
+    # Texte toujours DANS la carte : on réduit la taille, puis on passe sur 2 lignes (leçon 2 déc.)
+    for sz in range(size,mini-1,-2):
+        f=font(sz); words=s.split()
+        if f.getlength(s)<=maxw and sz*1.05<=maxh: return [s],sz
+        if len(words)>1:
+            best=None
+            for k in range(1,len(words)):
+                a,b=' '.join(words[:k]),' '.join(words[k:]); m=max(f.getlength(a),f.getlength(b))
+                if best is None or m<best[0]: best=(m,[a,b])
+            if best[0]<=maxw and sz*2.2<=maxh: return best[1],sz
+    return [s],mini
 def card_word(s,w=560,h=190):
-    out=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(out); d.rounded_rectangle((0,0,w-1,h-1),46,fill='white'); txt(d,(w//2,h//2),s,78,fill='#1B3A6B',sw=0); return out
+    out=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(out); d.rounded_rectangle((0,0,w-1,h-1),46,fill='white')
+    lines,sz=fit_lines(s,w-60,h-36)
+    for i,l in enumerate(lines): txt(d,(w//2,int(h//2+(i-(len(lines)-1)/2)*sz*1.08)),l,sz,fill='#1B3A6B',sw=0)
+    return out
 def mark(cd,state):
     if state=='ok':
         g=Image.new('RGBA',cd.size,(0,0,0,0)); d=ImageDraw.Draw(g); d.rounded_rectangle((0,0,cd.width-1,cd.height-1),46,outline='#3CC85A',width=20)

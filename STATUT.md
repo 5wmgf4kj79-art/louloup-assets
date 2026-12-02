@@ -29,3 +29,9 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
 - Test robot Kaggle : `comptines/test-robot` — échoué le 1er déc. (Hugging Face 429 « trop de requêtes » au téléchargement des modèles, lancé en même temps que Sous la mer). Pas relancé : la vraie demande Sous la mer a validé tout le robot. À supprimer lors d'une prochaine séance si Ivan est d'accord. Leçon : ne pas lancer 2 demandes Kaggle en même temps (limite Hugging Face sans jeton).
+
+## Shorts espace à refaire (2 déc.)
+- Vidéos longues : on garde, rien à refaire.
+- Quiz : débordement du texte corrigé dans `quiz_gfx.card_word` (à re-rendre).
+- Ombres : nouveau concept (ombre + 3 choix) — maquette `comptines/espace/maquette_shorts/`, **attente validation Ivan**.
+- Pour re-rendre : voix off espace MP3, chanson espace MP3, image Louloup astronaute (fond vert) + quels Shorts espace sont déjà publiés.
