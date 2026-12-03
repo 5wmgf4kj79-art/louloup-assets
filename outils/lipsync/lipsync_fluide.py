@@ -33,6 +33,11 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
             pics = [int((j + 0.5) * (b - a) / len(v)) for j in range(len(v))]
         bornes = [0] + [(pics[j] + pics[j + 1]) // 2 for j in range(len(pics) - 1)] + [b - a]
         suivant = mots[m + 1][2].strip().lower() if m + 1 < len(mots) else ''
+        # fin réelle du mot = quand la voix retombe sous 30 % du dernier pic (whisper rallonge souvent les mots)
+        fin = len(seg)
+        for i in range(pics[-1] + 1, len(seg)):
+            if seg[i] < 0.3 * seg[pics[-1]]: fin = i; break
+        bornes[-1] = min(bornes[-1], fin + 1)
         for j, c in enumerate(v):
             lo, hi, pk = bornes[j], bornes[j + 1], pics[j]
             ferme_debut = j == 0 and re.match(r'[mbp]', txt)
@@ -50,6 +55,7 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
 
 
 PAS = 0.25
+SEUIL_RACCORD = float(os.environ.get('LOULOUP_SEUIL_RACCORD', '0.9'))
 
 def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=None, sauts=None):
     K = len(ouv_k); P = np.arange(0, K - 1 + 1e-9, PAS); S = len(P)
@@ -59,7 +65,7 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=N
     bloque = np.zeros(S) if interdit is None else np.interp(P, np.arange(K), interdit.astype(float)) * 1e6
     rd = np.interp(P, np.arange(K), rond) if rond is not None else np.full(S, 2.0)
     def loc(i):
-        c = 30.0 * (o - cible[i]) ** 2 + bloque
+        c = 30.0 * (o - cible[i]) ** 2 + 40.0 * np.clip(o - cible[i] - 0.1, 0, None) ** 2 + bloque
         if voy is not None and cible[i] > 0.1:
             if voy[i] == 'O': c = c + 8.0 * np.clip(rd - 1.25, 0, None) ** 2      # « ou / o » : bouche ronde
             elif voy[i] in ('A', 'E'): c = c + 2.0 * np.clip(1.7 - rd, 0, None) ** 2
@@ -114,7 +120,7 @@ def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', 
     Dv = np.sqrt(((vis[:, None, :] - vis[None, :, :]) ** 2).mean(2))
     pas_nat = np.mean([Dv[k, k + 1] for k in range(len(F) - 1)])
     sauts = [(int(k1 / PAS), int(k2 / PAS)) for k1 in range(len(F) - 1) for k2 in range(len(F) - 1)
-             if abs(k1 - k2) > 2 and Dv[k1, k2] < 0.6 * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
+             if abs(k1 - k2) > 2 and Dv[k1, k2] < SEUIL_RACCORD * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
     print(len(sauts), 'raccords invisibles possibles')
     g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
     cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2   # bouche bien ouverte
@@ -126,7 +132,16 @@ def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', 
     tmp = sortie + '.video.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(FPS),
                           '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', tmp], stdin=subprocess.PIPE)
-    for f in seq:
+    # stabilisation : la position de la tête (lunettes) suit une trajectoire lissée -> pas de petit saut aux raccords
+    tp = json.load(open(os.path.join(os.path.dirname(mesures), 'tete_position.json')))
+    tx = np.array([t['x'] for t in tp], float); ty = np.array([t['y'] for t in tp], float)
+    hx, hy = np.interp(pos, np.arange(len(tx)), tx), np.interp(pos, np.arange(len(ty)), ty)
+    gs = np.exp(-0.5 * (np.arange(-8, 9) / 3.0) ** 2); gs /= gs.sum()
+    lisse = lambda v: np.convolve(np.pad(v, 8, mode='edge'), gs, 'valid')
+    dxs, dys = lisse(hx) - hx, lisse(hy) - hy
+    for f, ddx, ddy in zip(seq, dxs, dys):
+        M = np.float32([[1, 0, ddx], [0, 1, ddy]])
+        f = cv2.warpAffine(f, M, (f.shape[1], f.shape[0]), borderMode=cv2.BORDER_REPLICATE)
         al = alpha_vert(f); im = despill(f)
         al = cv2.resize(al, (W, H), interpolation=cv2.INTER_AREA)[..., None].astype(np.float32) / 255
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
