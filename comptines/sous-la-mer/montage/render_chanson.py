@@ -50,7 +50,7 @@ LX, LY = (W - LW) // 2, H - LH + 40 - 130
 
 def lou_frame(kind, lt):
     clip, seq = seqs[kind]
-    return lou_frame_idx(clip, seq[int(lt * 24) % len(seq)], False)
+    return lou_frame_idx(clip, seq[int(round(lt * 24)) % len(seq)], False)
 
 def lou_frame_idx(clip, i, mir, img=None):
     f = (lou_src[clip][i] if img is None else img).astype(np.int32)
@@ -135,13 +135,19 @@ def bounce(t):  # rebond d'entrée
     return 1.0 + 0.04 * np.sin((t - 0.6) * 5), 0
 
 # --- timeline (temps de la chanson d'origine)
-T = [(0, 2.66, 'titre'), (2.66, 5.0, 'S:1_attente_coucou:61'), (5.0, 7.02, 'S:2_montre:2'), (7.02, 8.10, 'L:danse'),
-     (8.10, 10.46, 'S:1_attente_coucou:4'), (10.46, 13.92, 'S:6_danse_marche:13'), (13.92, 16.56, 'S:1_attente_coucou:54'), (16.56, 19.76, 'S:2_montre:40'),
-     (19.76, 26.80, 'C:1_poisson_clown'), (26.80, 32.84, 'C:2_pieuvre'), (32.84, 39.36, 'C:3_baleine'), (39.36, 46.34, 'C:4_crabe'),
-     (46.34, 48.24, 'S:1_attente_coucou:5'), (48.24, 51.50, 'S:6_danse_marche:39'), (51.50, 54.58, 'S:1_attente_coucou:42'), (54.58, 57.76, 'S:2_montre:2'),
-     (57.76, 64.64, 'C:5_tortue'), (64.64, 70.88, 'C:6_meduse'), (70.88, 77.26, 'C:7_etoile_de_mer'), (77.26, 83.82, 'C:8_dauphin'),
-     (83.82, 86.72, 'S:7_parle_ecoute:47'), (86.72, 89.88, 'C:1_poisson_clown'), (89.88, 92.56, 'C:6_meduse'), (92.56, 95.96, 'L:danse'),
-     (95.96, 98.64, 'S:6_danse_marche:2'), (98.64, CUT0, 'S:1_attente_coucou:4')]
+# temps = marqueurs de phrases (transcription v2 avec les vraies paroles, vérifiée voix seule + chanson)
+T = [(0, 1.68, 'titre'), (1.68, 4.08, 'S:A'), (4.08, 6.76, 'S:B'), (6.76, 8.16, 'L:danse'),
+     (8.16, 10.48, 'S:C'), (10.48, 13.92, 'S:D'), (13.92, 16.96, 'S:E'), (16.96, 19.76, 'S:F'),
+     (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
+     (46.28, 48.32, 'S:G'), (48.32, 51.96, 'S:H'), (51.96, 54.78, 'S:I'), (54.78, 57.76, 'S:J'),
+     (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
+     (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'L:danse'),
+     (96.24, 98.66, 'S:L'), (98.66, CUT0, 'S:M')]
+import json as _j, os as _o
+T_BRUT = list(T)
+_PL = CFG.WORK + '/ls/plans_v3.json'
+if _o.path.exists(_PL):
+    _p = _j.load(open(_PL)); T = [(a, b, f"S:{_p[k[2:]][0]}:{_p[k[2:]][1]}" if k.startswith('S:') and len(k) == 3 else k) for a, b, k in T]
 # outro (temps de sortie)
 o = CUT0
 for n in names:
@@ -170,9 +176,9 @@ def lou_ref(t):
     if k.startswith('S:'):
         _, clip, st = k.split(':'); dur = b - a
         st = max(0, min(int(st), 120 - int(dur * 24)))
-        return clip, min(120, st + int(lt * 24))
+        return clip, min(120, st + int(round(lt * 24)))
     if k == 'L:danse':
-        clip, seq = seqs['danse']; return clip, seq[int(lt * 24) % len(seq)]
+        clip, seq = seqs['danse']; return clip, seq[int(round(lt * 24)) % len(seq)]
     return None
 
 def render(t):

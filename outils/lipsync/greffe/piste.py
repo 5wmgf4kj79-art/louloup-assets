@@ -8,7 +8,7 @@ from lipsync_fluide import cibles_precises
 from greffe import greffer2 as greffer
 import render_chanson as RC
 W0 = '/home/user/work_mer'
-VOC = '/home/user/sep/955717e8/chanson/vocals.wav'; MOTS = '/home/user/louloup-assets/comptines/sous-la-mer/transcription_chanson_voix.json'
+VOC = '/home/user/sep/955717e8/chanson/vocals.wav'; MOTS = '/home/user/work_mer/ls/mots_v2.json'   # transcription v2 (vraies paroles en invite, marqueurs de phrases)
 FPS = 24
 lib = json.load(open(f'{W0}/ls/biblio.json'))
 L = {(l['clip'], l['i']): l for l in lib}
@@ -24,7 +24,7 @@ cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2
 
 # --- repères des images cibles (interpolés dans le clip si les yeux manquent)
 def reperes_cible(clip, i):
-    def ok(l): return l.get('yeux') and 30 < l['d'] < 44 and abs(l['ang']) < 18
+    def ok(l): return l.get('yeux') and 32 < l['d'] < 42 and abs(l['ang']) < 14 and 0.45 < l['pitch'] < 0.72
     for dd in range(0, 15):
         for j in (i - dd, i + dd):
             l = L.get((clip, j))
@@ -40,7 +40,9 @@ def reperes_cible(clip, i):
 cibles_rep = [reperes_cible(*r) for _, r in refs]
 
 # --- donneuses
-good = [l for l in lib if l.get('yeux') and 32 < l['d'] < 42 and abs(l['ang']) < 14 and 0.45 < l['pitch'] < 0.7]
+good = [l for l in lib if l.get('yeux') and 32 < l['d'] < 42 and abs(l['ang']) < 14 and 0.45 < l['pitch'] < 0.7
+        and l['clip'] not in ('3_reflechit_pouce', '4_applaudit_saute')]   # pas de main près du museau
+print('donneuses', len(good))
 K = len(good)
 o_d = np.clip((np.array([l['rouge'] for l in good]) - 40) / 180.0, 0, 1)
 yaw_d = np.array([l['yaw'] for l in good]); pit_d = np.array([l['pitch'] for l in good])
@@ -93,19 +95,42 @@ for clip in sorted(set([r[0] for _, r in refs] + [good[k]['clip'] for k in ch]))
 out = f'{W0}/piste_bouche.mp4'
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{LS[0]}x{LS[1]}', '-r', '24', '-i', '-',
                       '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv444p', out], stdin=subprocess.PIPE)
-index = {}; n_saut = 0
+index = {}; n_saut = 0; n_taille = 0; n_interp = 0
+def fiable(t):
+    fi, (clip, i) = refs[t]; R = cibles_rep[t]; lt = L[(clip, i)]
+    if R is None or not lt['ok'] or not lt.get('yeux'): return False
+    voisins = [L.get((clip, j)) for j in (i - 2, i - 1, i + 1, i + 2)]
+    vn = [v['nez'] for v in voisins if v and v['ok']]
+    return not (vn and np.hypot(*(np.array(lt['nez']) - np.median(vn, 0))) > 6)
+FI = [fiable(t) for t in range(len(refs))]
+def interp(t):
+    # clignement / nez mal vu : repères interpolés entre les images fiables voisines du même plan (max 4 images)
+    a = next((u for u in range(t - 1, t - 5, -1) if u >= 0 and FI[u] and refs[t][0] - refs[u][0] == t - u), None)
+    b = next((u for u in range(t + 1, t + 5) if u < len(refs) and FI[u] and refs[u][0] - refs[t][0] == u - t), None)
+    if a is None or b is None: return None
+    w = (t - a) / (b - a); Ra, Rb = cibles_rep[a], cibles_rep[b]
+    mix = lambda k: ((1 - w) * np.array(Ra[k]) + w * np.array(Rb[k])).tolist()
+    nz = mix('nez'); bx = list(Ra['nez_box']); bx[0] += nz[0] - Ra['nez'][0]; bx[1] += nz[1] - Ra['nez'][1]
+    return dict(Ra, og=mix('og'), od=mix('od'), nez=nz, nez_box=bx)
 for t, (fi, (clip, i)) in enumerate(refs):
     T = hd_all[clip][i]; R = cibles_rep[t]; D = good[ch[t]]
     lt = L[(clip, i)]; fi_c = cible[fi]
     sauter = R is None or not lt['ok']
-    if not sauter:   # nez mal repéré (tête qui tourne vite) : on ne greffe pas
-        voisins = [L.get((clip, j)) for j in (i - 2, i - 1, i + 1, i + 2)]
-        vn = [v['nez'] for v in voisins if v and v['ok']]
-        if vn and np.hypot(*(np.array(lt['nez']) - np.median(vn, 0))) > 6: sauter = True
-    if not sauter and abs(np.clip((lt['rouge'] - 40) / 180, 0, 1) - fi_c) < 0.12 and fi_c < 0.15: sauter = True   # sa propre bouche est déjà juste (fermée)
+    if not FI[t]:
+        Ri = interp(t)
+        if Ri is not None: R = Ri; sauter = False; n_interp += 1
+        elif R is not None and lt['ok']:   # comme en V2 : repères du clip, sauf si le nez saute
+            vn = [v['nez'] for v in (L.get((clip, j)) for j in (i - 2, i - 1, i + 1, i + 2)) if v and v['ok']]
+            sauter = bool(vn and np.hypot(*(np.array(lt['nez']) - np.median(vn, 0))) > 6)
+        else: sauter = True
+    if not sauter and lt['ok'] and abs(np.clip((lt.get('rouge', 40) - 40) / 180, 0, 1) - fi_c) < 0.12 and fi_c < 0.15: sauter = True   # sa propre bouche est déjà juste (fermée)
+    if not sauter:   # contrôle de taille / angle de l'alignement
+        M_, _ = cv2.estimateAffinePartial2D(np.float32([D['og'], D['od'], D['nez']]), np.float32([R['og'], R['od'], R['nez']]))
+        sc = np.hypot(M_[0, 0], M_[1, 0]); an = abs(np.degrees(np.arctan2(M_[1, 0], M_[0, 0])))
+        if not (0.85 < sc < 1.18 and an < 12): sauter = True; n_taille += 1
     img = T if sauter else greffer(T, R, hd_all[D['clip']][D['i']], D, ech)
     n_saut += sauter
     p.stdin.write(img.tobytes()); index[fi] = t
 p.stdin.close(); p.wait()
-json.dump(index, open(out + '.json', 'w')); print('images sans greffe', n_saut)
+json.dump(index, open(out + '.json', 'w')); print('images sans greffe', n_saut, 'dont contrôle taille', n_taille, 'repères interpolés', n_interp)
 json.dump(dict(refs=[[fi, list(r)] for fi, r in refs], donneuses=[[good[k]['clip'], good[k]['i']] for k in ch], cible=[float(x) for x in cs], ouv=[float(x) for x in o_ch]), open(f'{W0}/ls/choix.json', 'w'))
