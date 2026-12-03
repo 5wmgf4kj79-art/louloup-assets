@@ -61,6 +61,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Script : `miniatures.py`.
 
 ## Jeu des 3 différences (maquette validée le 2 déc.)
+- Ivan 3 déc. : vidéo 1 « presque parfaite », publiée telle quelle. Pour la suite, qualité de vrai « jeu des différences » : ne jamais mettre 2 différences du même type (ex. 2 personnages qui disparaissent) proches l'une de l'autre, sinon on confond qui manque où. Répartir les différences dans des zones bien séparées de l'image, varier les types. S'inspirer des meilleurs jeux des 7 différences.
 - Écran 1920×1080 : fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images côte à côte (900×506, cadre blanc), Louloup en bas à gauche, compte à rebours au centre, 3 ronds qui se cochent à droite. Réponses : cercles rouges contour blanc sur les 2 images, un par un.
 - **Couleurs** : un personnage qui change de couleur doit rester bien visible sur son décor et bien différent de l'original (refusé : poisson-clown devenu bleu sur la mer bleue). Choisir la nouvelle couleur automatiquement loin de la couleur du décor autour.
 - Différences bien visibles pour les 2-6 ans : disparition, couleur, taille nettement plus grande, retourné, personnage en plus.
