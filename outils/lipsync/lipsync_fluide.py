@@ -134,53 +134,72 @@ def rendre(F, pos, Dv=None, seuil=None):
         out.append(F[a] if t < 0.02 or a + 1 >= K else fondu_flot(F[a], F[a + 1], t))
     return out
 
+class Tete:
+    """Calcule une fois le trajet dans la vidéo Kling pour [t0, t1] ; tete(i) donne l'image i (BGR + alpha), stabilisée.
+    À utiliser dans les montages : on pose ce calque où on veut (et on peut le déplacer / zoomer)."""
+    def __init__(self, kling, mesures, wav, mots, t0, t1, vmax=2.5):
+        self.t0, self.t1 = t0, t1
+        F = lire(kling); self.F = F
+        yeux = np.array(json.load(open(os.path.join(os.path.dirname(mesures), 'yeux.json')))['yeux'])
+        interdit_k = np.convolve(yeux < 38000, np.ones(5), 'same') > 0      # yeux fermés : on n'y reste pas
+        d = json.load(open(mesures)); a = np.array(d['aire_bouche'], float)  # ouverture_v2.json (vérifiée à l'œil)
+        lo, hi = np.percentile(a, 2), np.percentile(a, 98); ouv_k = np.clip((a - lo) / (hi - lo), 0, 1)
+        ouv_k = np.convolve(np.pad(ouv_k, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
+        cible, voy = cibles_precises(wav, mots, t0, t1)
+        rond = np.array(d['largeur'], float) / np.maximum(np.array(d['hauteur'], float), 1)
+        rond = np.where(a > np.percentile(a, 30), rond, 2.5)
+        vis = np.array([cv2.resize(cv2.cvtColor(f[150:1080, 480:1440], cv2.COLOR_BGR2GRAY), (48, 46)).astype(np.float32).ravel() / 255 for f in F])
+        Dv = np.sqrt(((vis[:, None, :] - vis[None, :, :]) ** 2).mean(2))
+        pas_nat = np.mean([Dv[k, k + 1] for k in range(len(F) - 1)])
+        sauts = [(int(k1 / PAS), int(k2 / PAS)) for k1 in range(len(F) - 1) for k2 in range(len(F) - 1)
+                 if abs(k1 - k2) > 2 and Dv[k1, k2] < SEUIL_RACCORD * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
+        g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
+        cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2   # bouche bien ouverte
+        self.pos = pos = trajet(ouv_k, cible, vmax, interdit_k, cible > 0.05, rond, voy, sauts)
+        # stabilisation : la position de la tête (lunettes) suit une trajectoire lissée -> pas de petit saut aux raccords
+        tp = json.load(open(os.path.join(os.path.dirname(mesures), 'tete_position.json')))
+        tx = np.array([t['x'] for t in tp], float); ty = np.array([t['y'] for t in tp], float)
+        hx, hy = np.interp(pos, np.arange(len(tx)), tx), np.interp(pos, np.arange(len(ty)), ty)
+        gs = np.exp(-0.5 * (np.arange(-8, 9) / 3.0) ** 2); gs /= gs.sum()
+        lisse = lambda v: np.convolve(np.pad(v, 8, mode='edge'), gs, 'valid')
+        self.dxs, self.dys = lisse(hx) - hx, lisse(hy) - hy
+
+    def __len__(self): return len(self.pos)
+
+    def tete(self, i):
+        i = min(max(i, 0), len(self.pos) - 1)
+        f = self.F[int(round(self.pos[i]))]          # jamais de fondu
+        M = np.float32([[1, 0, self.dxs[i]], [0, 1, self.dys[i]]])
+        f = cv2.warpAffine(f, M, (f.shape[1], f.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+        return despill(f), alpha_vert(f)
+
+def poser(fond, im, al, ech, cx, bas):
+    """Pose la tête (image Kling 1920x1080 réduite à `ech`) centrée en x=cx, bas de l'image à y=bas."""
+    H0, W0 = fond.shape[:2]; W, H = int(1920 * ech), int(1080 * ech)
+    X, Y = int(cx - W / 2), int(bas - H)
+    al = cv2.resize(al, (W, H), interpolation=cv2.INTER_AREA)[..., None].astype(np.float32) / 255
+    im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
+    x0, y0, x1, y1 = max(X, 0), max(Y, 0), min(X + W, W0), min(Y + H, H0)
+    sa, si = al[y0 - Y:y1 - Y, x0 - X:x1 - X], im[y0 - Y:y1 - Y, x0 - X:x1 - X]
+    fond[y0:y1, x0:x1] = fond[y0:y1, x0:x1] * (1 - sa) + si * sa
+    return fond
+
 def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', vmax='2.5'):
-    t0, t1, ech, vmax = float(t0), float(t1), float(echelle), float(vmax)
-    F = lire(kling)
-    yeux = np.array(json.load(open(os.path.join(os.path.dirname(mesures), 'yeux.json')))['yeux'])
-    interdit_k = np.convolve(yeux < 38000, np.ones(5), 'same') > 0      # yeux fermés : on n'y reste pas
-    a = np.array(json.load(open(mesures))['aire_bouche'], float)   # ouverture_v2.json (mesure vérifiée à l'œil)
-    lo, hi = np.percentile(a, 2), np.percentile(a, 98); ouv_k = np.clip((a - lo) / (hi - lo), 0, 1)
-    ouv_k = np.convolve(np.pad(ouv_k, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
-    cible, voy = cibles_precises(wav, mots, t0, t1)
-    d = json.load(open(mesures)); rond = np.array(d['largeur'], float) / np.maximum(np.array(d['hauteur'], float), 1)
-    rond = np.where(a > np.percentile(a, 30), rond, 2.5)
-    vis = np.array([cv2.resize(cv2.cvtColor(f[150:1080, 480:1440], cv2.COLOR_BGR2GRAY), (48, 46)).astype(np.float32).ravel() / 255 for f in F])
-    Dv = np.sqrt(((vis[:, None, :] - vis[None, :, :]) ** 2).mean(2))
-    pas_nat = np.mean([Dv[k, k + 1] for k in range(len(F) - 1)])
-    sauts = [(int(k1 / PAS), int(k2 / PAS)) for k1 in range(len(F) - 1) for k2 in range(len(F) - 1)
-             if abs(k1 - k2) > 2 and Dv[k1, k2] < SEUIL_RACCORD * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
-    print(len(sauts), 'raccords invisibles possibles')
-    g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
-    cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2   # bouche bien ouverte
-    pos = trajet(ouv_k, cible, vmax, interdit_k, cible > 0.05, rond, voy, sauts)
-    print('vitesse moy %.2f max %.2f' % (np.abs(np.diff(pos)).mean(), np.abs(np.diff(pos)).max()))
-    seq = [F[int(round(x))] for x in pos]       # jamais de fondu
-    fond = cv2.resize(cv2.imread(decor), (1920, 1080)).astype(np.float32)
-    W, H = int(1920 * ech), int(1080 * ech); X, Y = (1920 - W) // 2, 1080 - H
+    t0, t1, ech = float(t0), float(t1), float(echelle)
+    T = Tete(kling, mesures, wav, mots, t0, t1, float(vmax))
+    fond0 = cv2.resize(cv2.imread(decor), (1920, 1080)).astype(np.float32)
     tmp = sortie + '.video.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(FPS),
                           '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', tmp], stdin=subprocess.PIPE)
-    # stabilisation : la position de la tête (lunettes) suit une trajectoire lissée -> pas de petit saut aux raccords
-    tp = json.load(open(os.path.join(os.path.dirname(mesures), 'tete_position.json')))
-    tx = np.array([t['x'] for t in tp], float); ty = np.array([t['y'] for t in tp], float)
-    hx, hy = np.interp(pos, np.arange(len(tx)), tx), np.interp(pos, np.arange(len(ty)), ty)
-    gs = np.exp(-0.5 * (np.arange(-8, 9) / 3.0) ** 2); gs /= gs.sum()
-    lisse = lambda v: np.convolve(np.pad(v, 8, mode='edge'), gs, 'valid')
-    dxs, dys = lisse(hx) - hx, lisse(hy) - hy
-    for f, ddx, ddy in zip(seq, dxs, dys):
-        M = np.float32([[1, 0, ddx], [0, 1, ddy]])
-        f = cv2.warpAffine(f, M, (f.shape[1], f.shape[0]), borderMode=cv2.BORDER_REPLICATE)
-        al = alpha_vert(f); im = despill(f)
-        al = cv2.resize(al, (W, H), interpolation=cv2.INTER_AREA)[..., None].astype(np.float32) / 255
-        im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
-        fr = fond.copy(); fr[Y:Y + H, X:X + W] = fr[Y:Y + H, X:X + W] * (1 - al) + im * al
+    for i in range(len(T)):
+        im, al = T.tete(i)
+        fr = poser(fond0.copy(), im, al, ech, 960, 1080)
         p.stdin.write(fr.clip(0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-ss', str(t0), '-t', str(t1 - t0), '-i', mix,
                     '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', sortie])
     os.remove(tmp)
-    json.dump({'t0': t0, 't1': t1, 'positions_kling': [round(float(x), 2) for x in pos]}, open(sortie + '.json', 'w'))
+    json.dump({'t0': t0, 't1': t1, 'positions_kling': [round(float(x), 2) for x in T.pos]}, open(sortie + '.json', 'w'))
 
 if __name__ == '__main__' and sys.argv[1] == 'essai':
     essai(*sys.argv[2:])

@@ -43,3 +43,6 @@ Validation toujours sur un **extrait de 10 s, vu de loin** (tête ≈ moitié de
 - **LivePortrait** : piloté par une vidéo (pas par la voix) ; mode animal basé sur X-Pose (licence probablement non commerciale, à vérifier) → pas pour une chaîne monétisée.
 
 - Contrôle anti-fantôme : planche des bouches EN GROS PLAN (crop 300×240 sous le nez) sur 2 passages, y compris dans les silences : aucun trait de lèvre doublé.
+
+## Dans un montage
+`from lipsync_fluide import Tete, poser` : `T = Tete(kling, ouverture_v2.json, vocals.wav, mots.json, t0, t1)` calcule tout une fois ; `im, al = T.tete(i)` donne l'image i ; `poser(fond, im, al, echelle, cx, bas)` la pose où on veut (on peut faire glisser cx, zoomer avec l'échelle, rebondir avec bas). Exemple complet : `outils/lipsync/test_espace.py`. Le décor doit être en 1920×1080 (redimensionner sinon).
