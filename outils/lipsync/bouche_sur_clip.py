@@ -15,20 +15,27 @@ def pts_kling(f):
     gl, dr, _ = r; x, y, yb = nez_kling(f)
     return np.float32([gl, dr, [x, (y + yb) / 2]])
 
-def bouche_kling(f):
-    """masque de la bouche (traits + intérieur + dents) sous le nez, image Kling 1920x1080"""
-    x, y, yb = nez_kling(f); gl, dr, _ = reperes(f); d = dr[0] - gl[0]
+def bouche_kling(f, d=None):
+    """masque de la bouche (traits + intérieur + dents) sous le nez, image Kling 1920x1080.
+    d = écart des verres (si les verres ne sont pas trouvés, ex. yeux fermés : donner la médiane ≈ 397)"""
+    x, y, yb = nez_kling(f)
+    if d is None: gl, dr, _ = reperes(f); d = dr[0] - gl[0]
     c = f.astype(int); b, g, r = c[..., 0], c[..., 1], c[..., 2]
     encre = (c.max(2) < 120) | ((r - g > 40) & (r > 120))
     zone = np.zeros(encre.shape, np.uint8)
-    cv2.ellipse(zone, (int(x), int(yb + 0.26 * d)), (int(0.44 * d), int(0.28 * d)), 0, 0, 360, 255, -1)
-    zone[:int(yb + 4)] = 0
+    cv2.ellipse(zone, (int(x), int(yb + 0.15 * d)), (int(0.52 * d), int(0.37 * d)), 0, 0, 360, 255, -1)
+    zone[:int(yb + 4), int(x - 0.22 * d):int(x + 0.22 * d)] = 0          # pas le nez (les coins du sourire remontent)
+    zone[:int(yb - 0.12 * d)] = 0
     m = (encre & (zone > 0)).astype(np.uint8) * 255
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
     m = remplir_trous(m)
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     if n <= 1: return m
-    i = 1 + int(np.argmax(st[1:, 4]))           # seulement la bouche (pas les traits des joues)
+    # seulement la bouche : la composante la plus proche du point sous le nez (pas le menton, pas les joues)
+    px, py = x, yb + 0.1 * d
+    def dist(j):
+        ys, xs = np.where(lab == j); return np.min(np.hypot(xs - px, ys - py)) - 1e-4 * st[j, 4]
+    i = min(range(1, n), key=dist)
     return np.where(lab == i, 255, 0).astype(np.uint8)
 
 def effacer_bouche(img, pts):
