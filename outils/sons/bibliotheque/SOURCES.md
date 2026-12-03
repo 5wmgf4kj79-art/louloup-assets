@@ -1,0 +1,5 @@
+- vache.mp3 ← BigSoundBank n° 0546 (https://bigsoundbank.com/UPLOAD/mp3/0546.mp3)
+- poule.mp3 ← BigSoundBank n° 0453 (https://bigsoundbank.com/UPLOAD/mp3/0453.mp3)
+- cochon.mp3 ← BigSoundBank n° 1658 (https://bigsoundbank.com/UPLOAD/mp3/1658.mp3)
+- grenouille.mp3 ← BigSoundBank n° 0819 (https://bigsoundbank.com/UPLOAD/mp3/0819.mp3)
+- coq.mp3 ← BigSoundBank n° 0440 (https://bigsoundbank.com/UPLOAD/mp3/0440.mp3)
