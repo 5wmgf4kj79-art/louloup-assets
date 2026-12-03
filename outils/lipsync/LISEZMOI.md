@@ -18,4 +18,4 @@ Contrôle : l'écart moyen entre deux images de la sortie (6,4) est plus faible 
 `lipsync_fluide.py essai kling.mp4 ouverture_v2.json vocals.wav mots.json chanson.mp3 decor.png t0 t1 sortie.mp4 [echelle=0.5] [vitesse_max=1.0]`
 Aucun saut : la position dans la vidéo Kling avance/recule en continu (quarts d'image, flot optique), accélération pénalisée,
 la vidéo « joue » (~0,6×) quand Louloup chante, va vers une bouche fermée dans les silences, évite les clignements longs (yeux.json).
-Contrôle : écart moyen entre images 4,0 (Kling brut 10,5), max 15 (Kling 32). Ouverture mesurée : ouverture_v2.json (vérifiée à l'œil).
+Réglages v4 (après « trop ralenti ») : accélération 0,2, poids ouverture 30, vitesse max 2,5, cible ×1,35 peu lissée. Écart moyen 7,4 (Kling 10,5), corrélation syllabes 0,89.

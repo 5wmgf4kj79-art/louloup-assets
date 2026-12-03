@@ -19,11 +19,11 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None):
     V = np.arange(-vmax, vmax + 1e-9, PAS); nv = len(V); dv = np.round(V / PAS).astype(int)
     n = len(cible); INF = 1e9
     bloque = np.zeros(S) if interdit is None else np.interp(P, np.arange(K), interdit.astype(float)) * 1e6
-    loc = lambda i: 10.0 * (o - cible[i]) ** 2 + bloque
+    loc = lambda i: 30.0 * (o - cible[i]) ** 2 + bloque
     # quand Louloup chante, on préfère que la vidéo Kling « joue » (vitesse ~0,7) : sa bouche bouge naturellement
     pref = lambda i: (0.6 * np.clip(0.6 - np.abs(V), 0, None) ** 2) if (chante is not None and chante[i]) else np.zeros(nv)
     # état = (position, vitesse) ; coût d'accélération + petite préférence pour avancer (aspect naturel)
-    acc = 0.8 * (V[:, None] - V[None, :]) ** 2          # [v_prec, v]
+    acc = 0.2 * (V[:, None] - V[None, :]) ** 2          # [v_prec, v]
     cost = np.tile(loc(0), (nv, 1)); back = np.zeros((n, nv, S, 2), np.int32)
     for i in range(1, n):
         new = np.full((nv, S), INF); arg = np.zeros((nv, S, 2), np.int32)
@@ -47,15 +47,15 @@ def rendre(F, pos):
         out.append(F[a] if t < 0.02 or a + 1 >= K else fondu_flot(F[a], F[a + 1], t))
     return out
 
-def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', vmax='0.75'):
+def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', vmax='2.5'):
     t0, t1, ech, vmax = float(t0), float(t1), float(echelle), float(vmax)
     F = lire(kling)
     a = np.array(json.load(open(mesures))['aire_bouche'], float)   # ouverture_v2.json (mesure vérifiée à l'œil)
     lo, hi = np.percentile(a, 2), np.percentile(a, 98); ouv_k = np.clip((a - lo) / (hi - lo), 0, 1)
     ouv_k = np.convolve(np.pad(ouv_k, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
     cible, _ = cibles(wav, mots, t0, t1)
-    g = np.exp(-0.5 * (np.arange(-6, 7) / 2.5) ** 2); g /= g.sum()
-    cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.15   # plus lent, plus doux
+    g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
+    cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.35   # bouche bien ouverte
     yeux = np.array(json.load(open(os.path.join(os.path.dirname(mesures), 'yeux.json')))['yeux'])
     interdit = np.convolve(yeux < 38000, np.ones(5), 'same') > 0      # yeux fermés : on n'y reste pas
     pos = trajet(ouv_k, cible, vmax, interdit, cible > 0.05)

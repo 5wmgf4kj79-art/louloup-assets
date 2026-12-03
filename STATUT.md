@@ -45,5 +45,5 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Sous la mer : quiz réécrit le 3 déc. (kit + theme.json, ancien gardé dans quiz_ancien) ; nouvelle voix off reçue le 3 déc. 7 h (91 s, transcription vérifiée : toutes les phrases OK → `comptines/sous-la-mer/transcription_voix_off.json` ; ancienne = voix_off_ancienne.mp3). Rendu couleur/combien à coder avant samedi.
 
 ## Lip-sync (3 déc.)
-- v1 (`essai_lipsync_10s.mp4`) refusée (coins de bouche figés). v2 refusée (sauts visibles). v3 envoyée (`essai_lipsync_10s_v3_de_loin.mp4`, `outils/lipsync/lipsync_fluide.py`) : **en attente de l'avis d'Ivan.**
+- v1 (`essai_lipsync_10s.mp4`) refusée (coins de bouche figés). v2 refusée (sauts visibles). v3 refusée (ralenti, bouche peu ouverte). v4 envoyée (`essai_lipsync_10s_v4.mp4`, même script réglé) : **en attente de l'avis d'Ivan.** Plan B si refus : outil IA de lip-sync sur Kaggle (LatentSync / LivePortrait).
 - Limite : la marionnette est un gros plan de face (Louloup à lunettes, sans tenue). Sur les clips en pied (petite tête, 3/4), la bouche fait ~15 px : à voir après validation.
