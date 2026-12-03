@@ -21,6 +21,7 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
 - `comptines/<theme>/` : tout ce que tu produis pour ce thème (transcriptions, détourages, animations).
 - `comptines/espace/` : **la comptine de référence complète** (paroles, voix off, transcriptions, personnages détourés). Copie sa logique.
 - `outils/montage/` : scripts de montage **validés** (espace). Tu les adaptes au thème, tu ne les réécris pas.
+- `outils/sons/` : bruitages libres (bibliothèque de 83 sons + catalogue de 3 504 sons BigSoundBank).
 - `notebooks/` + `.github/workflows/` : robot Kaggle (GPU gratuit) piloté par des fichiers `runs/*.json`.
 - `THEMES.md` : thèmes à venir (garder 2 semaines d'avance).
 - Dépôt privé `5wmgf4kj79-art/louloup-videos` : vidéos finies (jamais publiques).

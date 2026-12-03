@@ -63,3 +63,7 @@ Avant de rendre une vidéo entière, rends **6 images clés** (`python -c "impor
 
 ## 6. Ensuite
 Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans `STATUT.md` chaque vidéo terminée (si la session s'arrête, la suivante reprend là).
+
+## Bruitages (depuis le 3 déc.)
+- Vrais cris et bruits : `outils/sons/bibliotheque/<thème>/<nom>.mp3` (83 extraits de 4 s, liste dans `INDEX.md`). Tout autre son : `outils/sons/catalogue_bigsoundbank.json` (3 504 sons) puis `python outils/sons/chercher_son.py prendre <n°> <nom>` et `extrait.py`. Sons rares (baleine, dauphin, lion…) : Wikimedia Commons (`chercher_son.py commons <mots>`, vérifier la licence) ou ElevenLabs « Effets sonores » par Ivan.
+- Ne jamais faire dire un cri par la voix off : la voix pose la question, le vrai bruitage répond. L'agent n'entend pas : faire écouter un essai à Ivan pour tout nouveau son important.
