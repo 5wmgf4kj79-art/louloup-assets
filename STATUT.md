@@ -43,3 +43,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Noël : questions du quiz réécrites (couleur / qui fait / où est / combien, 3 choix en images) dans `comptines/noel/kit.md` + `theme.json`. Le rendu de ces nouveaux types (pastilles couleur, combien) est à coder avant le montage du 12 déc.
 - Orchestre, météo, cuisine, maison : quiz à réécrire (avertissement en tête des kits).
 - Sous la mer : quiz réécrit le 3 déc. (kit + theme.json, ancien gardé dans quiz_ancien) ; nouvelle voix off reçue le 3 déc. 7 h (91 s, transcription vérifiée : toutes les phrases OK → `comptines/sous-la-mer/transcription_voix_off.json` ; ancienne = voix_off_ancienne.mp3). Rendu couleur/combien à coder avant samedi.
+
+## Lip-sync (3 déc.)
+- Essai 10 s envoyé (`comptines/louloup-bouches/essai_lipsync_10s.mp4`) : gros plan de Louloup qui chante le refrain de « Sous la mer ». **En attente de l'avis d'Ivan.**
+- Limite : la marionnette est un gros plan de face (Louloup à lunettes, sans tenue). Sur les clips en pied (petite tête, 3/4), la bouche fait ~15 px : à voir après validation.
