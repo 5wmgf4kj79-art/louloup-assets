@@ -10,6 +10,44 @@ import sys, os, json, subprocess, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from lipsync import FPS
 from lipsync_video import lire, cibles, fondu_flot, alpha_vert, despill
+from lipsync import enveloppe, norme_globale, voyelles
+import re
+
+def cibles_precises(wav, mots_json, t0, t1, avance=1):
+    """Comme les studios : chaque voyelle est calée sur le vrai pic de la voix (pas répartie au hasard dans le mot),
+    la bouche s'ouvre 1 image AVANT le son (anticipation), se ferme entre les syllabes et sur m/b/p."""
+    rms = enveloppe(wav, t0, t1); ref = norme_globale(wav)
+    vol = np.clip(rms / ref, 0, 1.3); n = len(vol)
+    vs = np.convolve(vol, [0.25, 0.5, 0.25], 'same')
+    ouv = np.zeros(n); voy = [''] * n
+    PIC = {'A': 1.0, 'O': 0.8, 'E': 0.6, 'U': 0.55}
+    mots = [w for seg in json.load(open(mots_json)) for w in seg['w'] if not (w[1] < t0 or w[0] > t1)]
+    for m, (s, e, wd) in enumerate(mots):
+        txt = wd.strip().lower(); v = voyelles(txt)
+        a, b = max(int((s - t0) * FPS), 0), min(int((e - t0) * FPS) + 1, n)
+        if b - a < 2: continue
+        seg = vs[a:b]
+        pics = [i for i in range(1, len(seg) - 1) if seg[i] >= seg[i - 1] and seg[i] >= seg[i + 1] and seg[i] > 0.08]
+        pics = sorted(sorted(pics, key=lambda i: -seg[i])[:len(v)])
+        if len(pics) < len(v):        # pas assez de pics : répartition régulière
+            pics = [int((j + 0.5) * (b - a) / len(v)) for j in range(len(v))]
+        bornes = [0] + [(pics[j] + pics[j + 1]) // 2 for j in range(len(pics) - 1)] + [b - a]
+        suivant = mots[m + 1][2].strip().lower() if m + 1 < len(mots) else ''
+        for j, c in enumerate(v):
+            lo, hi, pk = bornes[j], bornes[j + 1], pics[j]
+            ferme_debut = j == 0 and re.match(r'[mbp]', txt)
+            ferme_fin = j == len(v) - 1 and re.match(r'[mbp]', suivant)
+            for i in range(lo, hi):
+                if i <= pk: u = (i - lo + 1) / max(pk - lo + 1, 1); bas = 0.0 if ferme_debut else 0.15
+                else: u = 1 - (i - pk) / max(hi - pk, 1); bas = 0.0 if ferme_fin else 0.15
+                f = 0.5 - 0.5 * np.cos(np.pi * np.clip(u, 0, 1))        # ease in / ease out
+                ouv[a + i] = bas + (PIC[c] * np.clip(0.6 + 0.45 * vs[a + i], 0.6, 1.15) - bas) * f
+                voy[a + i] = c
+    ouv[vs < 0.05] = 0
+    if avance:   # anticipation
+        ouv = np.concatenate([ouv[avance:], np.zeros(avance)]); voy = voy[avance:] + [''] * avance
+    return ouv, voy
+
 
 PAS = 0.25
 
@@ -50,10 +88,14 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=N
         j, s = back[i, j, s]; path.append(s)
     return P[np.array(path[::-1])]
 
-def rendre(F, pos):
+def rendre(F, pos, Dv=None, seuil=None):
+    """Images intermédiaires par flot optique, SAUF entre 2 images Kling trop différentes
+    (le fondu ferait des dents « fantômes ») : là on prend l'image la plus proche."""
     out = []; K = len(F)
     for x in pos:
         a = int(np.floor(x)); t = x - a
+        if Dv is not None and a + 1 < K and Dv[a, a + 1] > seuil:
+            a, t = (a + 1, 0.0) if t >= 0.5 else (a, 0.0)
         out.append(F[a] if t < 0.02 or a + 1 >= K else fondu_flot(F[a], F[a + 1], t))
     return out
 
@@ -65,7 +107,7 @@ def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', 
     a = np.array(json.load(open(mesures))['aire_bouche'], float)   # ouverture_v2.json (mesure vérifiée à l'œil)
     lo, hi = np.percentile(a, 2), np.percentile(a, 98); ouv_k = np.clip((a - lo) / (hi - lo), 0, 1)
     ouv_k = np.convolve(np.pad(ouv_k, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
-    cible, voy = cibles(wav, mots, t0, t1)
+    cible, voy = cibles_precises(wav, mots, t0, t1)
     d = json.load(open(mesures)); rond = np.array(d['largeur'], float) / np.maximum(np.array(d['hauteur'], float), 1)
     rond = np.where(a > np.percentile(a, 30), rond, 2.5)
     vis = np.array([cv2.resize(cv2.cvtColor(f[150:1080, 480:1440], cv2.COLOR_BGR2GRAY), (48, 46)).astype(np.float32).ravel() / 255 for f in F])
@@ -75,10 +117,10 @@ def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', 
              if abs(k1 - k2) > 2 and Dv[k1, k2] < 0.6 * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
     print(len(sauts), 'raccords invisibles possibles')
     g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
-    cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.35   # bouche bien ouverte
+    cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2   # bouche bien ouverte
     pos = trajet(ouv_k, cible, vmax, interdit_k, cible > 0.05, rond, voy, sauts)
     print('vitesse moy %.2f max %.2f' % (np.abs(np.diff(pos)).mean(), np.abs(np.diff(pos)).max()))
-    seq = rendre(F, pos)
+    seq = rendre(F, pos, Dv, 1.15 * pas_nat)
     fond = cv2.resize(cv2.imread(decor), (1920, 1080)).astype(np.float32)
     W, H = int(1920 * ech), int(1080 * ech); X, Y = (1920 - W) // 2, 1080 - H
     tmp = sortie + '.video.mp4'

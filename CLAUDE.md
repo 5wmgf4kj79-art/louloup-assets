@@ -15,6 +15,7 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
    - `miniatures-textes` : miniatures + textes YouTube J1→J7.
    - `controle-qualite` : vérifier avant de livrer.
    - `livraison` : déposer, notifier, apprendre.
+   - `lipsync-louloup` : faire chanter/parler Louloup avec des lèvres synchronisées et fluides (ce qu'Ivan a refusé + méthode validée).
 
 ## Où sont les choses
 - `comptines/<theme>/depot/` : fichiers déposés par Ivan (voir la liste dans la skill `kit-semaine`).
