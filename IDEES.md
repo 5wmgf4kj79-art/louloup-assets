@@ -47,3 +47,9 @@ Demandée par Ivan : regarder tout le travail fait (skills, leçons, vidéos) et
 - Chaque dimanche, une capture des statistiques YouTube (durée de visionnage, % de rétention des Shorts) → je regarde ce qui marche et j'ajuste.
 - Valider sur un extrait vidéo de 10 s plutôt que sur une image.
 - Une seule génération ElevenLabs par semaine reste la règle ; le texte est désormais pensé pour que chaque phrase puisse vivre seule (Shorts).
+
+## 7. Remplacer les abonnements (discuté le 3 déc., à reprendre plus tard)
+- Ivan garde ElevenLabs jusqu'à épuisement de ses ~17 000 crédits, puis on passe à une voix off gratuite.
+- Voix off : Chatterbox (libre, usage commercial OK, français, émotions, clonage à partir de 10-15 s). **Ne jamais copier la voix « Nolan »** (voix d'un comédien, droits ElevenLabs). Créer une voix de Louloup à nous : voix d'Ivan ou d'un proche consentant (15 s au téléphone), ou voix libre fournie avec l'outil. Test à l'aveugle avant de résilier.
+- Chansons : garder Suno (persona « Voix de Louloup ») ; essai ACE-Step (libre, Kaggle) un jour pour comparer.
+- Rappel : les versions gratuites de Suno/ElevenLabs n'autorisent pas l'usage commercial.
