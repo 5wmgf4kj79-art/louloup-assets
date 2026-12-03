@@ -13,6 +13,35 @@ from lipsync_video import lire, cibles, fondu_flot, alpha_vert, despill
 from lipsync import enveloppe, norme_globale, voyelles
 import re
 
+# ---------- phonèmes français (eSpeak via pip : espeakng-loader + phonemizer-fork) ----------
+_CACHE = {}
+def phonemes(mot):
+    if mot not in _CACHE:
+        try:
+            import espeakng_loader
+            from phonemizer.backend.espeak.wrapper import EspeakWrapper
+            EspeakWrapper.set_library(espeakng_loader.get_library_path()); EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+            from phonemizer import phonemize
+            _CACHE[mot] = phonemize(mot, language='fr-fr', backend='espeak', strip=True)
+        except Exception:
+            _CACHE[mot] = None
+    return _CACHE[mot]
+
+# classe de bouche par voyelle (API) : ouverture max, et forme (rond / large / neutre)
+VOY = {'a': 'A', 'ɑ': 'A', 'ɛ': 'È', 'e': 'E', 'i': 'I', 'o': 'O', 'ɔ': 'O', 'u': 'OU', 'w': 'OU', 'y': 'Y',
+       'ø': 'EU', 'œ': 'EU', 'ə': 'Ə'}
+PIC = {'A': 1.0, 'È': 0.8, 'E': 0.6, 'I': 0.45, 'O': 0.8, 'OU': 0.55, 'Y': 0.5, 'EU': 0.6, 'Ə': 0.45,
+       'U': 0.5}   # U = ancien codage par lettres
+ROND = {'O': 1.35, 'OU': 1.2, 'Y': 1.25, 'EU': 1.5}          # largeur/hauteur max (bouche ronde)
+LARGE = {'A': 1.9, 'È': 2.1, 'E': 2.1, 'I': 2.2}            # largeur/hauteur min (bouche étirée)
+
+def voyelles_ipa(mot):
+    ph = phonemes(mot)
+    if not ph:
+        return [{'O': 'O', 'E': 'E', 'A': 'A', 'U': 'Ə'}[c] for c in voyelles(mot)], bool(re.match(r'[mbp]', mot))
+    v = [VOY[c] for c in ph if c in VOY and not (c == 'w')]   # w = semi-voyelle (« poi »), pas une syllabe
+    return (v or ['Ə']), ph[:1] in ('m', 'b', 'p')
+
 def cibles_precises(wav, mots_json, t0, t1, avance=1):
     """Comme les studios : chaque voyelle est calée sur le vrai pic de la voix (pas répartie au hasard dans le mot),
     la bouche s'ouvre 1 image AVANT le son (anticipation), se ferme entre les syllabes et sur m/b/p."""
@@ -20,10 +49,9 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
     vol = np.clip(rms / ref, 0, 1.3); n = len(vol)
     vs = np.convolve(vol, [0.25, 0.5, 0.25], 'same')
     ouv = np.zeros(n); voy = [''] * n
-    PIC = {'A': 1.0, 'O': 0.8, 'E': 0.6, 'U': 0.55}
     mots = [w for seg in json.load(open(mots_json)) for w in seg['w'] if not (w[1] < t0 or w[0] > t1)]
     for m, (s, e, wd) in enumerate(mots):
-        txt = wd.strip().lower(); v = voyelles(txt)
+        txt = re.sub(r"[^\w'-]", '', wd.strip().lower()); v, bilab = voyelles_ipa(txt)
         a, b = max(int((s - t0) * FPS), 0), min(int((e - t0) * FPS) + 1, n)
         if b - a < 2: continue
         seg = vs[a:b]
@@ -32,7 +60,8 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
         if len(pics) < len(v):        # pas assez de pics : répartition régulière
             pics = [int((j + 0.5) * (b - a) / len(v)) for j in range(len(v))]
         bornes = [0] + [(pics[j] + pics[j + 1]) // 2 for j in range(len(pics) - 1)] + [b - a]
-        suivant = mots[m + 1][2].strip().lower() if m + 1 < len(mots) else ''
+        suivant = re.sub(r"[^\w'-]", '', mots[m + 1][2].strip().lower()) if m + 1 < len(mots) else ''
+        bilab_suiv = voyelles_ipa(suivant)[1] if suivant else False
         # fin réelle du mot = quand la voix retombe sous 30 % du dernier pic (whisper rallonge souvent les mots)
         fin = len(seg)
         for i in range(pics[-1] + 1, len(seg)):
@@ -40,8 +69,8 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
         bornes[-1] = min(bornes[-1], fin + 1)
         for j, c in enumerate(v):
             lo, hi, pk = bornes[j], bornes[j + 1], pics[j]
-            ferme_debut = j == 0 and re.match(r'[mbp]', txt)
-            ferme_fin = j == len(v) - 1 and re.match(r'[mbp]', suivant)
+            ferme_debut = j == 0 and bilab
+            ferme_fin = j == len(v) - 1 and bilab_suiv
             for i in range(lo, hi):
                 if i <= pk: u = (i - lo + 1) / max(pk - lo + 1, 1); bas = 0.0 if ferme_debut else 0.15
                 else: u = 1 - (i - pk) / max(hi - pk, 1); bas = 0.0 if ferme_fin else 0.15
@@ -67,8 +96,8 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=N
     def loc(i):
         c = 30.0 * (o - cible[i]) ** 2 + 40.0 * np.clip(o - cible[i] - 0.1, 0, None) ** 2 + bloque
         if voy is not None and cible[i] > 0.1:
-            if voy[i] == 'O': c = c + 8.0 * np.clip(rd - 1.25, 0, None) ** 2      # « ou / o » : bouche ronde
-            elif voy[i] in ('A', 'E'): c = c + 2.0 * np.clip(1.7 - rd, 0, None) ** 2
+            if voy[i] in ROND: c = c + 8.0 * np.clip(rd - ROND[voy[i]], 0, None) ** 2      # « ou / o / u / eu » : ronde
+            elif voy[i] in LARGE: c = c + 5.0 * np.clip(LARGE[voy[i]] - rd, 0, None) ** 2  # « a / è / é / i » : étirée
         return c
     # quand Louloup chante, on préfère que la vidéo Kling « joue » (vitesse ~0,7) : sa bouche bouge naturellement
     pref = lambda i: (0.6 * np.clip(0.6 - np.abs(V), 0, None) ** 2) if (chante is not None and chante[i]) else np.zeros(nv)
