@@ -67,3 +67,10 @@ Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans 
 ## Bruitages (depuis le 3 déc.)
 - Vrais cris et bruits : `outils/sons/bibliotheque/<thème>/<nom>.mp3` (83 extraits de 4 s, liste dans `INDEX.md`). Tout autre son : `outils/sons/catalogue_bigsoundbank.json` (3 504 sons) puis `python outils/sons/chercher_son.py prendre <n°> <nom>` et `extrait.py`. Sons rares (baleine, dauphin, lion…) : Wikimedia Commons (`chercher_son.py commons <mots>`, vérifier la licence) ou ElevenLabs « Effets sonores » par Ivan.
 - Ne jamais faire dire un cri par la voix off : la voix pose la question, le vrai bruitage répond. L'agent n'entend pas : faire écouter un essai à Ivan pour tout nouveau son important.
+
+## Lèvres synchronisées (validé par Ivan le 3 déc. : v9 « déjà très très correct », à utiliser dès le samedi 5 déc.)
+- Suivre la skill `lipsync-louloup` (v9 : uniquement de vraies images Kling, phonèmes eSpeak, fermeture dès que la voix retombe, tête stabilisée, pas de fondu).
+- Ça marche pour un **plan de Louloup face caméra (tête + buste)** fait à partir de la vidéo Kling « qui parle ». On peut déplacer / zoomer / faire glisser ce plan dans l'écran sans problème (gauche-droite, haut-bas, petit rebond) : c'est un calque qu'on bouge en entier.
+- Ça ne s'applique PAS aux clips en pied qui dansent / marchent (bouche minuscule, tête de 3/4) : on les garde tels quels, en alternance avec les gros plans qui chantent.
+- Tenue : la vidéo Kling de référence montre Louloup à lunettes SANS tenue. Pour une semaine à tenue, il faut une vidéo Kling 10 s de Louloup dans la tenue (gros plan, face caméra, qui parle, fond vert) ; sinon demander à Ivan s'il accepte le gros plan sans tenue.
+- Nouveau type de plan → montrer à Ivan un extrait de 10 s avant de livrer.
