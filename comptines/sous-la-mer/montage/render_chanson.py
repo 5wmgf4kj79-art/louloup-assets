@@ -20,7 +20,25 @@ def load(path, w=None, h=None):
     return fr
 
 # --- Louloup : boucles aller-retour de la partie utile
-lou_src = {k: load(RES + k + '.mp4') for k in ['5_chante', '7_parle_ecoute', '6_danse_marche', '4_applaudit_saute']}
+import os
+HD = os.environ.get('LOULOUP_CLIPS_HD', CFG.WORK + '/clips_hd/')
+LS = (1968, 1131)                      # clips HD (x4 Real-ESRGAN) ramenés à la taille utile : net même en plan moyen
+def load_hd(path):
+    return [cv2.resize(f, LS, interpolation=cv2.INTER_AREA) for f in load(path)]
+lou_src = {k: load_hd(HD + k + '.mp4') for k in ['4_applaudit_saute']}
+class Piste:
+    """plans chantés : images déjà préparées (bouche greffée, calée sur la voix), lues dans l'ordre"""
+    def __init__(self, p):
+        import json
+        self.idx = {int(k): v for k, v in json.load(open(p + '.json')).items()}; self.p = p; self.cap = None; self.pos = None
+    def get(self, fi):
+        j = self.idx[fi] if fi in self.idx else self.idx[max(k for k in self.idx if k <= fi)]
+        if self.cap is None or self.pos != j:
+            self.cap = cv2.VideoCapture(self.p); self.cap.set(cv2.CAP_PROP_POS_FRAMES, j)
+        ok, f = self.cap.read(); self.pos = j + 1
+        return f
+PISTE = None
+if os.path.exists(CFG.WORK + '/piste_bouche.mp4.json'): PISTE = Piste(CFG.WORK + '/piste_bouche.mp4')
 parts = {'chante': ('5_chante', 14, 90), 'parle': ('7_parle_ecoute', 30, 90),
          'danse': ('6_danse_marche', 0, 120), 'bravo': ('4_applaudit_saute', 0, 120)}
 def pingpong(a, b): return list(range(a, b + 1)) + list(range(b - 1, a, -1))
@@ -34,8 +52,8 @@ def lou_frame(kind, lt):
     clip, seq = seqs[kind]
     return lou_frame_idx(clip, seq[int(lt * 24) % len(seq)], False)
 
-def lou_frame_idx(clip, i, mir):
-    f = lou_src[clip][i].astype(np.int32)
+def lou_frame_idx(clip, i, mir, img=None):
+    f = (lou_src[clip][i] if img is None else img).astype(np.int32)
     b, g, r = f[..., 0], f[..., 1], f[..., 2]
     key = (g > 150) & (g > r + 60) & (g > b + 60)
     spill = (g > r) & (g > b) & ~key
@@ -117,13 +135,13 @@ def bounce(t):  # rebond d'entrée
     return 1.0 + 0.04 * np.sin((t - 0.6) * 5), 0
 
 # --- timeline (temps de la chanson d'origine)
-T = [(0, 2.66, 'titre'), (2.66, 5.0, 'S:7_parle_ecoute:30'), (5.0, 7.02, 'S:5_chante:14'), (7.02, 8.10, 'L:danse'),
-     (8.10, 10.46, 'S:5_chante:14'), (10.46, 13.92, 'S:7_parle_ecoute:30'), (13.92, 16.56, 'S:5_chante:14'), (16.56, 19.76, 'S:7_parle_ecoute:30'),
+T = [(0, 2.66, 'titre'), (2.66, 5.0, 'S:1_attente_coucou:61'), (5.0, 7.02, 'S:2_montre:2'), (7.02, 8.10, 'L:danse'),
+     (8.10, 10.46, 'S:1_attente_coucou:4'), (10.46, 13.92, 'S:6_danse_marche:13'), (13.92, 16.56, 'S:1_attente_coucou:54'), (16.56, 19.76, 'S:2_montre:40'),
      (19.76, 26.80, 'C:1_poisson_clown'), (26.80, 32.84, 'C:2_pieuvre'), (32.84, 39.36, 'C:3_baleine'), (39.36, 46.34, 'C:4_crabe'),
-     (46.34, 48.24, 'S:5_chante:14'), (48.24, 51.50, 'S:7_parle_ecoute:30'), (51.50, 54.58, 'S:5_chante:14'), (54.58, 57.76, 'S:7_parle_ecoute:30'),
+     (46.34, 48.24, 'S:1_attente_coucou:5'), (48.24, 51.50, 'S:6_danse_marche:39'), (51.50, 54.58, 'S:1_attente_coucou:42'), (54.58, 57.76, 'S:2_montre:2'),
      (57.76, 64.64, 'C:5_tortue'), (64.64, 70.88, 'C:6_meduse'), (70.88, 77.26, 'C:7_etoile_de_mer'), (77.26, 83.82, 'C:8_dauphin'),
-     (83.82, 86.72, 'S:5_chante:14'), (86.72, 89.88, 'C:1_poisson_clown'), (89.88, 92.56, 'C:6_meduse'), (92.56, 95.96, 'L:danse'),
-     (95.96, 98.64, 'S:5_chante:14'), (98.64, CUT0, 'S:7_parle_ecoute:30')]
+     (83.82, 86.72, 'S:7_parle_ecoute:47'), (86.72, 89.88, 'C:1_poisson_clown'), (89.88, 92.56, 'C:6_meduse'), (92.56, 95.96, 'L:danse'),
+     (95.96, 98.64, 'S:6_danse_marche:2'), (98.64, CUT0, 'S:1_attente_coucou:4')]
 # outro (temps de sortie)
 o = CUT0
 for n in names:
@@ -133,8 +151,8 @@ FIN_TITRE = o
 
 PLAN={}  # (ancien essai de synchro syllabe par syllabe : refusé par Ivan, ne pas réutiliser)
 
-CAD={'L':(1.0,960,540),'M':(1.3,960,560),'G':(1.8,960,420)}
-SEQ=iter('LML'+'MGLM'+'LMGL'+'M'+'L'+'MG')
+CAD={'L':(1.0,960,540),'M':(1.25,960,560)}   # V2 : plus de gros plan (image floue), clips HD
+SEQ=iter('LMLMLMLMLMLMLMLML')
 FRAMING={}
 for e in T:
     if e[2].startswith('S:') or e[2]=='L:danse': FRAMING[e]=next(SEQ)
@@ -142,6 +160,20 @@ def cam(img,e,lt):
     z0,cx,cy=CAD[FRAMING[e]]; z=z0*(1+0.05*lt/(e[1]-e[0]))
     w,h=int(W/z),int(H/z); x=int(min(max(cx-w/2,0),W-w)); y=int(min(max(cy-h/2,0),H-h))
     return cv2.resize(img[y:y+h,x:x+w],(W,H),interpolation=cv2.INTER_LANCZOS4)
+
+def lou_ref(t):
+    """(clip, image) de Louloup chanté à l'instant t (avant la fin de la chanson), sinon None"""
+    for a, b, k in T:
+        if a <= t < b: break
+    else: return None
+    lt = t - a
+    if k.startswith('S:'):
+        _, clip, st = k.split(':'); dur = b - a
+        st = max(0, min(int(st), 120 - int(dur * 24)))
+        return clip, min(120, st + int(lt * 24))
+    if k == 'L:danse':
+        clip, seq = seqs['danse']; return clip, seq[int(lt * 24) % len(seq)]
+    return None
 
 def render(t):
     for a, b, k in T:
@@ -153,8 +185,8 @@ def render(t):
     if k.startswith('S:'):
         _, clip, st = k.split(':'); dur = b - a
         st = max(0, min(int(st), 120 - int(dur * 24)))
-        return cam(lou_frame_idx(clip, min(120, st + int(lt * 24)), False),(a,b,k),lt)
-    if k=='L:danse': return cam(lou_frame(k[2:], lt),(a,b,k),lt)
+        return cam(lou_frame_idx(None, None, False, PISTE.get(int(round(t * FPS)))),(a,b,k),lt)
+    if k=='L:danse': return cam(lou_frame_idx(None, None, False, PISTE.get(int(round(t * FPS)))),(a,b,k),lt)
     fi=int(round(t*FPS))
     if fi in PLAN: return lou_frame_idx(*PLAN[fi])
     return lou_frame(k[2:], lt)
