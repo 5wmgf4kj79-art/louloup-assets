@@ -13,3 +13,9 @@ On ne colle plus de bouche : on recompose la vidéo Kling entière. Pour chaque 
 correspond à l'ouverture voulue (chaque syllabe ouvre puis referme la bouche), en privilégiant les suites naturelles de Kling
 et les sauts entre images presque identiques (programmation dynamique). Les images « tenues » deviennent un ralenti (flot optique).
 Contrôle : l'écart moyen entre deux images de la sortie (6,4) est plus faible que dans la vidéo Kling elle-même (10,5).
+
+## v3 « fluide » (après refus de la v2 : sauts visibles)
+`lipsync_fluide.py essai kling.mp4 ouverture_v2.json vocals.wav mots.json chanson.mp3 decor.png t0 t1 sortie.mp4 [echelle=0.5] [vitesse_max=1.0]`
+Aucun saut : la position dans la vidéo Kling avance/recule en continu (quarts d'image, flot optique), accélération pénalisée,
+la vidéo « joue » (~0,6×) quand Louloup chante, va vers une bouche fermée dans les silences, évite les clignements longs (yeux.json).
+Contrôle : écart moyen entre images 4,0 (Kling brut 10,5), max 15 (Kling 32). Ouverture mesurée : ouverture_v2.json (vérifiée à l'œil).
