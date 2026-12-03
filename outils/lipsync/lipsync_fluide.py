@@ -83,8 +83,8 @@ def cibles_precises(wav, mots_json, t0, t1, avance=1):
     return ouv, voy
 
 
-PAS = 0.25
-SEUIL_RACCORD = float(os.environ.get('LOULOUP_SEUIL_RACCORD', '0.9'))
+PAS = 1.0        # uniquement de vraies images Kling (les fondus entre 2 images dédoublaient les lèvres)
+SEUIL_RACCORD = float(os.environ.get('LOULOUP_SEUIL_RACCORD', '0.75'))
 
 def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=None, sauts=None):
     K = len(ouv_k); P = np.arange(0, K - 1 + 1e-9, PAS); S = len(P)
@@ -115,7 +115,7 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=N
             arg[j, ok, 0] = bi[src[ok]]; arg[j, ok, 1] = src[ok]
         if sauts is not None:            # raccords invisibles : entre 2 images Kling presque identiques
             for (s1, s2) in sauts:
-                c2 = cost[:, s1] + 0.05; m = c2 < new[:, s2]
+                c2 = cost[:, s1] + 0.3; m = c2 < new[:, s2]
                 new[m, s2] = c2[m]; arg[m, s2, 0] = np.arange(nv)[m]; arg[m, s2, 1] = s1
         cost = new + loc(i)[None, :] + pref(i)[:, None]; back[i] = arg
     j, s = np.unravel_index(cost.argmin(), cost.shape); path = [s]
@@ -155,7 +155,7 @@ def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', 
     cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2   # bouche bien ouverte
     pos = trajet(ouv_k, cible, vmax, interdit_k, cible > 0.05, rond, voy, sauts)
     print('vitesse moy %.2f max %.2f' % (np.abs(np.diff(pos)).mean(), np.abs(np.diff(pos)).max()))
-    seq = rendre(F, pos, Dv, 1.15 * pas_nat)
+    seq = [F[int(round(x))] for x in pos]       # jamais de fondu
     fond = cv2.resize(cv2.imread(decor), (1920, 1080)).astype(np.float32)
     W, H = int(1920 * ech), int(1080 * ech); X, Y = (1920 - W) // 2, 1080 - H
     tmp = sortie + '.video.mp4'
