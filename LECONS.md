@@ -105,3 +105,8 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-02 : toujours vérifier un MP3 reçu par transcription : la « voix off espace » envoyée était celle de la jungle (rangée dans `dans-la-jungle/depot/`).
 - 2026-12-03 : robot Kaggle lancé depuis la branche de session (paramètre `BRANCHE` du notebook) ; suivi = lancer le workflow kaggle-suivi à la main sur cette branche. Louloup seul (7 clips) ≈ 2 h 45 (≈ 21 min/clip).
 - 2026-12-03 : 8 Shorts espace refaits (quiz en images, ombres à 3 choix, à part entière, son normalisé -16 LUFS) et envoyés ; en attente de l'avis d'Ivan.
+
+## Shorts (règles durables, Ivan 3 déc.)
+- **Un Short = une vidéo à part entière**, sans lien avec la vidéo longue : il doit se suffire à lui-même (pas de « tu as bien chanté ? », pas de « la semaine prochaine », pas de « dernière question »).
+- Quiz : questions simples pour un enfant qui ne sait pas lire, réponse toujours visible en image parmi 3 choix : couleur (« De quelle couleur est l'alien ? » vert/rose/bleu), cri (« Qui fait… ? »), « Où est… ? », « Combien… ? ». Plus jamais « Comment est… ? rapide/endormi ».
+- 2026-12-03 : Ivan trouve les quiz espace sans sens (question de base mauvaise) ; on les garde cette semaine. Noël réécrit avec les nouvelles questions.

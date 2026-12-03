@@ -26,12 +26,13 @@
  },
  "quiz": [
   [
-   "Comment est le renne ?",
+   "De quelle couleur est le renne ?",
    [
-    "rapide",
-    "fragile"
+    "#8B5A2B",
+    "#3CC85A",
+    "#FF7EB6"
    ],
-   "mot",
+   "couleur",
    "1_renne",
    0
   ],
@@ -39,59 +40,43 @@
    "Qui fait « Brrr brrr » ?",
    [
     "3_cadeau",
-    "2_bonhomme_de_neige"
+    "2_bonhomme_de_neige",
+    "4_sapin"
    ],
    "img",
    null,
    1
   ],
   [
-   "Que fait le sapin ?",
+   "Où est le sapin ?",
    [
-    "il brille",
-    "il danse"
-   ],
-   "mot",
-   "4_sapin",
-   0
-  ],
-  [
-   "Qui fait « Tchic tchic » ?",
-   [
-    "3_cadeau",
-    "6_grelot"
+    "5_lutin",
+    "1_renne",
+    "4_sapin"
    ],
    "img",
    null,
-   0
+   2
   ],
   [
-   "Comment est le lutin ?",
+   "Combien de grelots ?",
    [
-    "tout rond",
-    "farceur"
+    1,
+    2,
+    3
    ],
-   "mot",
-   "5_lutin",
-   1
-  ],
-  [
-   "Que fait le grelot ?",
-   [
-    "il sonne",
-    "il tremble"
-   ],
-   "mot",
+   "combien",
    "6_grelot",
-   0
+   2
   ],
   [
-   "Comment est la boule de Noël ?",
+   "De quelle couleur est la boule de Noël ?",
    [
-    "croustillante",
-    "fragile"
+    "#2F7FD8",
+    "#E8413C",
+    "#FFD23F"
    ],
-   "mot",
+   "couleur",
    "8_boule_de_noel",
    1
   ],
@@ -99,11 +84,34 @@
    "Qui fait « Crounch crounch » ?",
    [
     "7_pain_d_epices",
+    "8_boule_de_noel",
     "1_renne"
    ],
    "img",
    null,
    0
+  ],
+  [
+   "Où est le lutin ?",
+   [
+    "6_grelot",
+    "5_lutin",
+    "2_bonhomme_de_neige"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Combien de cadeaux ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "3_cadeau",
+   1
   ]
  ],
  "ombres_ordre": [
@@ -115,5 +123,6 @@
   "8_boule_de_noel",
   "5_lutin",
   "7_pain_d_epices"
- ]
+ ],
+ "quiz_format": "question, choix (couleurs hex | personnages | nombres), type couleur|img|combien, personnage montré, index bonne réponse. Toujours 3 choix en IMAGES, jamais de mot à lire."
 }

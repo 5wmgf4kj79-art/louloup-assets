@@ -1,5 +1,7 @@
 # Kit — La maison qui fait du bruit avec Louloup 🏠
 
+> ⚠️ **Quiz à refaire par l'agent (règle du 3 déc.) : ne pas générer la voix off ElevenLabs avant la mise à jour de ce kit.**
+
 Production : samedi 9 janvier. Publication : du jeudi 14 au mercredi 20 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)

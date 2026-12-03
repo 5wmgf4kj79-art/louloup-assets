@@ -155,34 +155,34 @@ A cute shiny red Christmas bauble ornament with a golden cap and a smiling face,
 ```
 [excited] Coucou les amis ! C'est moi Loulou !
 [cheerful] Tu as bien chanté avec moi dans l'atelier du Père Noël ?
-[excited] Alors maintenant, c'est l'heure du quiz !
-[playful] Ouvre grand tes oreilles !
+[excited] C'est l'heure du quiz !
+[playful] Ouvre grand tes yeux !
 
-[curious] Comment est le renne ?
-[happy] Il est rapide ! Bravo !
+[curious] De quelle couleur est le renne ?
+[happy] Marron ! Bravo !
 
 [curious] Qui fait « Brrr brrr » ?
-[happy] Le bonhomme de neige, il a froid !
+[happy] Le bonhomme de neige ! Il a froid !
 
-[curious] Que fait le sapin ?
-[happy] Il allume ses guirlandes ! Super !
+[curious] Où est le sapin ?
+[happy] Le voilà ! Super !
 
-[curious] Qui fait « Tchic tchic » ?
-[happy] Le cadeau, bien joué !
+[curious] Combien de grelots ?
+[happy] Un, deux, trois ! Trois grelots ! Bien joué !
 
-[curious] Comment est le lutin ?
-[happy] Il est farceur ! Génial !
+[curious] De quelle couleur est la boule de Noël ?
+[happy] Rouge ! Génial !
 
-[curious] Que fait le grelot ?
-[happy] Il sonne ! Bravo !
+[curious] Qui fait « Crounch crounch » ?
+[happy] Le pain d'épices ! Bravo !
 
-[curious] Comment est la boule de Noël ?
-[happy] Elle est fragile ! Super !
+[curious] Où est le lutin ?
+[happy] Le voilà, le petit lutin ! Super !
 
-[excited] Et la dernière question, qui fait « Crounch crounch » ?
-[happy] Le pain d'épices ! Bien joué !
+[curious] Combien de cadeaux ?
+[happy] Un, deux ! Deux cadeaux ! Bien joué !
 
-[excited] Bravo ! Tu as répondu à toutes les questions !
+[excited] Bravo ! Tu es un champion !
 [cheerful] La semaine prochaine, on fait de la musique avec Loulou !
 [warm] À très bientôt !
 

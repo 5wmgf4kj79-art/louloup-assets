@@ -38,3 +38,8 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Reçus le 2 déc. : chanson, Louloup astronaute (la voix off reçue était celle de la JUNGLE → rangée dans dans-la-jungle/depot ; voix off espace reçue ensuite (prise 17:27:06 = celle de la référence)) (`comptines/espace/depot/`). Les 8 Shorts espace sont programmés (publication 3→9 déc.) : on les refait tous, Ivan les remplace.
 - Kaggle : 7 clips Louloup astronaute finis le 3 déc. 1 h 50 (release res-espace_anim-202612030051) → `comptines/espace/anim/louloup/`, vérifiés.
 - Quiz : nouveau concept « réponses en images » — maquette `comptines/espace/maquette_shorts/quiz_*.jpg`, validé par Ivan le 2 déc. (« fais au mieux »). Après validation : revoir les questions quiz des kits Noël et suivants (voix pas encore générées).
+
+## Nouveau quiz (3 déc.)
+- Noël : questions du quiz réécrites (couleur / qui fait / où est / combien, 3 choix en images) dans `comptines/noel/kit.md` + `theme.json`. Le rendu de ces nouveaux types (pastilles couleur, combien) est à coder avant le montage du 12 déc.
+- Orchestre, météo, cuisine, maison : quiz à réécrire (avertissement en tête des kits).
+- Sous la mer (voix déjà faite, montage sam. 5 déc.) : quiz « au mieux » en images comme l'espace.

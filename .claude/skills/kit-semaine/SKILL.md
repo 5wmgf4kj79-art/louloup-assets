@@ -20,7 +20,7 @@ Structure ~2 min 20, en français simple pour 2-6 ans :
 - `[Bridge]` « Tout le monde compte : 5, 4, 3, 2, 1 ! / Tout le monde [action] … / Et maintenant… on chante ! »
 - `[Final Chorus]` 2 lignes du refrain + « Maintenant, petit malin, / Réponds aux questions de Loulou, à la fin ! »
 - Terminer par `[Instrumental outro]` (≈15 s sans voix = musique de fond du quiz).
-- Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, cri, action (le quiz en dépend).
+- Écrire **Loulou** (sans p). Chaque personnage a un cri (sert au quiz « Qui fait… ? » et aux ombres) et une couleur bien nette (quiz « De quelle couleur… ? »).
 
 ## 3. Style Suno
 Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaque semaine** (électro, pop-rock 2000, disco-funk, house, hip-hop orchestral…), jamais de style « comptine » (pas de « children's song », ukulélé, glockenspiel), + « catchy chorus, French lyrics, instrumental outro ». Voix : **toujours rappeler à Ivan de choisir la persona Suno « Voix de Louloup »** (en tête de la section Suno du kit ET dans la liste des tâches), sinon la voix change et il perd des crédits. Titre : « <Thème> avec Louloup ».
@@ -34,9 +34,9 @@ Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaqu
 
 ## 5. Texte de la voix off (ElevenLabs, voix « Nolan », Eleven v4, stabilité ~40 %)
 UN seul texte (une seule génération par semaine), modèle : `comptines/espace/reference/voix_off.txt`. Balises d'émotion déjà incluses ([excited], [curious], [happy]…). Une phrase par ligne, avec une courte pause entre chaque.
-1. Quiz : « Coucou les amis ! C'est moi Loulou ! / Tu as bien chanté avec moi <thème> ? / Alors maintenant, c'est l'heure du quiz ! / Ouvre grand tes oreilles ! »
-2. 8 questions qui alternent **adjectif / cri / action** (« Comment est … ? », « Qui fait « … » ? », « Que fait … ? »), chacune suivie de sa réponse + un encouragement (« Bravo ! », « Super ! », « Bien joué ! »). La 8e commence par « Et la dernière question, … ».
-3. Fin du quiz : « Bravo ! Tu as répondu à toutes les questions ! / La semaine prochaine, on <thème suivant> avec Loulou ! / À très bientôt ! »
+1. Quiz : « Coucou les amis ! C'est moi Loulou ! / Tu as bien chanté avec moi <thème> ? / C'est l'heure du quiz ! / Ouvre grand tes yeux ! » (les Shorts ne gardent que « C'est l'heure du quiz ! Ouvre grand tes yeux ! »).
+2. 8 questions **pour un enfant de 2-4 ans qui ne sait pas lire** : chaque réponse se voit sur l'écran parmi **3 images** (jamais de mot à lire, jamais d'adjectif abstrait comme « Comment est… ? rapide/endormi »). Types à alterner : « De quelle couleur est … ? » (3 pastilles de couleur), « Qui fait « … » ? » (3 personnages), « Où est … ? » (3 personnages), « Combien de … ? » (1, 2 ou 3, la réponse compte à voix haute « Un, deux, trois ! »). Réponse courte + encouragement. Pas de « première/dernière question » : chaque question doit pouvoir vivre seule dans un Short.
+3. Fin du quiz : « Bravo ! Tu es un champion ! / La semaine prochaine, on <thème suivant> avec Loulou ! / À très bientôt ! » (les Shorts ne gardent que « À très bientôt ! »).
 4. Jeu des ombres : « Coucou les amis ! / C'est l'heure du jeu Qui se cache ? / Regarde bien l'ombre et devine qui c'est. » puis pour chaque personnage (dans l'ordre de ton choix, varié) : une question courte (« Qui se cache derrière cette ombre ? », « Et celle-ci, qui est-ce ? ») puis « C'est <personnage> ! <cri> ! ».
 5. Fin du jeu : « Bravo ! Tu as trouvé tout le monde ! / Tu es un vrai champion <thème> ! / À très bientôt avec Loulou ! »
 Écrire **Loulou** sans p.
@@ -55,7 +55,7 @@ Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne répons
 5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.
 
 ## 7. Écrire aussi
-- `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage, sans parler du fond), `quiz` (8 × [question, [2 choix], 'mot'|'img', personnage au centre, index bonne réponse]), `ombres_ordre`.
+- `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage, sans parler du fond), `quiz` (8 × [question, [3 choix : couleurs hex | personnages | nombres], 'couleur'|'img'|'combien', personnage montré, index bonne réponse] — modèle : `comptines/noel/theme.json`), `ombres_ordre`.
 - `comptines/<theme>/paroles.txt` (paroles exactes, servira aux sous-titres).
 - Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
 

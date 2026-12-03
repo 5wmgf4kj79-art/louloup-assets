@@ -1,5 +1,7 @@
 # Kit — L'orchestre de Louloup 🥁
 
+> ⚠️ **Quiz à refaire par l'agent (règle du 3 déc.) : ne pas générer la voix off ElevenLabs avant la mise à jour de ce kit.**
+
 Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
