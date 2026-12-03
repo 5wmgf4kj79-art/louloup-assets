@@ -139,39 +139,39 @@ Use the attached image (the grey wolf diver on green background) ONLY as a style
 
 ---
 
-## 3. Voix off ElevenLabs (un seul texte, une seule génération)
+## 3. Voix off ElevenLabs (un seul texte, une seule génération) — **version du 3 déc. (nouveau quiz)**
 
 ```
 [excited] Coucou les amis ! C'est moi Loulou !
 [cheerful] Tu as bien chanté avec moi sous la mer ?
-[excited] Alors maintenant, c'est l'heure du quiz !
-[playful] Ouvre grand tes oreilles !
+[excited] C'est l'heure du quiz !
+[playful] Ouvre grand tes yeux !
 
-[curious] Comment est le poisson-clown ?
-[happy] Il est joyeux ! Bravo !
-
-[curious] Qui fait « Sploutch sploutch » ?
-[happy] La pieuvre, elle jongle avec ses huit bras !
-
-[curious] Que fait la baleine ?
-[happy] Elle chante ! Super !
+[curious] De quelle couleur est la pieuvre ?
+[happy] Violette ! Bravo !
 
 [curious] Qui fait « Clic clac clic » ?
-[happy] Le crabe, bien joué !
+[happy] Le crabe ! Super !
 
-[curious] Comment est la tortue ?
-[happy] Elle est tranquille ! Génial !
+[curious] Où est la baleine ?
+[happy] La voilà, la grosse baleine ! Bien joué !
 
-[curious] Que fait la méduse ?
-[happy] Elle danse en flottant ! Bravo !
+[curious] Combien de poissons-clowns ?
+[happy] Un, deux, trois ! Trois poissons-clowns ! Génial !
 
-[curious] Comment est l'étoile de mer ?
-[happy] Elle est câline ! Super !
+[curious] De quelle couleur est le crabe ?
+[happy] Rouge ! Bravo !
 
-[excited] Et la dernière question, qui fait « Hi hi hi » ?
-[happy] Le dauphin ! Bien joué !
+[curious] Qui fait « Hi hi hi » ?
+[happy] Le dauphin ! Super !
 
-[excited] Bravo ! Tu as répondu à toutes les questions !
+[curious] Où est la tortue ?
+[happy] La voilà, la tortue ! Bien joué !
+
+[curious] Combien d'étoiles de mer ?
+[happy] Un, deux ! Deux étoiles de mer ! Génial !
+
+[excited] Bravo ! Tu es un champion !
 [cheerful] La semaine prochaine, on prépare Noël avec Loulou !
 [warm] À très bientôt !
 

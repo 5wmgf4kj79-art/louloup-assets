@@ -42,4 +42,4 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 ## Nouveau quiz (3 déc.)
 - Noël : questions du quiz réécrites (couleur / qui fait / où est / combien, 3 choix en images) dans `comptines/noel/kit.md` + `theme.json`. Le rendu de ces nouveaux types (pastilles couleur, combien) est à coder avant le montage du 12 déc.
 - Orchestre, météo, cuisine, maison : quiz à réécrire (avertissement en tête des kits).
-- Sous la mer (voix déjà faite, montage sam. 5 déc.) : quiz « au mieux » en images comme l'espace.
+- Sous la mer : quiz réécrit le 3 déc. (kit + theme.json, ancien gardé dans quiz_ancien) ; **Ivan refait la voix off** → à recevoir avant sam. 5 déc. (garder l'ancienne en voix_off_ancienne.mp3). Rendu couleur/combien à coder avant samedi.

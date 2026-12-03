@@ -110,3 +110,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - **Un Short = une vidéo à part entière**, sans lien avec la vidéo longue : il doit se suffire à lui-même (pas de « tu as bien chanté ? », pas de « la semaine prochaine », pas de « dernière question »).
 - Quiz : questions simples pour un enfant qui ne sait pas lire, réponse toujours visible en image parmi 3 choix : couleur (« De quelle couleur est l'alien ? » vert/rose/bleu), cri (« Qui fait… ? »), « Où est… ? », « Combien… ? ». Plus jamais « Comment est… ? rapide/endormi ».
 - 2026-12-03 : Ivan trouve les quiz espace sans sens (question de base mauvaise) ; on les garde cette semaine. Noël réécrit avec les nouvelles questions.
+- 2026-12-03 : Ivan accepte de refaire la voix off « Sous la mer » (exception à la règle 1 génération/semaine) pour avoir le nouveau quiz dès cette semaine. À la réception : garder l'ancienne sous voix_off_ancienne.mp3.
