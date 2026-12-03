@@ -150,7 +150,7 @@ def quiz_screen(i, state, cnt=None):
         q, ch, good, _, _, son = QUIZ[i]
         lines, sz = G.fit_lines(q, W - 80, 200, 76)
         for k, l in enumerate(lines): G.txt(d, (W // 2, int(285 + (k - (len(lines) - 1) / 2) * sz * 1.1)), l, sz, fill='white')
-        if son: speaker(d, W // 2, 430)
+        if son: speaker(d, W // 2, 430 if len(lines) == 1 else 470)
         n = len(ch); cw, chh = (460, 420) if n == 2 else (320, 340); step = 500 if n == 2 else 345
         for k, (kind, p) in enumerate(ch):
             st = None if state != 'rep' else ('ok' if k == good else 'no')
@@ -233,6 +233,7 @@ if __name__ == '__main__':
     audio_mix.mix(wav, total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+                           '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000',
                            '-c:a', 'aac', '-b:a', '192k', '-shortest', out], stdin=subprocess.PIPE)
     for n in range(int(total * FPS)): ff.stdin.write(fr(n / FPS).tobytes())
     ff.stdin.close(); ff.wait(); os.remove(wav); print(out, round(total, 1))

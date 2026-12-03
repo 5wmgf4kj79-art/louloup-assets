@@ -30,10 +30,11 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
 - Test robot Kaggle : `comptines/test-robot` — échoué le 1er déc. (Hugging Face 429 « trop de requêtes » au téléchargement des modèles, lancé en même temps que Sous la mer). Pas relancé : la vraie demande Sous la mer a validé tout le robot. À supprimer lors d'une prochaine séance si Ivan est d'accord. Leçon : ne pas lancer 2 demandes Kaggle en même temps (limite Hugging Face sans jeton).
 
-## Shorts espace à refaire (2 déc.)
+## Shorts espace refaits (livrés le 3 déc., 2 h)
+- 8 Shorts v2 (`outils/montage/render_shorts_v2.py`) envoyés à Ivan dans la conversation + copie `louloup-videos/espace/shorts_v2/`. **En attente de son avis** ; Ivan remplace les Shorts programmés (3→9 déc.).
 - Vidéos longues : on garde, rien à refaire.
 - Quiz : débordement du texte corrigé dans `quiz_gfx.card_word` (à re-rendre).
 - Ombres : nouveau concept (ombre + 3 choix) — maquette `comptines/espace/maquette_shorts/`, validé par Ivan le 2 déc. (« fais au mieux »).
 - Reçus le 2 déc. : chanson, Louloup astronaute (la voix off reçue était celle de la JUNGLE → rangée dans dans-la-jungle/depot ; voix off espace reçue ensuite (prise 17:27:06 = celle de la référence)) (`comptines/espace/depot/`). Les 8 Shorts espace sont programmés (publication 3→9 déc.) : on les refait tous, Ivan les remplace.
-- Kaggle lancé le 2 déc. 23 h : 7 clips Louloup astronaute seulement (`runs/espace_anim.json`, branche claude/bold-lamport-u5p6xn ; suivi à lancer à la main sur cette branche : workflow kaggle-suivi).
+- Kaggle : 7 clips Louloup astronaute finis le 3 déc. 1 h 50 (release res-espace_anim-202612030051) → `comptines/espace/anim/louloup/`, vérifiés.
 - Quiz : nouveau concept « réponses en images » — maquette `comptines/espace/maquette_shorts/quiz_*.jpg`, validé par Ivan le 2 déc. (« fais au mieux »). Après validation : revoir les questions quiz des kits Noël et suivants (voix pas encore générées).
