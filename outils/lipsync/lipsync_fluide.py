@@ -13,13 +13,19 @@ from lipsync_video import lire, cibles, fondu_flot, alpha_vert, despill
 
 PAS = 0.25
 
-def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None):
+def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None, rond=None, voy=None, sauts=None):
     K = len(ouv_k); P = np.arange(0, K - 1 + 1e-9, PAS); S = len(P)
     o = np.interp(P, np.arange(K), ouv_k)
     V = np.arange(-vmax, vmax + 1e-9, PAS); nv = len(V); dv = np.round(V / PAS).astype(int)
     n = len(cible); INF = 1e9
     bloque = np.zeros(S) if interdit is None else np.interp(P, np.arange(K), interdit.astype(float)) * 1e6
-    loc = lambda i: 30.0 * (o - cible[i]) ** 2 + bloque
+    rd = np.interp(P, np.arange(K), rond) if rond is not None else np.full(S, 2.0)
+    def loc(i):
+        c = 30.0 * (o - cible[i]) ** 2 + bloque
+        if voy is not None and cible[i] > 0.1:
+            if voy[i] == 'O': c = c + 8.0 * np.clip(rd - 1.25, 0, None) ** 2      # « ou / o » : bouche ronde
+            elif voy[i] in ('A', 'E'): c = c + 2.0 * np.clip(1.7 - rd, 0, None) ** 2
+        return c
     # quand Louloup chante, on préfère que la vidéo Kling « joue » (vitesse ~0,7) : sa bouche bouge naturellement
     pref = lambda i: (0.6 * np.clip(0.6 - np.abs(V), 0, None) ** 2) if (chante is not None and chante[i]) else np.zeros(nv)
     # état = (position, vitesse) ; coût d'accélération + petite préférence pour avancer (aspect naturel)
@@ -34,6 +40,10 @@ def trajet(ouv_k, cible, vmax=0.75, interdit=None, chante=None):
             src = np.arange(S) - d; ok = (src >= 0) & (src < S)
             new[j, ok] = best[src[ok]] + 0.02 * (V[j] < 0)
             arg[j, ok, 0] = bi[src[ok]]; arg[j, ok, 1] = src[ok]
+        if sauts is not None:            # raccords invisibles : entre 2 images Kling presque identiques
+            for (s1, s2) in sauts:
+                c2 = cost[:, s1] + 0.05; m = c2 < new[:, s2]
+                new[m, s2] = c2[m]; arg[m, s2, 0] = np.arange(nv)[m]; arg[m, s2, 1] = s1
         cost = new + loc(i)[None, :] + pref(i)[:, None]; back[i] = arg
     j, s = np.unravel_index(cost.argmin(), cost.shape); path = [s]
     for i in range(n - 1, 0, -1):
@@ -50,15 +60,23 @@ def rendre(F, pos):
 def essai(kling, mesures, wav, mots, mix, decor, t0, t1, sortie, echelle='0.5', vmax='2.5'):
     t0, t1, ech, vmax = float(t0), float(t1), float(echelle), float(vmax)
     F = lire(kling)
+    yeux = np.array(json.load(open(os.path.join(os.path.dirname(mesures), 'yeux.json')))['yeux'])
+    interdit_k = np.convolve(yeux < 38000, np.ones(5), 'same') > 0      # yeux fermés : on n'y reste pas
     a = np.array(json.load(open(mesures))['aire_bouche'], float)   # ouverture_v2.json (mesure vérifiée à l'œil)
     lo, hi = np.percentile(a, 2), np.percentile(a, 98); ouv_k = np.clip((a - lo) / (hi - lo), 0, 1)
     ouv_k = np.convolve(np.pad(ouv_k, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
-    cible, _ = cibles(wav, mots, t0, t1)
+    cible, voy = cibles(wav, mots, t0, t1)
+    d = json.load(open(mesures)); rond = np.array(d['largeur'], float) / np.maximum(np.array(d['hauteur'], float), 1)
+    rond = np.where(a > np.percentile(a, 30), rond, 2.5)
+    vis = np.array([cv2.resize(cv2.cvtColor(f[150:1080, 480:1440], cv2.COLOR_BGR2GRAY), (48, 46)).astype(np.float32).ravel() / 255 for f in F])
+    Dv = np.sqrt(((vis[:, None, :] - vis[None, :, :]) ** 2).mean(2))
+    pas_nat = np.mean([Dv[k, k + 1] for k in range(len(F) - 1)])
+    sauts = [(int(k1 / PAS), int(k2 / PAS)) for k1 in range(len(F) - 1) for k2 in range(len(F) - 1)
+             if abs(k1 - k2) > 2 and Dv[k1, k2] < 0.6 * pas_nat and not interdit_k[k1] and not interdit_k[k2]]
+    print(len(sauts), 'raccords invisibles possibles')
     g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
     cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.35   # bouche bien ouverte
-    yeux = np.array(json.load(open(os.path.join(os.path.dirname(mesures), 'yeux.json')))['yeux'])
-    interdit = np.convolve(yeux < 38000, np.ones(5), 'same') > 0      # yeux fermés : on n'y reste pas
-    pos = trajet(ouv_k, cible, vmax, interdit, cible > 0.05)
+    pos = trajet(ouv_k, cible, vmax, interdit_k, cible > 0.05, rond, voy, sauts)
     print('vitesse moy %.2f max %.2f' % (np.abs(np.diff(pos)).mean(), np.abs(np.diff(pos)).max()))
     seq = rendre(F, pos)
     fond = cv2.resize(cv2.imread(decor), (1920, 1080)).astype(np.float32)
