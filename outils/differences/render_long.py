@@ -34,32 +34,37 @@ def scenes_deja(sauf=None):
             out.add(jeux.cle_scene(g))
     return out
 def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
-    """Règle du 4 déc. : la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans la vidéo
-    (on refait le tirage ; si impossible, on garde le jeu qui en répète le moins)."""
+    """Règle du 4 déc. : la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans la vidéo.
+    Le tirage exclut directement les différences déjà utilisées (make_game(interdits=…)), d'abord avec la combinaison
+    de types prévue, sinon avec n'importe quels 3 types ; en dernier recours seulement, le jeu qui en répète le moins."""
     from collections import Counter
     rng = random.Random(seed); games = []; deja = scenes_deja(sauf); c = rng.randrange(len(COMBOS)); vus = Counter()
-    def un_jeu(monde, decs, j, k, nf):
+    def un_jeu(monde, decs, j, k, nf, interdits=(), tours=400):
         n = nf[0] if nf else (4 if j < 2 else (5 if j < k - 2 else 5 + (monde in ('sous-la-mer', 'espace'))))
         for nn in (n, n - 1, n - 2):
             for types in (COMBOS[c % len(COMBOS)], None):
-                try: return jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja)
+                try: return jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja, interdits=interdits, tours=tours)
                 except RuntimeError: pass
         return None
     def cles(g): return [(d['kind'], g['A'][d['idx']]['name']) for d in g['diffs']]
     for monde, k, *nf in ordre:
         decs = jeux.MONDES[monde]['decors']
         for j in range(k):
-            best = None
-            for e in range(essais):
-                g = un_jeu(monde, decs, j, k, nf)
-                if g is None: continue
-                rep = sum(vus[x] for x in cles(g))
-                if best is None or rep < best[0]: best = (rep, g)
-                if rep == 0: break
-            rep, g = best
+            g = un_jeu(monde, decs, j, k, nf, interdits=set(vus), tours=150)
+            rep = 0
+            if g is None:                                   # impossible sans répéter : on garde le moins pire
+                best = None
+                for e in range(essais):
+                    g = un_jeu(monde, decs, j, k, nf)
+                    if g is None: continue
+                    r = sum(vus[x] for x in cles(g))
+                    if best is None or r < best[0]: best = (r, g)
+                    if r == 0: break
+                rep, g = best
             c += 1; games.append(g); deja.add(jeux.cle_scene(g)); vus.update(cles(g))
             pb = jeux.controle(g)
-            print(len(games), monde, [d['kind'] + ':' + g['A'][d['idx']]['name'] for d in g['diffs']], pb or 'OK', f'(répétitions {rep})' if rep else '')
+            print(len(games), monde, [d['kind'] + ':' + g['A'][d['idx']]['name'] for d in g['diffs']], pb or 'OK', f'(répétitions {rep})' if rep else '', flush=True)
+    print('répétitions dans la vidéo :', sum(v - 1 for v in vus.values() if v > 1))
     return games
 
 # ---------------------------------------------------------------- timeline

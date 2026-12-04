@@ -160,11 +160,12 @@ def _eligible(monde, dec, P, items, boxes, n, xtra, difficile):
     if xtra is not None: opts.append((n, 'ajout', None, boxes[n]))
     return opts
 
-def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=()):
+def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=(), interdits=(), tours=400):
     """types : 3 familles ou types imposés (ex. ['presence', 'couleur', 'taille'] ou ['ajout', 'retourne', 'couleur']) ; deja : scènes à ne pas refaire
-    (ensemble de cle_scene(g) des vidéos déjà faites)."""
+    (ensemble de cle_scene(g) des vidéos déjà faites) ; interdits : différences (type, personnage) déjà utilisées dans la vidéo
+    (règle du 4 déc. : jamais 2 fois la même, ex. « retourne dauphin »)."""
     cfg = MONDES[monde]; P = perso(monde); names = list(P)
-    for _ in range(400):
+    for _ in range(tours):
         rng.shuffle(names); pick = names[:n]; extra = names[n] if len(names) > n else None
         dec = decor or rng.choice(cfg['decors'])
         if (monde, dec, frozenset(pick + ([extra] if extra else []))) in deja: continue
@@ -187,6 +188,7 @@ def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=())
         if not ok: continue
         xtra = items[n] if extra else None
         opts = _eligible(monde, dec, P, items, boxes, n, xtra, difficile)
+        if interdits: opts = [o for o in opts if (o[1], items[o[0]]['name']) not in interdits]
         # tous les trios valides : 3 personnages différents, 3 familles différentes, zones séparées
         trios = []
         for t in itertools.combinations(opts, 3):
