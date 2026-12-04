@@ -17,13 +17,14 @@ Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506
 - « retourné » seulement pour un personnage qui regarde d'un côté ; agrandi ×1,5 ; jamais « plus petit » ;
 - **la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans une vidéo** (`make_game(interdits=…)` l'exclut au tirage ; le plan affiche « répétitions dans la vidéo : 0 ») ;
 - dans chaque monde, les jeux vont du plus facile (moins de personnages) au plus dur (`progression()`) ;
-- la ferme n'a que 6 personnages : quand toutes les scènes à 5 sont déjà prises (vidéos précédentes), il ne reste que des jeux à 3-4 personnages. S'il reste une répétition, refaire seulement ce jeu avec `make_game(..., n=3, interdits=…, deja=…)` (fait le 4 déc. pour le jeu 16 de la vidéo 2). Il faudra la vache et le cheval (à demander à Ivan) pour les prochaines vidéos ;
+- la ferme n'a que 6 personnages : quand toutes les scènes à 5 sont déjà prises (vidéos précédentes), il ne reste que des jeux à 3-4 personnages. S'il reste une répétition : `python3 render_long.py reparer <dossier>` refait seulement les jeux en cause (même monde, même décor, de n personnages jusqu'à 3) puis remet la progression. Il faudra la vache et le cheval (à demander à Ivan) pour les prochaines vidéos ;
 - les mondes et combinaisons tournent d'un jeu à l'autre, et `scenes_deja()` empêche de refaire une scène (même décor + mêmes personnages) des vidéos déjà faites.
 
 ## Faire une vidéo
 ```bash
 cd outils/differences
 python3 render_long.py plan  ../../comptines/3-differences <graine> [monde:nb,...]   # -> plan_video_XX.json
+python3 render_long.py reparer <dossier>        # si « répétitions dans la vidéo » > 0
 python3 -c "import json,jeux; P=json.load(open('<plan>')); print([jeux.controle(g) for g in P])"  # 0 erreur partout
 python3 render_long.py video ../../comptines/3-differences 2 4    # TEST : 4 jeux, 2 processus
 python3 render_long.py video ../../comptines/3-differences 2      # vidéo complète (~20 min, ~22 jeux)

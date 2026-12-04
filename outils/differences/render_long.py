@@ -67,6 +67,29 @@ def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
     print('répétitions dans la vidéo :', sum(v - 1 for v in vus.values() if v > 1))
     return progression(games)
 
+def reparer(games, graine=9000, essais=20):
+    """Refait seulement les jeux qui répètent une différence (type + personnage) d'un autre jeu de la vidéo : même monde,
+    même décor, différences déjà utilisées interdites, scènes déjà faites exclues, de n personnages jusqu'à 3."""
+    from collections import Counter
+    def cles(g): return [(d['kind'], g['A'][d['idx']]['name']) for d in g['diffs']]
+    deja0 = scenes_deja()
+    for i, g in enumerate(games):
+        autres = [k for j, h in enumerate(games) if j != i for k in cles(h)]
+        if not set(cles(g)) & set(autres): continue
+        interdits = set(autres); deja = deja0 | {jeux.cle_scene(h) for j, h in enumerate(games) if j != i}
+        new = None
+        for nn in range(len(g['A']) - 1, 2, -1):
+            for e in range(essais):
+                try:
+                    new = jeux.make_game(g['monde'], random.Random(graine + 100 * i + e), n=nn, decor=g['decor'], types=None,
+                                         deja=deja, interdits=interdits, tours=150); break
+                except RuntimeError: pass
+            if new: break
+        if new: games[i] = new; print('jeu', i + 1, g['monde'], 'refait :', cles(new), jeux.controle(new) or 'OK', flush=True)
+        else: print('jeu', i + 1, g['monde'], ': impossible sans répétition', flush=True)
+    c = Counter(k for g in games for k in cles(g)); print('répétitions dans la vidéo :', sum(v - 1 for v in c.values() if v > 1))
+    return progression(games)
+
 def progression(games):
     """Dans chaque monde (bloc de jeux consécutifs), du plus facile (moins de personnages) au plus dur : les replis
     (n-1, n-2) imposés par les scènes déjà faites et les différences interdites cassaient l'ordre prévu."""
@@ -326,6 +349,8 @@ if __name__ == '__main__':
         # (monde:nb[:nb_personnages], ex. "espace:1:5")
         ordre = [(x.split(':')[0], *map(int, x.split(':')[1:])) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else ORDRE
         g = make_plan(int(sys.argv[3]), ordre); json.dump(g, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1); print(len(g), 'jeux')
+    elif cmd == 'reparer':            # python3 render_long.py reparer <dossier> : refait les jeux qui répètent une différence
+        g = reparer(json.load(open(d + '/plan.json'))); json.dump(g, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1); print(len(g), 'jeux')
     elif cmd in ('video', 'part'):
         GAMES = json.load(open(d + '/plan.json'))
         if cmd == 'video' and len(sys.argv) > 4: GAMES = GAMES[:int(sys.argv[4])]; json.dump(GAMES, open(d + '/plan_test.json', 'w'))
