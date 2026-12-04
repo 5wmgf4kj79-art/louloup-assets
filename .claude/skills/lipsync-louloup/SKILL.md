@@ -64,3 +64,4 @@ Règles (V4) :
 - V4 refusée au début : « la bouche est horrible » sur les plans où la tête est de 3/4 (bouche greffée décalée sur le côté, largeur qui change entre bouche fermée large et bouche ouverte petite).
 - Solution validée pour le début : **vraie bouche du clip** (5_chante, 7_parle_ecoute), vitesse constante par plan, départ/vitesse choisis selon la voix (`natif.py`). Synchro moins précise (corrélation 0,4-0,7) mais aucune bouche collée. Ivan : « pas obligé d'avoir une synchro parfaite ».
 - Jamais de vitesse qui change d'une image à l'autre (0,5× puis 2×) : ça saccade.
+- V6 (4 déc., Ivan : « mieux… améliore encore la synchro ») : `natif2.py` = vitesse qui change DOUCEMENT (accélération ≤ 1/8 d'image par image, 0,75×-1,5×, positions arrondies, pas de fondu) + cible avancée d'1 image (voix demucs en retard de 23 ms). Corrélation bouche/voix 0,55-0,85 (contre 0,42-0,74 à vitesse constante).

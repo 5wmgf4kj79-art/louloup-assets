@@ -139,7 +139,7 @@ def bounce(t):  # rebond d'entrée
 # V4 (4 déc.) : début = montage rapide des 8 animaux, calé sur les mots (Ivan : « rends le début cool à voir »)
 # V5 (4 déc.) : début plus calme (3 animaux seulement) ; Louloup avec SA VRAIE BOUCHE (clips qui chantent / parlent),
 # le clip avance plus ou moins vite pour que sa bouche suive la voix (natif.py) : aucune bouche collée au début
-T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 6.76, 'N:7_parle_ecoute'), (6.76, 8.16, 'A:8_dauphin'),
+T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 8.16, 'N:7_parle_ecoute'),   # V6 : plus de dauphin, les bulles passent sur Louloup
      (8.16, 10.48, 'N:5_chante'), (10.48, 13.92, 'N:7_parle_ecoute'),
      (13.92, 15.44, 'A:6_meduse'), (15.44, 16.96, 'A:5_tortue'),
      (16.96, 19.76, 'N:5_chante'),
@@ -148,10 +148,10 @@ T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 6.76, 'N:7_parle_eco
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
      (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'S:N'),
      (96.24, 98.66, 'S:L'), (98.66, CUT0, 'S:M')]
-_NAT = CFG.WORK + '/ls/natif_v5.json'
+_NAT = CFG.WORK + '/ls/natif_v6.json'
 NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
-BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles qui couvre la coupe (6,76)
+BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles sur Louloup
 import json as _j, os as _o
 T_BRUT = list(T)
 _PL = CFG.WORK + '/ls/plans_v4.json'
