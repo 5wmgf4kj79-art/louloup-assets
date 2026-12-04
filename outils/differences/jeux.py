@@ -36,7 +36,7 @@ SAT_MIN = 0.28          # couleur seulement si le personnage est assez coloré
 # seuils couleur (Lab)
 COUL_CHANGE_MIN = 60    # écart moyen par pixel entre l'original et la nouvelle couleur
 COUL_FOND_MIN = 40      # écart moyen entre les pixels colorés du personnage et la couleur du décor la plus proche
-COUL_MELANGE_MAX = 0.25 # part maxi des pixels colorés du personnage qui ressemblent à une couleur du décor autour
+COUL_MELANGE_MAX = 0.20 # part maxi des pixels colorés du personnage qui ressemblent à une couleur du décor autour
 
 _cache = {}
 def perso(monde):
@@ -114,15 +114,18 @@ def couleur_score(small, deg, fonds):
     """Mesures de visibilité d'un changement de teinte de `deg` degrés sur les couleurs de décor `fonds`."""
     orig, sel = _px(small)
     if len(orig) < 30: return None
-    new = to_lab(np.asarray(hue_shift(small, deg)))[sel]
+    shifted = np.asarray(hue_shift(small, deg)); new = to_lab(shifted)[sel]
     change = float(np.linalg.norm(new[:, 1:] - orig[:, 1:], axis=1).mean())
-    hn = np.arctan2(new[:, 2], new[:, 1]); cn = np.hypot(new[:, 1], new[:, 2])
+    hsv_n = cv2.cvtColor(np.ascontiguousarray(shifted[..., :3]).astype(np.float32) / 255, cv2.COLOR_RGB2HSV)[sel]
     dmin = np.full(len(new), 1e9); melange = 0.0; tot = sum(p for _b, p in fonds)
     for bg, part in fonds:
         d = np.linalg.norm(new - bg, axis=1); dmin = np.minimum(dmin, d); proche = d < 30
-        if np.hypot(bg[1], bg[2]) > 12:         # même famille de teinte que le décor (ex. bleu sur la mer bleue)
-            dh = np.abs((hn - np.arctan2(bg[2], bg[1]) + np.pi) % (2 * np.pi) - np.pi)
-            proche |= (dh < np.radians(40)) & (cn > 20)
+        # même famille de teinte que le décor, même plus foncée ou plus claire (ex. bleu sur la mer ou le ciel bleus) :
+        # teinte TSV (proche du nom de la couleur pour un enfant) à moins de 50°
+        hb, sb_, _v = cv2.cvtColor(cv2.cvtColor(bg.reshape(1, 1, 3).astype(np.float32), cv2.COLOR_LAB2RGB), cv2.COLOR_RGB2HSV)[0, 0]
+        if sb_ > 0.15:
+            dh = np.abs((hsv_n[:, 0] - hb + 180) % 360 - 180)
+            proche |= (dh < 50) & (hsv_n[:, 1] > 0.3)
         melange += part / tot * float(proche.mean())   # pondéré par la place de cette couleur autour du personnage
     return dict(change=round(change, 1), fond=round(float(dmin.mean()), 1), melange=round(melange, 3))
 

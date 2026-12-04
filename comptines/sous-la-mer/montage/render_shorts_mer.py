@@ -87,8 +87,17 @@ def teinte(p, hexc):
     a[..., :3] = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB); return Image.fromarray(a)
 def ill(kind, n, w=420, h=380):
     """Image-réponse : personnage n dans un état facile à reconnaître."""
-    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); p = cut(n)
-    if kind == 'perso':
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); p = cut(n) if n else None
+    if kind.startswith('couleur:'):   # gros rond de couleur (comme une tache de peinture)
+        r = int(min(w, h) * 0.40); cx, cy = w // 2, h // 2; c = kind[8:]
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c, outline=BLEU, width=6)
+        d.ellipse((cx - r * 0.55, cy - r * 0.62, cx - r * 0.15, cy - r * 0.3), fill=(255, 255, 255, 120))
+    elif kind.startswith('chiffre:'):  # chiffre + autant de points
+        k = int(kind[8:]); G.txt(d, (w // 2, int(h * 0.40)), str(k), int(h * 0.48), fill=ROUGE, sw=0)
+        rr = 17; gap = 52
+        for j in range(k):
+            x = w / 2 + (j - (k - 1) / 2) * gap; d.ellipse((x - rr, h * 0.80 - rr, x + rr, h * 0.80 + rr), fill=BLEU)
+    elif kind == 'perso':
         o = fit(p, w - 40, h - 40); im.alpha_composite(o, ((w - o.width) // 2, (h - o.height) // 2))
     elif kind.startswith('teinte:'):   # le personnage dans une autre couleur (question « De quelle couleur… ? »)
         o = fit(teinte(p, kind[7:]), w - 40, h - 40); im.alpha_composite(o, ((w - o.width) // 2, (h - o.height) // 2))
@@ -124,15 +133,17 @@ def ill(kind, n, w=420, h=380):
 
 # ---------------- QUIZ (sous la mer, voix off du 3 déc.) : question, [(type, perso)], bonne, voix question, voix réponse, icône son
 # types : 'perso' (le personnage), 'teinte:#hex' (le personnage recoloré), 'nombre:k' (k personnages). Toujours 3 choix en IMAGES.
+# 7e champ = sujet montré au milieu (la réponse doit se VOIR à l'écran : un Short se suffit à lui-même, Ivan 4 déc.)
+#   ('perso', n) : le personnage en grand ; ('groupe', n, k, [temps des mots « un, deux, trois » dans la voix]) : k personnages à compter
 QUIZ = [
-    ('De quelle couleur est la pieuvre ?', [('teinte:#FFD23F', '2_pieuvre'), ('perso', '2_pieuvre'), ('teinte:#3CC85A', '2_pieuvre')], 1, (7.42, 9.06), (9.06, 10.82), False),
-    ('Qui fait « Clic clac clic » ?', [('perso', '5_tortue'), ('perso', '6_meduse'), ('perso', '4_crabe')], 2, (10.82, 12.80), (12.80, 14.62), True),
-    ('Où est la baleine ?', [('perso', '3_baleine'), ('perso', '8_dauphin'), ('perso', '1_poisson_clown')], 0, (14.62, 15.80), (15.80, 17.60), False),
-    ('Combien de poissons-clowns ?', [('nombre:1', '1_poisson_clown'), ('nombre:2', '1_poisson_clown'), ('nombre:3', '1_poisson_clown')], 2, (18.68, 20.34), (20.34, 24.20), False),
-    ('De quelle couleur est le crabe ?', [('teinte:#2F7FD8', '4_crabe'), ('teinte:#3CC85A', '4_crabe'), ('perso', '4_crabe')], 2, (24.20, 25.88), (25.88, 27.44), False),
-    ('Qui fait « Hi hi hi » ?', [('perso', '7_etoile_de_mer'), ('perso', '8_dauphin'), ('perso', '3_baleine')], 1, (27.44, 29.22), (29.22, 31.18), True),
-    ('Où est la tortue ?', [('perso', '2_pieuvre'), ('perso', '4_crabe'), ('perso', '5_tortue')], 2, (31.18, 32.28), (32.28, 33.74), False),
-    ("Combien d'étoiles de mer ?", [('nombre:1', '7_etoile_de_mer'), ('nombre:2', '7_etoile_de_mer'), ('nombre:3', '7_etoile_de_mer')], 1, (34.76, 36.36), (36.36, 39.56), False),
+    ('De quelle couleur est la pieuvre ?', [('couleur:#FFD23F', None), ('couleur:#9B59D0', None), ('couleur:#3CC85A', None)], 1, (7.42, 9.06), (9.06, 10.82), False, ('perso', '2_pieuvre')),
+    ('Qui fait « Clic clac clic » ?', [('perso', '5_tortue'), ('perso', '6_meduse'), ('perso', '4_crabe')], 2, (10.82, 12.80), (12.80, 14.62), True, None),
+    ('Où est la baleine ?', [('perso', '3_baleine'), ('perso', '8_dauphin'), ('perso', '1_poisson_clown')], 0, (14.62, 15.80), (15.80, 17.60), False, None),
+    ('Combien de poissons-clowns ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 2, (18.68, 20.34), (20.34, 24.20), False, ('groupe', '1_poisson_clown', 3, [20.34, 20.78, 21.40])),
+    ('De quelle couleur est le crabe ?', [('couleur:#2F7FD8', None), ('couleur:#3CC85A', None), ('couleur:#E8413C', None)], 2, (24.20, 25.88), (25.88, 27.44), False, ('perso', '4_crabe')),
+    ('Qui fait « Hi hi hi » ?', [('perso', '7_etoile_de_mer'), ('perso', '8_dauphin'), ('perso', '3_baleine')], 1, (27.44, 29.22), (29.22, 31.18), True, None),
+    ('Où est la tortue ?', [('perso', '2_pieuvre'), ('perso', '4_crabe'), ('perso', '5_tortue')], 2, (31.18, 32.28), (32.28, 33.74), False, None),
+    ("Combien d'étoiles de mer ?", [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 1, (34.76, 36.36), (36.36, 39.56), False, ('groupe', '7_etoile_de_mer', 2, [36.36, 36.78])),
 ]
 QUIZ_HOOK = [('7_parle_ecoute', 4.46, 7.42)]       # « C'est l'heure du quiz ! Ouvre grand tes yeux ! »
 QUIZ_FIN = [('5_chante', 44.84, 46.16)]            # « À très bientôt ! »
@@ -181,23 +192,32 @@ def speaker(d, cx, cy):
 def countdown(d, x, y, n):
     d.ellipse((x - 64, y - 64, x + 64, y + 64), fill='white', outline=BLEU, width=8); d.text((x, y), str(n), font=G.font(90), fill=ROUGE, anchor='mm')
 
+def sujet_pos(suj):
+    """[(image, x, y)] du sujet montré au milieu de l'écran"""
+    if suj[0] == 'perso': return [(fit(cut(suj[1]), 460, 330), W // 2, 600)]
+    k = suj[2]; o = fit(cut(suj[1]), 280 if k == 3 else 340, 230)
+    return [(o, W / 2 + (j - (k - 1) / 2) * (330 if k == 3 else 380), 600) for j in range(k)]
 cache = {}
 def quiz_screen(i, state, cnt=None):
     key = ('q', i, state, cnt)
     if key in cache: return cache[key]
     im = BG_QUIZ.copy(); d = ImageDraw.Draw(im); G.txt(d, (W // 2, 130), 'Le quiz de Louloup', 88)
     if i is not None:
-        q, ch, good, _, _, son = QUIZ[i]
+        q, ch, good, _, _, son, suj = QUIZ[i]
         lines, sz = G.fit_lines(q, W - 80, 200, 76)
         for k, l in enumerate(lines): G.txt(d, (W // 2, int(285 + (k - (len(lines) - 1) / 2) * sz * 1.1)), l, sz, fill='white')
         if son: speaker(d, W // 2, 430 if len(lines) == 1 else 470)
         n = len(ch); cw, chh = (460, 420) if n == 2 else (320, 340); step = 500 if n == 2 else 345
+        YC, YD = 750, 1020
+        if suj:                         # sujet au milieu, réponses en dessous
+            for (o, x, y) in sujet_pos(suj): im.alpha_composite(o, (int(x - o.width / 2), int(y - o.height / 2)))
+            cw, chh, YC, YD = 300, 250, 915, 1120
         for k, (kind, p) in enumerate(ch):
             st = None if state != 'rep' else ('ok' if k == good else 'no')
             c = card(ill(kind, p, cw - 40, chh - 40), st, cw, chh)
             if st == 'ok': c = c.resize((int(cw * 1.08), int(chh * 1.08)), Image.LANCZOS)
-            x = W / 2 + (k - (n - 1) / 2) * step; im.alpha_composite(c, (int(x - c.width / 2), 750 - c.height // 2))
-        if cnt is not None: countdown(d, W // 2, 1020, cnt)
+            x = W / 2 + (k - (n - 1) / 2) * step; im.alpha_composite(c, (int(x - c.width / 2), YC - c.height // 2))
+        if cnt is not None: countdown(d, W // 2, YD, cnt)
     cache[key] = im; return im
 
 def omb_screen(i, state, cnt=None, a=0.0):
@@ -220,6 +240,7 @@ def omb_screen(i, state, cnt=None, a=0.0):
     if len(cache) > 60: cache.clear()
     cache[key] = im; return im
 
+REP_VOIX = {}
 def build(kind, pair):
     P = Plan(0.3); ev = []; ticks = []; dings = []
     for c, a, b in (QUIZ_HOOK if kind == 'quiz' else OMB_HOOK): P.talk(c, a, b)
@@ -229,7 +250,7 @@ def build(kind, pair):
         q0 = P.t; vs, ve = P.talk('7_parle_ecoute', *qv)
         c0 = ve + 0.2; rv = c0 + CD; P.countdown(rv)
         ticks += [c0 + s for s in range(CD)]; dings.append(rv)
-        P.talk('5_chante', *av)
+        REP_VOIX[i] = P.talk('5_chante', *av)[0]
         ev += [(q0, c0, 'q', i), (c0, rv, 'cd', i), (rv, P.t, 'rep', i)]
     e0 = P.t
     for c, a, b in (QUIZ_FIN if kind == 'quiz' else OMB_FIN): P.talk(c, a, b)
@@ -247,6 +268,14 @@ def make_frame(kind, P, ev):
             a = min(1, lt / 0.4) if k == 'rep' else 0
             im = omb_screen(i if k in ('q', 'cd', 'rep') else None, k, CD - int(lt) if k == 'cd' else None, a).copy()
         d = ImageDraw.Draw(im); sc = min(1, 0.3 + lt / 0.4) + (0.05 * np.sin(lt * 5) if lt > 0.4 else 0)
+        if kind == 'quiz' and k == 'rep' and QUIZ[i][6] and QUIZ[i][6][0] == 'groupe':
+            suj = QUIZ[i][6]; v0 = REP_VOIX[i]
+            for j, ((o, x, y), tw) in enumerate(zip(sujet_pos(suj), suj[3])):
+                u = tt - (v0 + tw - QUIZ[i][4][0])
+                if u >= 0:
+                    s2 = 1.0 + 0.4 * max(0, 1 - u / 0.2)
+                    d.ellipse((x - 46 * s2, y - 150 - 46 * s2, x + 46 * s2, y - 150 + 46 * s2), fill='#FFD23F', outline=BLEU, width=6)
+                    d.text((x, y - 150), str(j + 1), font=G.font(int(62 * s2)), fill=BLEU, anchor='mm')
         if k == 'hook':
             l1, l2 = ("C'est l'heure", 'du quiz !') if kind == 'quiz' else ('Regarde', "bien l'ombre !")
             y = 560
@@ -269,7 +298,7 @@ if __name__ == '__main__':
             t = min(e[1] - 0.05, e[0] + 1.0)
             cv2.imwrite(f'{CFG.WORK}/shorts/apercu_{kind}{k + 1}_{e[2]}_{e[3]}.jpg', fr(t))
         print(round(total, 1)); sys.exit()
-    out = f'{CFG.WORK}/livraison/J{[2, 4, 6, 7][k]}_Short_{kind}_{k + 1}_V1.mp4'; wav = f'{CFG.WORK}/_{kind}{k}.wav'
+    out = f'{CFG.WORK}/livraison/J{[2, 4, 6, 7][k]}_Short_{kind}_{k + 1}_V2.mp4'; wav = f'{CFG.WORK}/_{kind}{k}.wav'
     audio_mix.mix(wav, total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
