@@ -22,7 +22,12 @@ def ouv(clip):
     o = np.array([np.clip((L[(clip, i)]['rouge'] - 40) / 180, 0, 1) if L.get((clip, i)) and L[(clip, i)]['ok'] and 'rouge' in L[(clip, i)] else np.nan for i in range(121)])
     ok = ~np.isnan(o); return np.interp(np.arange(121), np.where(ok)[0], o[ok])
 W_ROND = 6.0
-VS = np.arange(6, 13)            # vitesses en 1/8 d'image par image : 0,75× … 1,5×
+# V9 (Ivan) : bouche ronde TENUE pendant tout « Loulou » et tout « plongeon ». Vraies images rondes, yeux ouverts :
+ROND_OK = {'5_chante': set(range(78, 88)), '7_parle_ecoute': {35, 36, 37, 72, 73, 74}}
+_M = json.load(open(f'{W0}/ls/mots_v2.json'))
+ZONES = [(a - 0.06, b - 0.04) for sg in _M for a, b, w in sg['w'] if 'oulou' in w.lower() or 'plongeon' in w.lower()]
+def en_zone(f): return any(a <= f / FPS < b for a, b in ZONES)
+VS = np.arange(3, 13)            # vitesses en 1/8 d'image par image : 0,375× (pour tenir le rond) … 1,5×
 QS = np.arange(2 * Q, 118 * Q + 1)
 def trajet(clip, f0, n):
     o = ouv(clip); iq = np.round(QS / Q).astype(int); oq = o[iq]; cc = cible[f0:f0 + n]
@@ -32,6 +37,7 @@ def trajet(clip, f0, n):
         c = cc[t]; v = voy[f0 + t]; x = 10 * (oq - c) ** 2 + 10 * np.clip(oq - c - 0.15, 0, None)
         if c > 0.1 and v in ROND: x = x + np.where(rq > 0, W_ROND * np.clip(rq - 1.3, 0, None) ** 2, 0)
         elif c > 0.1 and v in LARGE: x = x + np.where(rq > 0, 3 * np.clip(1.7 - rq, 0, None) ** 2, 0)
+        if en_zone(f0 + t): x = x * 0.2 + np.where(np.isin(iq, list(ROND_OK[clip])), 0, 20.0)
         return x
     cost = np.repeat(loc(0)[:, None], NV, 1) + 0.01 * (VS[None] - Q) ** 2
     back = np.zeros((n, NQ, NV), np.int8)
@@ -42,7 +48,7 @@ def trajet(clip, f0, n):
                 jp = j - acc
                 if not 0 <= jp < NV: continue
                 src = np.full(NQ, INF); src[v:] = cost[:NQ - v, jp]
-                tot = src + (0.03 if acc else 0) + 0.01 * (v - Q) ** 2
+                tot = src + (0.03 if acc else 0) + 0.01 * (v - Q) ** 2 + (0 if v >= 6 or en_zone(f0 + t) else 50)   # très lent seulement pour tenir le rond
                 m = tot < new[:, j]; new[m, j] = tot[m]; arg[m, j] = acc
         cost = new + loc(t)[:, None]; back[t] = arg
     qi, j = np.unravel_index(np.argmin(cost), cost.shape); qs = []
@@ -68,6 +74,7 @@ for a, b, k in plans:
         cur = [(a, b, k)]
 groupes.append(cur)
 A, B = '5_chante', '7_parle_ecoute'
+prec = None
 for gr in groupes:
     if not gr[0][2].startswith('N:?'):   # plan imposé, puis les '?' collés alternent en commençant par l'autre clip
         c0 = gr[0][2][2:]; autre = B if c0 == A else A
@@ -75,10 +82,20 @@ for gr in groupes:
     else:
         alts = [[(A, B)[i % 2] for i in range(len(gr))], [(B, A)[i % 2] for i in range(len(gr))]]
         choix = max(alts, key=lambda al: sum(calc[(a, k)][1][c][1] for (a, b, k), c in zip(gr, al)))
+    force = [any(a <= z0 < b for z0, _ in ZONES) for a, b, k in gr]
+    if gr[0][2].startswith('N:?'):   # alternance qui respecte le mieux les plans forcés (5_chante pour tenir le rond)
+        alts = [[(A, B)[i % 2] for i in range(len(gr))], [(B, A)[i % 2] for i in range(len(gr))]]
+        choix = min(alts, key=lambda al: (sum(f and c != A for f, c in zip(force, al)), -sum(calc[(a, k)][1][c][1] for (a, b, k), c in zip(gr, al))))
+    choix = [A if f else c for f, c in zip(force, choix)]
+    for i in range(1, len(choix)):   # un plan non forcé ne répète pas le clip d'avant
+        if not force[i] and choix[i] == choix[i - 1]: choix[i] = B if choix[i] == A else A
     for (a, b, k), clip in zip(gr, choix):
         f0, out = calc[(a, k)]; path, r, _ = out[clip]
-        if abs(a - 1.68) < 1e-6 and clip == '5_chante':   # V8 « Glouglou, glouglou » : la seule vraie bouche en O (images 78-89, sans le clin d'œil de 90+), jouée lentement
+        if abs(a - 1.68) < 1e-6 and clip == '5_chante':   # V8 « Glouglou, glouglou » : la seule vraie bouche en O (images 78-87, sans le clin d'œil de 88+), jouée lentement
             path = np.round(np.linspace(78, 87, len(path))).astype(int); r = float('nan')
-        trajet(clip, f0, len(path)); print(k, a, b, clip, 'corr', round(r, 2), 'images', path[0], '->', path[-1], 'forme sur ou/o', round(trajet.rond, 2))
-        for t, p in enumerate(path): res[f0 + t] = [clip, int(p)]
-json.dump(res, open(f'{W0}/ls/natif_v8.json', 'w'))
+        mir = bool(prec and prec[0] == clip and not prec[1] and abs(prec[2] - a) < 1e-6)
+        prec = (clip, mir, b)
+        trajet(clip, f0, len(path)); zr = [t for t in range(len(path)) if en_zone(f0 + t)]
+        print(k, a, b, clip, 'miroir' if mir else '', 'corr', round(r, 2), 'images', path[0], '->', path[-1], 'rond tenu', (sum(path[t] in ROND_OK[clip] for t in zr), len(zr)) if zr else '')
+        for t, p in enumerate(path): res[f0 + t] = [clip, int(p), mir]
+json.dump(res, open(f'{W0}/ls/natif_v9.json', 'w'))

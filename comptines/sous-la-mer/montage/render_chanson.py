@@ -151,11 +151,11 @@ T = [(0, 1.68, 'titre'), (1.68, 2.64, 'N:5_chante'), (2.64, 4.08, 'N:?a'), (4.08
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
      (83.82, 87.16, 'N:?K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'N:?N'),
      (96.24, 98.66, 'N:?L'), (98.66, CUT0, 'N:?M')]
-_NAT = CFG.WORK + '/ls/natif_v8.json'
+_NAT = CFG.WORK + '/ls/natif_v9.json'   # V9 : bouche ronde tenue sur « Loulou » / « plongeon » ([clip, image, miroir])
 NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
 # V7 : tous les refrains avec la vraie bouche ; 'N:?X' = clip choisi par natif2.py (alternance 5_chante / 7_parle_ecoute)
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
-BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles sur Louloup
+BULLES = (6.74, 7.62)   # V9 : la vague de bulles arrive APRÈS « plongeon » (bouche ronde visible pendant le mot)
 import json as _j, os as _o
 T_BRUT = list(T)
 _PL = CFG.WORK + '/ls/plans_v4.json'
@@ -244,7 +244,7 @@ def render(t):
     if FONDU_TITRE[0] <= t < FONDU_TITRE[1]:
         w = lisse((t - FONDU_TITRE[0]) / (FONDU_TITRE[1] - FONDU_TITRE[0])); s_, y_, al = titre_anim(t)
         img = (title_img(s_, y_, alpha=al).astype(np.float32) * (1 - w) + img.astype(np.float32) * w).astype(np.uint8)
-    if COMPTE[0][0] <= t < BULLES[0]: img = compte(img, t)
+    if COMPTE[0][0] <= t < 6.32: img = compte(img, t, COMPTE, 6.32)   # le « 1 » disparaît sur « plongeon »
     if COMPTE2[0][0] <= t < 87.16: img = compte(img, t, COMPTE2, 87.16)
     return bulles(img, t)
 
@@ -254,7 +254,7 @@ def render0(t):
     lt = t - a
     if k.startswith('A:'): return char_pop(k[2:], lt, b - a)
     if k.startswith('N:'):
-        clip, p = NATIF[int(round(t * FPS))]; return cam(lou_frame_idx(clip, p, False), (a, b, k), lt)
+        clip, p, *mi = NATIF[int(round(t * FPS))]; return cam(lou_frame_idx(clip, p, bool(mi and mi[0])), (a, b, k), lt)
     if k == 'titre':
         s, y, al = titre_anim(lt); return title_img(s, y, alpha=al)
     if k.startswith('C:'):   # couplet : lente avancée de caméra (Ken Burns), le personnage vit

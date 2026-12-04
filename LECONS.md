@@ -7,6 +7,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Mouvements de Louloup **fluides**. Il déteste : les allers-retours (« robotique »), les saccades, les images figées, la synchro syllabe par syllabe, les coupes trop nombreuses, les coupes visibles sur Louloup.
 - Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
 - Maquette avant tout nouvel écran.
+- Lèvres : sur les sons **« ou » / « o »** (Loulou, plongeon, glouglou), Louloup a la **bouche en rond pendant tout le mot**, bien visible (rien devant : ni bulles ni chiffres). (Ivan, 4 déc.)
 
 ## Suno
 - **Style musical moderne, jamais « comptine »** : on modernise (espace = électro). Un genre actuel différent chaque semaine (pop-rock 2000, électro-pop, disco-funk, house…). Ne pas écrire « children's song », ukulélé, glockenspiel.
@@ -137,3 +138,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-04 : J1 V5 : « Mieux. Enlève le dauphin au tout début, il ne sert à rien, et améliore encore la synchro ». V6 : plus de dauphin (Louloup reste jusqu'au refrain, les bulles passent sur lui), vitesse du clip qui varie doucement pour suivre la voix (natif2.py).
 - 2026-12-04 : J1 V6 : « J'aime bien… continue à améliorer ». V7 : tous les refrains passent à la vraie bouche (natif2.py, alternance 5_chante / 7_parle_ecoute, plus aucune bouche collée dans la vidéo) + gros chiffres 5-4-3-2-1 sur « Tout le monde compte », comme le 3-2-1 du début.
 - 2026-12-04 : J1 V7 → Ivan : « bouche en rond sur glouglou », « le titre jaune fait un à-coup bizarre, je veux une transition normale », « améliore tout comme un monteur pro ». V8 : vraie bouche ronde de 5_chante (78-87) au ralenti en plan moyen sur « Glouglou, glouglou », titre en fondu + zoom doux puis fondu enchaîné vers Louloup, lente avancée de caméra sur les couplets.
+- 2026-12-04 : J1 V8 → Ivan : « quand il dit Loulou, bouche en rond ; et sur plongeon, garde la bouche en rond tout le temps qu'il dit plongeon ». V9 : bouche ronde tenue sur chaque « Loulou » (5 fois) et sur « plongeon » ; la vague de bulles arrive juste après « plongeon » pour ne pas cacher la bouche.
