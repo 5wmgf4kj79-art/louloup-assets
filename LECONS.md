@@ -89,6 +89,7 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - Rendu : 2 processus en parallèle (2 CPU) en coupant la timeline en deux, puis concat.
 - Synchro labiale « vraie » : LatentSync (Kaggle) ne reconnaît pas le visage de Louloup → ne pas réessayer. Kling Lip Sync pas encore testé.
 - Kaggle : les lancements en arrière-plan peuvent rester des heures en file d'attente (novembre 2026) mais ont fini par passer. Lancer le plus tôt possible.
+- Attendre la fin d'un rendu en arrière-plan : `while kill -0 <pid>; do sleep 10; done`, jamais `pgrep -f <motif>` (la boucle contient le motif, se trouve elle-même et ne s'arrête jamais).
 
 ## Journal
 - 2026-11-29 : Chanson seule V1→V5 (lèvres, allers-retours refusés, coupes + changements de plan validés).
