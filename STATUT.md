@@ -5,7 +5,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
-| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée (vraie bouche partout) ; V8 (bouche ronde glouglou, titre en fondu) ; V9 (bouche ronde tenue Loulou/plongeon) ; **V10 VALIDÉE le 4 déc.** (`J1_Chanson_seule_V10.mp4`) ; reste quiz, jeu, Shorts |
+| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée (vraie bouche partout) ; V8 (bouche ronde glouglou, titre en fondu) ; V9 (bouche ronde tenue Loulou/plongeon) ; **V10 VALIDÉE le 4 déc.** (`J1_Chanson_seule_V10.mp4`) ; Shorts J2 V1 (quiz 1 couleur + « qui fait », ombres 1) envoyés le 4 déc. au soir, en attente d'avis (`comptines/sous-la-mer/montage/render_shorts_mer.py`) ; reste quiz, jeu, Shorts |
 | noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
 | orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
