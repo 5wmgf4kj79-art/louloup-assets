@@ -7,6 +7,8 @@ description: Le samedi, monter les 3 vidéos longues (Chanson seule, Chanson + q
 
 **Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` ont été validés sur l'espace : tu les **adaptes** au thème (constantes marquées ci-dessous), tu ne changes pas leur logique sans raison. Prends ton temps : tu as la journée.
 
+**Formats validés par Ivan (4 déc., sous la mer) = la référence à reproduire chaque semaine** : Chanson seule V10, Shorts quiz V2 et ombres V1, jeu des 3 différences (skill `jeu-differences`). Scripts de référence : `comptines/sous-la-mer/montage/` (`render_chanson_v10.py`, `render_shorts_mer.py`) + `outils/lipsync/greffe/natif2.py`.
+
 ## 0. Préparer la machine (≈5 min)
 ```bash
 pip install --break-system-packages faster-whisper "rembg[cpu]" opencv-python-headless pillow numpy scipy fonttools brotli
@@ -30,6 +32,7 @@ Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond ver
 
 ## 2. Comprendre l'audio (le plus important pour la synchro)
 - `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json`.
+- **Marqueurs précis** (indispensables pour la bouche) : Whisper avec les vraies paroles en invite, sur la voix séparée (demucs) ET sur le mix → `mots_v2.json` (`outils/lipsync/greffe/transcrire_marqueurs.py`). Toujours **vérifier un MP3 reçu par transcription** (une voix off reçue était celle d'un autre thème).
 - Sur la chanson, repère : intro parlée, refrains, chaque couplet (début/fin par personnage), pont, refrain final, **phrase du quiz** (« Maintenant, petit malin… »), début de l'**instrumental final** (vérifier avec `ffmpeg -af volumedetect` qu'il n'y a plus de voix).
 - Sur la voix off : début/fin de chaque phrase (intro quiz, 8 questions, 8 réponses, fin, intro du jeu, 8 ombres question/réponse, fin du jeu). Coupe aux silences, jamais au milieu d'un mot. Whisper déforme les mots (« Rompch » pour « Ron pchhh ») : c'est normal, seuls les temps comptent.
 - Note tout dans `comptines/<theme>/montage.md` (tableau des temps) : c'est ta source pour toutes les vidéos.
@@ -39,59 +42,75 @@ Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond ver
 - Sinon : rembg isnet-anime + GrabCut (voir `LECONS.md` › Technique), puis retirer sol et petits objets.
 - Faire une planche des 8 (en couleur + en ombre) et la regarder.
 
-## 4. Constantes à adapter, script par script
+## 4. Chanson seule — recette V10 (VALIDÉE par Ivan le 4 déc. : « j'adore, c'est très très bien »)
+Script : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre_moitie.py`) et adapter les constantes. Ordre de travail :
+
+**4.1 Audio**
+- Retirer la phrase du quiz (« Maintenant, petit malin… ») : `CUT0` (début de la phrase) → `CUT1` (début de l'instrumental), `atrim` + `acrossfade=d=0.25`, fondu de sortie 2,5 s.
+- Intro parlée trop forte (« il crie trop ») : baisser SEULEMENT la voix avec la piste demucs : `mix + (g − 1) · voix` (−4,5 dB, rampes 0,1 s). La voix demucs est **décalée** par rapport au MP3 (sous la mer : 1105 échantillons à 48 kHz = 23 ms) : mesurer le décalage par corrélation avant. Vérifier hors zone que les échantillons sont identiques (volumedetect avec -ss trompe).
+- Tempo : `librosa.beat.beat_track` → `ls/beats.npy` (sous la mer 152 BPM) pour les plans de fête.
+
+**4.2 Les plans (liste `T`)** — types :
+| Code | Plan | Quand |
+|---|---|---|
+| `titre` | carton titre : fondu 0,5 s + zoom 0,90→1,00 lissé (smoothstep), très lente avancée, puis **fondu enchaîné ≈ 0,3 s** vers Louloup. JAMAIS de rebond (« à-coup bizarre ») | jusqu'à la 1re parole |
+| `N:<clip>` / `N:?x` | Louloup chante avec SA VRAIE BOUCHE (clips `5_chante` / `7_parle_ecoute`), clip choisi et calé par `natif2.py` | là où la bouche suit bien la voix (corrélation ≥ 0,6) et sur les mots clés (« Loulou », glouglou, les comptes) |
+| `D:<clip>:<début>:<vitesse>` | Louloup **danse** seul (`6_danse_marche`, `4_applaudit_saute`), zoom avant doux 1,00→1,12, pieds toujours visibles | là où la synchro est faible |
+| `F:<clip>:<début>:<vitesse>:<amis>` | **fête** : Louloup danse au centre + 4 ou 8 animaux autour (rang du fond plus petit, larges plafonnés), chacun **rebondit sur le temps** et se balance sur 2 temps, lent zoom arrière 1,10→1,00 | « tout le monde… », « avec les poissons… », fin de chanson ; après les couplets 1-4, ces 4 amis ; à la fin, les 8 |
+| `A:<perso>` | animal en entrée douce (petit zoom qui se pose), ≥ 1,4 s | au plus 3 dans les 20 premières secondes |
+| `C:<perso>` | couplet : animation du personnage incrustée sur le décor flouté, **lente avancée 1,00→1,06** | chaque couplet |
+- Cadrages de Louloup : seulement large (1,0) et moyen (1,25), en alternance ; lente avancée +5 % dans chaque plan. **Jamais de gros plan ×1,8** (flou). Clips HD (×4 Real-ESRGAN, `clips_hd/`).
+- Rythme : calme (chanson pour enfants) ; une coupe par phrase au plus, pas de montage rapide.
+- Effets calés sur la voix : comptes chantés (3-2-1, 5-4-3-2-1) = gros chiffres jaunes (Fredoka 420, contour bleu) qui apparaissent sur chaque mot ; vague de bulles **après** « plongeon ». **Aucun effet ne doit cacher la bouche** pendant un mot clé.
+
+**4.3 La bouche (`outils/lipsync/greffe/natif2.py`)**
+- Mesurer la forme de la bouche de chaque image des clips : `forme_bouche.py` (largeur/hauteur de l'intérieur ; petit = rond) → **regarder la planche** et noter les vraies séries rondes yeux ouverts (`ROND_OK` ; sous la mer : `5_chante` 78-87, `7_parle_ecoute` 35-37 et 72-74). C'est propre à chaque tenue.
+- Trajet dans le clip par programmation dynamique : toujours vers l'avant, positions entières (JAMAIS de fondu ni d'image fabriquée), vitesse 0,75×-1,5× qui change doucement (±1/8 d'image par image), cible avancée d'1 image.
+- **Mots en « ou / o » (`LOULOUP_MOTS_RONDS`, ex. Loulou, plongeon, glouglou) : bouche ronde TENUE pendant tout le mot**, bien visible : dans ces zones seules les images `ROND_OK` sont permises, vitesse jusqu'à 0,375× (seulement là). Un plan qui contient un mot rond prend le clip qui a assez d'images rondes ; deux plans de suite sur le même clip → le 2e en **miroir**. Mot rond très long sans assez d'images (ex. « Glouglou, glouglou ») : série ronde jouée au ralenti en plan moyen, sans les images où il cligne des yeux.
+- Plans qui se suivent : alterner `5_chante` / `7_parle_ecoute` (sauf plans forcés).
+- Variables : `LOULOUP_WORK`, `LOULOUP_VOCALS`, `LOULOUP_MOTS_RONDS`, `LOULOUP_NATIF_OUT`. Le script affiche la corrélation par plan et « rond tenu (n, n) » pour chaque mot rond : tout plan < 0,5 → le passer en `D:` ou `F:`.
+
+**4.4 Contrôles avant rendu complet**
+- Images clés (titre, chaque type de plan) + **gros plans de la bouche sur chaque mot rond** (crop autour du nez, 8 images par mot) : rond tout le long, yeux ouverts.
+- Après rendu : `python3 outils/montage/qc_saccades.py video.mp4` → tous les pics doivent être des coupes ou des changements de sous-titre.
+
+**4.5 Refusé par Ivan sur la chanson (ne jamais refaire)** : bouche greffée/collée (« horrible » sur tête de 3/4) ; bouches de clips qui bougent au hasard ; gros zooms flous ; trop de coupes / 8 animaux en 20 s ; dauphin « qui ne sert à rien » au début ; vitesse qui saute 0,5×/2× (saccade) ; titre qui rebondit ; bulles qui cachent la bouche.
+
+## 5. Autres vidéos : constantes à adapter
 | Script | À changer |
 |---|---|
-| `render_chanson.py` | `CUT0, CUT1` (début phrase du quiz → début instrumental) ; textes du carton titre (`title_img`) ; la liste `T` (temps des sections : titre, intro, refrains, chaque couplet → personnage, pont, refrain final) ; `names` (8 personnages) ; la chaîne `SEQ` des cadrages (une lettre par plan de Louloup, jamais 2 fois la même de suite, G rare). |
-| sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `ch.json` + `paroles.txt`, puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. Pour la vidéo quiz, garder les 2 lignes de la phrase du quiz et titre jusqu'à la fin de la chanson. |
-| `render_quiz.py` | `SONG_END` (= début instrumental) ; les 3 dernières entrées de `T2` (refrain final + phrase du quiz) ; `QS` : 8 × (question, [2 choix], 'img' ou 'mot', personnage au centre si 'mot', index bonne réponse, (début, fin) voix question, (début, fin) voix réponse). La bonne réponse change de côté. |
-| `render_quiz2.py` | temps de l'intro (2 morceaux), `QUIZTXT` (« c'est l'heure du quiz » dans la voix), temps de la fin du quiz (2 morceaux). |
+| sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `mots_v2.json` + `paroles.txt` (fin = min(fin, début suivant − 0,02)), puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. « Louloup » avec p à l'écran. Retirer les mots que Suno n'a pas chantés. |
+| `render_quiz.py` (Chanson + quiz) | **À METTRE À JOUR avec les écrans validés des Shorts** : 3 choix en images, couleur = personnage au milieu + 3 ronds, combien = personnages au milieu + chiffres avec points et comptage animé. `SONG_END` ; `T2` ; `QS`. |
+| `render_quiz2.py` | temps de l'intro (2 morceaux), `QUIZTXT`, temps de la fin du quiz (2 morceaux). |
 | `render_ombres.py` | `ROUNDS` : 8 × (personnage, « Le nom ! », (voix question), (voix réponse)) dans l'ordre de la voix off ; temps intro/fin du jeu. |
-| `render_shorts.py` | accroche (de « c'est l'heure du quiz » à « oreilles »), `QV[7]` (question 8 sans « Et la dernière question »), phrase de fin « À très bientôt ». |
-| `render_shorts_ombres.py` | accroche du jeu, phrase de fin. |
-| `audio_mix.py` / `render_quiz.py` | `125.2` / `140.2` = début / fin de l'instrumental final de la chanson (musique de fond). |
-| `miniatures.py` | titres (« Dans l'espace ! » → thème), personnages des cartes, couleurs (2 Shorts du même jour = couleurs différentes, poses de Louloup toutes différentes). |
+| `render_shorts_mer.py` (Shorts) | `QUIZ`, `QUIZ_HOOK`, `QUIZ_FIN`, `OMBRES`, `OMB_HOOK`, `OMB_FIN` (voir § Shorts). |
+| `audio_mix.py` | `LOULOUP_BED=<début>,<fin>` = 15 s de l'instrumental final (musique de fond, ≈ 0,22). |
+| `miniatures.py` | titres, personnages des cartes, couleurs (2 Shorts du même jour = couleurs différentes, poses de Louloup toutes différentes). |
+Avant de rendre une vidéo entière, rends **6 images clés** et regarde-les.
 
-Avant de rendre une vidéo entière, rends **6 images clés** (`python -c "import render_x as r; cv2.imwrite(..., r.frame(t))"`) et regarde-les.
+## 6. Rendu (24 i/s, libx264 crf 19 veryfast)
+- **Mémoire (15 Go partagés)** : un processus de chanson charge 4 clips HD (≈ 3,2 Go) → **au plus 2 rendus en même temps** (4 = processus tués). Rendre en morceaux (`rendre_moitie.py out a b`, en images), puis `ffmpeg -f concat` + audio + `ass=`. Ne jamais mettre `| head` derrière une commande qui doit écrire un fichier (elle est coupée avant).
+- Chanson seule : morceaux 0-1468 / 1468-fin, concat + `audio_chanson_v5.wav` + `ass=chanson.ass`.
+- Chanson + quiz, jeu : 2 moitiés en parallèle, concat.
+- Shorts : un par un (`render_shorts_mer.py quiz|ombres k`, `apercu` en 3e argument pour les images clés).
+- Durées de référence : chanson 2 min 02 (sous la mer), quiz ≈ 4 min 35, jeu ≈ 2 min 12, Shorts 36-42 s.
 
-## 5. Rendu (24 i/s, libx264 crf 19 veryfast)
-- Chanson seule : `render_chanson.py out.mp4`, puis ffmpeg : audio de la chanson avec la phrase du quiz retirée (`atrim` + `acrossfade=d=0.25`) + `ass=chanson.ass`.
-- Chanson + quiz : `render_quiz2.py audio quiz.wav`, puis la vidéo en 2 moitiés en parallèle (`render_quiz2.py partA.mp4 0 <milieu>` et `… partB.mp4 <milieu>` ; le milieu × 24 doit être entier), concat + `ass=quiz.ass` + `quiz.wav`.
-- Jeu : `render_ombres.py audio jeu.wav`, puis 2 moitiés, concat.
-- Shorts : `render_shorts.py 0..3` et `render_shorts_ombres.py 0..3` (2 à la fois).
-- Durées de l'espace pour comparer : chanson 2 min 13, quiz 4 min 35, jeu 2 min 12, Shorts 35-41 s.
-
-## 6. Ensuite
+## 7. Ensuite
 Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans `STATUT.md` chaque vidéo terminée (si la session s'arrête, la suivante reprend là).
 
 ## Bruitages (depuis le 3 déc.)
 - Vrais cris et bruits : `outils/sons/bibliotheque/<thème>/<nom>.mp3` (83 extraits de 4 s, liste dans `INDEX.md`). Tout autre son : `outils/sons/catalogue_bigsoundbank.json` (3 504 sons) puis `python outils/sons/chercher_son.py prendre <n°> <nom>` et `extrait.py`. Sons rares (baleine, dauphin, lion…) : Wikimedia Commons (`chercher_son.py commons <mots>`, vérifier la licence) ou ElevenLabs « Effets sonores » par Ivan.
 - Ne jamais faire dire un cri par la voix off : la voix pose la question, le vrai bruitage répond. L'agent n'entend pas : faire écouter un essai à Ivan pour tout nouveau son important.
 
-## Lèvres synchronisées sur Louloup en tenue (greffe du museau — V4 sous la mer, 4 déc.)
-- Ivan a REFUSÉ : gros plans sans tenue (marionnette Kling), bouche Kling collée sur le modèle de base, bouches des clips qui bougent au hasard (V1), gros zooms flous (V1), début non synchro / bouche qui s'efface (V2, V3).
-- Méthode : skill `lipsync-louloup`, section « Greffe sur Louloup en tenue », et `outils/lipsync/greffe/LISEZMOI.md`.
-- Cadrages : seulement large (1,0) et moyen (1,25). **Plus de gros plan ×1,8** (flou).
-- **Début de la vidéo (V5, 4 déc.)** : dynamique mais **calme** (chanson pour enfants). V4 refusée : « trop de cuts » (8 animaux en 20 s). Règle : au plus 3 animaux dans les 20 premières secondes, ≥ 1,4 s chacun, entrée douce (petit zoom qui se pose). Gros chiffres 3-2-1 calés sur la voix et vague de bulles sur « plongeon » : gardés.
-- **V6 aimée par Ivan (4 déc.)** ; V7 = la même méthode sur TOUS les refrains (plus de greffe). Comptes chantés (3-2-1, 5-4-3-2-1) = gros chiffres jaunes calés sur chaque mot.
-- **V8 (4 déc.)** — demandes d'Ivan sur la V7 :
-  - **Bouche en rond sur les « glou » / « ou » / « o »** : les clips n'ont presque pas de bouche ronde. Mesurer la forme (`outils/lipsync/greffe/forme_bouche.py` → largeur/hauteur par image, petit = rond), trouver la vraie série ronde (sous la mer : `5_chante` images 78-87) et la jouer au ralenti sur le mot, en plan moyen (1,25) pour qu'on la voie. Éviter les images où il cligne des yeux. `natif2.py` ajoute aussi un coût « rondeur » (O/OU) et « largeur » (A/É/I).
-  - **Titre** : JAMAIS de rebond qui saute (« à-coup bizarre »). Apparition = fondu 0,5 s + petit zoom 0,90→1,00 lissé (smoothstep), puis très lente avancée, puis **fondu enchaîné** ≈0,3 s vers le premier plan de Louloup.
-  - **Couplets** : lente avancée de caméra 1,00→1,06 (lissée) sur chaque personnage, pour que l'image vive.
-  - **V9 (Ivan) : bouche ronde TENUE pendant tout le mot sur « Loulou » et « plongeon »** (pas seulement une image). `natif2.py` : zones = ces mots (mots_v2.json) ; dans une zone, seules les vraies images rondes yeux ouverts sont permises (`ROND_OK`), vitesse jusqu'à 0,375× autorisée UNIQUEMENT dans la zone ; un plan qui contient une zone prend `5_chante` ; deux `5_chante` de suite → le 2e en miroir. Les effets (bulles, chiffres) ne doivent jamais cacher la bouche pendant ces mots : bulles APRÈS « plongeon ».
-  - **V10 VALIDÉE par Ivan (« j'adore ») = méthode de référence pour toutes les chansons.** Script : `comptines/sous-la-mer/montage/render_chanson_v10.py` + `outils/lipsync/greffe/natif2.py`.
-  - **V10 — conseil d'Ivan (4 déc.)** : « Pas obligé de le montrer en train de chanter. Là où tu galères avec la synchro, fais-le danser, bouger, fais un zoom, même avec les autres animaux qui dansent : joyeux, festif. » Donc :
-    - garder la vraie bouche seulement là où elle marche bien (corrélation ≥ 0,6) ou sur les mots clés (« Loulou », glouglou, comptes) ;
-    - plans faibles → `D:<clip>:<début>:<vitesse>` = Louloup qui danse (`6_danse_marche`, `4_applaudit_saute`) avec zoom avant doux (pieds visibles) ;
-    - « tout le monde », « avec les poissons », fin de chanson → `F:<clip>:<début>:<vitesse>:<amis>` = fête : Louloup danse au centre, 4 ou 8 animaux autour (rang du fond plus petit), chacun rebondit sur le temps (librosa beat_track → `ls/beats.npy`, ici 152 BPM) et se balance sur 2 temps, lent zoom arrière ;
-    - après les couplets 1-4, ce sont ces 4 amis qui dansent ; sur la fin, les 8.
-  - Contrôle « à-coups » : différence moyenne entre images consécutives ; tout pic qui n'est pas une coupe (ni un changement de sous-titre) = à corriger.
-- **Bouche au début = la VRAIE bouche des clips** `5_chante` / `7_parle_ecoute` (aucune greffe : sur une tête de 3/4 la greffe est « horrible »), clip joué vers l'avant à **vitesse constante par plan** (0,8-1,3×), départ et vitesse choisis pour que sa bouche suive la voix : `outils/lipsync/greffe/natif.py`.
-- **Voix trop forte** (« il crie trop » sur « Glouglou… ici Loulou ! ») : baisser seulement la voix avec la piste demucs (mix + (g−1)·voix, ici −4,5 dB) ; attention, la voix demucs est décalée de 1105 échantillons à 48 kHz (23 ms) par rapport au MP3 : mesurer le décalage par corrélation avant.
-- Toujours regarder les planches de bouche (`planche_v4.py`, mot chanté sous chaque image) avant le rendu complet.
-
 ## Shorts (validés par Ivan le 4 déc. sur sous la mer : « parfait, nickel »)
-- Script de référence : `comptines/sous-la-mer/montage/render_shorts_mer.py` (copier, changer QUIZ / OMBRES / accroches / fin pour le thème). Variables : `LOULOUP_CLIPS_HD` (Louloup net, clips ×4), `LOULOUP_BED=<début>,<fin>` (fin instrumentale de la chanson en musique de fond).
-- **Un Short se suffit à lui-même : la réponse doit se VOIR à l'écran.** Couleur = le personnage en grand au milieu + 3 ronds de couleur ; Combien = les personnages au milieu + chiffres 1/2/3 avec points, un numéro jaune apparaît sur chaque personnage quand la voix compte ; « Où est… ? » / « Qui fait… ? » = 3 personnages. Refusé : 3 fois le même personnage en 3 couleurs (n'a de sens que si on a vu la chanson).
-- Ombres : ombre dans le rond de lumière + 3 choix ; accroche ≤ 5 s (couper « Coucou les amis » et la fin de phrase si besoin).
-- Louloup : image Kling entière la plus proche, jamais de fondu entre 2 images. Son normalisé −16 LUFS.
+- Script de référence : `comptines/sous-la-mer/montage/render_shorts_mer.py` (copier, changer QUIZ / OMBRES / accroches / fin pour le thème). Variables : `LOULOUP_CLIPS_HD` (Louloup net, clips ×4 ramenés à 1280×736), `LOULOUP_BED=<début>,<fin>`. Personnages détourés par chroma dans `$LOULOUP_WORK/cut/` (planche à regarder).
+- **Un Short se suffit à lui-même : la réponse doit se VOIR à l'écran.** Question à se poser : « un enfant qui n'a jamais vu la chanson peut-il répondre ? ».
+  - Couleur = le personnage en grand au milieu + 3 ronds de couleur (la bonne = sa vraie couleur) ;
+  - Combien = les personnages au milieu + chiffres 1/2/3 avec points ; quand la voix compte « un, deux, trois », un numéro jaune apparaît sur chaque personnage (temps des mots dans le 7e champ) ;
+  - « Où est… ? » / « Qui fait… ? » = 3 personnages (icône haut-parleur pour « Qui fait ») ;
+  - Refusé : 3 fois le même personnage en 3 couleurs, ou 1/2/3 personnages sans rien à compter au milieu.
+- Pas de lien avec la vidéo longue : pas de « tu as bien chanté », pas de « dernière question », pas de « la semaine prochaine ».
+- Accroche ≤ 5 s : quiz « C'est l'heure du quiz ! Ouvre grand tes yeux ! » ; ombres « C'est l'heure du jeu Qui se cache ! Regarde bien l'ombre » (couper « Coucou les amis » et « et devine qui c'est »). Le texte de l'accroche ne répète pas le titre. Fin « À très bientôt ! » + Louloup applaudit.
+- Ombres : ombre dans le rond de lumière + 3 choix ; révélation en couleur + nom.
+- Louloup : image Kling entière la plus proche, jamais de fondu entre 2 images. Compte à rebours 5 s, tic + ding. Son normalisé −16 LUFS.
+- Nom des fichiers : `J2_Short_quiz_1`, `J2_Short_ombres_1`, `J4_…_2`, `J6_…_3`, `J7_…_4`.

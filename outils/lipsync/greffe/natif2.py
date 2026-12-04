@@ -2,13 +2,14 @@
 Le clip avance toujours vers l'avant ; sa vitesse change DOUCEMENT (accélération limitée à 1/8 d'image par image,
 vitesse 0,75× à 1,5×) pour que l'ouverture de sa bouche suive la voix. Images entières, jamais de fondu.
 Voix séparée (demucs) en retard de 23 ms sur la chanson -> cible avancée d'une image (≈ 1,5 image d'anticipation)."""
-import sys, json, numpy as np
+import sys, os, json, numpy as np
 sys.path.insert(0, '/home/user/louloup-assets/outils/lipsync'); sys.path.insert(0, '/home/user/work_mer/scripts')
 from lipsync_fluide import cibles_precises
 import render_chanson as RC
-W0 = '/home/user/work_mer'; FPS = 24; Q = 8
+W0 = os.environ.get('LOULOUP_WORK', '/home/user/work_mer'); FPS = 24; Q = 8   # dossier de travail du thème (ls/mots_v2.json, ls/biblio.json, ls/forme.json)
+VOCALS = os.environ.get('LOULOUP_VOCALS', '/home/user/sep/955717e8/chanson/vocals.wav')   # voix séparée par demucs
 L = {(l['clip'], l['i']): l for l in json.load(open(f'{W0}/ls/biblio.json'))}
-cible, voy = cibles_precises('/home/user/sep/955717e8/chanson/vocals.wav', f'{W0}/ls/mots_v2.json', 0.0, RC.CUT0 + 1)
+cible, voy = cibles_precises(VOCALS, f'{W0}/ls/mots_v2.json', 0.0, RC.CUT0 + 1)
 g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
 cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2
 cible = np.append(cible[1:], cible[-1])          # une image d'avance
@@ -22,10 +23,11 @@ def ouv(clip):
     o = np.array([np.clip((L[(clip, i)]['rouge'] - 40) / 180, 0, 1) if L.get((clip, i)) and L[(clip, i)]['ok'] and 'rouge' in L[(clip, i)] else np.nan for i in range(121)])
     ok = ~np.isnan(o); return np.interp(np.arange(121), np.where(ok)[0], o[ok])
 W_ROND = 6.0
-# V9 (Ivan) : bouche ronde TENUE pendant tout « Loulou » et tout « plongeon ». Vraies images rondes, yeux ouverts :
+# À ADAPTER à chaque tenue (mesurer avec forme_bouche.py + regarder la planche). V9 (Ivan) : bouche ronde TENUE pendant tout « Loulou » et tout « plongeon ». Vraies images rondes, yeux ouverts :
 ROND_OK = {'5_chante': set(range(78, 88)), '7_parle_ecoute': {35, 36, 37, 72, 73, 74}}
 _M = json.load(open(f'{W0}/ls/mots_v2.json'))
-ZONES = [(a - 0.06, b - 0.04) for sg in _M for a, b, w in sg['w'] if 'oulou' in w.lower() or 'plongeon' in w.lower()]
+MOTS_RONDS = os.environ.get('LOULOUP_MOTS_RONDS', 'oulou,plongeon').split(',')   # À ADAPTER : mots chantés en « ou / o » où la bouche reste ronde tout le mot
+ZONES = [(a - 0.06, b - 0.04) for sg in _M for a, b, w in sg['w'] if any(m in w.lower() for m in MOTS_RONDS)]
 def en_zone(f): return any(a <= f / FPS < b for a, b in ZONES)
 VS = np.arange(3, 13)            # vitesses en 1/8 d'image par image : 0,375× (pour tenir le rond) … 1,5×
 QS = np.arange(2 * Q, 118 * Q + 1)
@@ -91,11 +93,11 @@ for gr in groupes:
         if not force[i] and choix[i] == choix[i - 1]: choix[i] = B if choix[i] == A else A
     for (a, b, k), clip in zip(gr, choix):
         f0, out = calc[(a, k)]; path, r, _ = out[clip]
-        if abs(a - 1.68) < 1e-6 and clip == '5_chante':   # V8 « Glouglou, glouglou » : la seule vraie bouche en O (images 78-87, sans le clin d'œil de 88+), jouée lentement
+        if abs(a - 1.68) < 1e-6 and clip == '5_chante':   # À ADAPTER (propre à sous la mer) — V8 « Glouglou, glouglou » : la seule vraie bouche en O (images 78-87, sans le clin d'œil de 88+), jouée lentement
             path = np.round(np.linspace(78, 87, len(path))).astype(int); r = float('nan')
         mir = bool(prec and prec[0] == clip and not prec[1] and abs(prec[2] - a) < 1e-6)
         prec = (clip, mir, b)
         trajet(clip, f0, len(path)); zr = [t for t in range(len(path)) if en_zone(f0 + t)]
         print(k, a, b, clip, 'miroir' if mir else '', 'corr', round(r, 2), 'images', path[0], '->', path[-1], 'rond tenu', (sum(path[t] in ROND_OK[clip] for t in zr), len(zr)) if zr else '')
         for t, p in enumerate(path): res[f0 + t] = [clip, int(p), mir]
-json.dump(res, open(f'{W0}/ls/natif_v10.json', 'w'))
+json.dump(res, open(os.environ.get('LOULOUP_NATIF_OUT', f'{W0}/ls/natif_v10.json'), 'w'))

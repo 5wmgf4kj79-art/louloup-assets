@@ -15,6 +15,7 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
    - `miniatures-textes` : miniatures + textes YouTube J1→J7.
    - `controle-qualite` : vérifier avant de livrer.
    - `livraison` : déposer, notifier, apprendre.
+   - `jeu-differences` : les 2 vidéos longues « Le jeu des 3 différences » de la semaine.
    - `lipsync-louloup` : faire chanter/parler Louloup avec des lèvres synchronisées et fluides (ce qu'Ivan a refusé + méthode validée).
 
 ## Où sont les choses

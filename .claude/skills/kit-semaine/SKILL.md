@@ -40,6 +40,12 @@ UN seul texte (une seule génération par semaine), modèle : `comptines/espace/
 4. Jeu des ombres : « Coucou les amis ! / C'est l'heure du jeu Qui se cache ? / Regarde bien l'ombre et devine qui c'est. » puis pour chaque personnage (dans l'ordre de ton choix, varié) : une question courte (« Qui se cache derrière cette ombre ? », « Et celle-ci, qui est-ce ? ») puis « C'est <personnage> ! <cri> ! ».
 5. Fin du jeu : « Bravo ! Tu as trouvé tout le monde ! / Tu es un vrai champion <thème> ! / À très bientôt avec Loulou ! »
 Écrire **Loulou** sans p.
+**Pour que les Shorts se montent tout seuls** (validé le 4 déc.) :
+- accroches en phrases courtes et séparées : « C'est l'heure du quiz ! » / « Ouvre grand tes yeux ! » et « C'est l'heure du jeu Qui se cache ? » / « Regarde bien l'ombre » (≤ 5 s à elles deux) ;
+- « Combien ? » : le compte « Un, deux, trois ! » dans une phrase à part (les numéros apparaissent sur ces mots) ;
+- « De quelle couleur ? » : seulement pour un personnage d'UNE couleur nette ; la bonne couleur (hex dans `theme.json`) = sa vraie couleur sur l'image d'Ivan, les 2 autres bien différentes ;
+- jamais une question qui renvoie à la chanson (« que fait la pieuvre dans la chanson ? ») : elle doit se comprendre seule en regardant l'écran.
+- Dans la chanson (Suno), mettre des mots en « ou / o » faciles à montrer (Loulou, glouglou…) et des passages « tout le monde danse » : au montage, Louloup y fait la fête avec les animaux.
 Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne réponse (servira au montage).
 
 ## 6. Liste des tâches d'Ivan (à mettre en tête du kit)

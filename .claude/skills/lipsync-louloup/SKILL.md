@@ -4,6 +4,9 @@ description: Faire chanter/parler Louloup avec des lèvres synchronisées et FLU
 ---
 # Lip-sync de Louloup
 
+> **À retenir d'abord (4 déc.)** — Louloup EN TENUE (clips Kaggle, pas de vidéo Kling de face) : **méthode V10 validée = sa vraie bouche des clips `5_chante` / `7_parle_ecoute`, calée par `outils/lipsync/greffe/natif2.py`** (recette complète : skill `montage-louloup` § 4). Jamais de greffe sur ces clips. Mots en « ou / o » : bouche ronde tenue tout le mot (images rondes mesurées par tenue avec `forme_bouche.py` + planche). Là où la synchro est faible (corrélation < 0,5) : **faire danser Louloup ou faire la fête avec les animaux** au lieu de forcer les lèvres (conseil d'Ivan : « pas obligé que la synchro soit parfaite… fais-le danser, fais un zoom »).
+> La méthode ci-dessous (`lipsync_fluide.py`) reste celle d'un gros plan Kling de face qui parle.
+
 ## Ce qu'Ivan a refusé (ne jamais refaire)
 1. **Bouche collée sur une tête fixe** (v1) : « les coins de la bouche ne bougent pas, ça saccade, c'est horrible ». Tout le bas du visage (coins, joues, menton) doit bouger ensemble.
 2. **Sauter d'un endroit à l'autre de la vidéo Kling** (v2) : « trop coupé, on voit trop ».
@@ -65,3 +68,4 @@ Règles (V4) :
 - Solution validée pour le début : **vraie bouche du clip** (5_chante, 7_parle_ecoute), vitesse constante par plan, départ/vitesse choisis selon la voix (`natif.py`). Synchro moins précise (corrélation 0,4-0,7) mais aucune bouche collée. Ivan : « pas obligé d'avoir une synchro parfaite ».
 - Jamais de vitesse qui change d'une image à l'autre (0,5× puis 2×) : ça saccade.
 - V6 (4 déc., Ivan : « mieux… améliore encore la synchro ») : `natif2.py` = vitesse qui change DOUCEMENT (accélération ≤ 1/8 d'image par image, 0,75×-1,5×, positions arrondies, pas de fondu) + cible avancée d'1 image (voix demucs en retard de 23 ms). Corrélation bouche/voix 0,55-0,85 (contre 0,42-0,74 à vitesse constante).
+- **V8 → V10 (4 déc., VALIDÉE)** : V8 bouche ronde sur glouglou + titre en fondu ; V9 bouche ronde **tenue** sur « Loulou » et tout « plongeon » (zones = mots ronds, seules images rondes permises, vitesse jusqu'à 0,375× seulement là, 2e plan sur le même clip en miroir) ; V10 = V9 + plans de danse / fête là où la synchro était faible. Ivan : « j'adore la V10… tu gardes bien le skill ».

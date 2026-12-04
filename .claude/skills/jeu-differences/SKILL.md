@@ -1,0 +1,31 @@
+---
+name: jeu-differences
+description: Monter les vidéos longues « Le jeu des 3 différences » (20 min, ~22 jeux, 2 par semaine) avec les règles automatiques validées par Ivan (outils/differences/).
+---
+
+# Jeu des 3 différences (validé par Ivan le 4 déc. : « parfait les différences »)
+
+**Relis `LECONS.md` › « Jeu des 3 différences »**. Scripts : `outils/differences/` (`jeux.py` = fabrication + contrôle des jeux, `render_long.py` = vidéo, `miniature.py`). Éléments : `comptines/3-differences/` (décors, personnages, voix générique, musiques).
+
+## Écran (maquette validée le 2 déc., ne pas changer sans maquette)
+Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506 cadre blanc côte à côte, Louloup en bas à gauche (clips entiers vers l'avant, synchro labiale sur la voix générique, pouce levé au ding), compte à rebours au centre, 3 ronds qui se cochent à droite. Réponses : cercles rouges contour blanc sur les 2 images, un par un. **Intro courte** (Ivan : l'intro de la vidéo 1 était trop longue).
+
+## Règles automatiques (`jeux.py`, ne jamais les retirer)
+- 3 différences de **3 familles différentes** (disparu et « en plus » = même famille) ;
+- centres à ≥ 470 px (scène 1600×900), cercles qui ne se touchent pas ;
+- couleur changée seulement si sa teinte est à > 50° du décor autour (jamais bleu sur bleu) ;
+- « retourné » seulement pour un personnage qui regarde d'un côté ; agrandi ×1,5 ; jamais « plus petit » ;
+- les mondes et combinaisons tournent d'un jeu à l'autre, et `scenes_deja()` empêche de refaire une scène (même décor + mêmes personnages) des vidéos déjà faites.
+
+## Faire une vidéo
+```bash
+cd outils/differences
+python3 render_long.py plan  ../../comptines/3-differences <graine> [monde:nb,...]   # -> plan_video_XX.json
+python3 -c "import json,jeux; P=json.load(open('<plan>')); print([jeux.controle(g) for g in P])"  # 0 erreur partout
+python3 render_long.py video ../../comptines/3-differences 2 4    # TEST : 4 jeux, 2 processus
+python3 render_long.py video ../../comptines/3-differences 2      # vidéo complète (~20 min, ~22 jeux)
+```
+- **Au plus 2 processus** (4 = manque de mémoire). Ne pas mettre `| head` derrière.
+- Contrôle : planche de chaque jeu (les 2 images + l'écran réponse) → chaque cercle est sur une vraie différence, visible pour un enfant de 4 ans. Puis skill `controle-qualite`.
+- Livraison : compressée < 95 Mo dans `louloup-videos/3-differences/`, envoyée à Ivan (skill `livraison`). Miniature : `miniature.py`.
+- Musique : instrumentales des comptines (~20 %). Voix off générique réutilisée chaque semaine (ne pas en redemander).
