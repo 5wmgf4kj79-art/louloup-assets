@@ -46,3 +46,16 @@ Validation toujours sur un **extrait de 10 s, vu de loin** (tête ≈ moitié de
 
 ## Dans un montage
 `from lipsync_fluide import Tete, poser` : `T = Tete(kling, ouverture_v2.json, vocals.wav, mots.json, t0, t1)` calcule tout une fois ; `im, al = T.tete(i)` donne l'image i ; `poser(fond, im, al, echelle, cx, bas)` la pose où on veut (on peut faire glisser cx, zoomer avec l'échelle, rebondir avec bas). Exemple complet : `outils/lipsync/test_espace.py`. Le décor doit être en 1920×1080 (redimensionner sinon).
+
+## Greffe sur Louloup en tenue (clips Kaggle en pied) — chanson « Sous la mer », V2 → V4 (3-4 déc.)
+Quand il n'y a pas de vidéo Kling de face dans la tenue : on garde le corps des clips Kaggle (agrandis ×4 Real-ESRGAN) et on **greffe le bas du museau** d'une autre image du même Louloup en tenue, choisie selon la voix. Scripts : `outils/lipsync/greffe/` (`piste_v4.py`, `greffe.py`, `choisir_plans.py`, `planche_v4.py`, `transcrire_marqueurs.py`).
+Ce qu'Ivan a refusé en route (ne pas refaire) :
+- V2 « catastrophique au début, la bouche s'efface, pas synchro » : temps des mots Whisper faux jusqu'à 0,5 s, images non greffées au milieu d'images greffées, pupilles qui tremblent.
+- V3 « la bouche s'efface ou apparaît bizarrement » : ~200 sauts entre bouches donneuses différentes, greffe sautée aux clignements / quand la bouche d'origine était déjà fermée.
+Règles (V4) :
+1. **Marqueurs de phrases** d'abord : Whisper avec les vraies paroles en invite (`initial_prompt`), sur la voix séparée ET sur la chanson, alignés mot à mot sur les paroles (`transcrire_marqueurs.py` → `marqueurs_phrases.json`). Les plans et les sous-titres sont calés dessus.
+2. **Corps** : morceaux de clips bouche fermée où TOUTES les images sont greffables (tête de face, nez stable) : `choisir_plans.py`. Pas de clips avec la main près du museau (3, 4) comme donneuses.
+3. **Tête stabilisée** : nez lissé (σ = 1 image), écart des yeux / angle / pose lissés (σ = 3) ; alignement nez + échelle + angle lissés (jamais les pupilles image par image).
+4. **Greffer TOUTES les images** des plans chantés (même bouche fermée, même clignement) : sinon la bouche « s'efface ».
+5. **Trajet comme v9** : dans les images donneuses on avance/recule de −2 à +2 images, raccord seulement entre bouches quasi identiques (≤ 0,9 × écart naturel) : V4 = 0 raccord, corrélation ouverture/voix 0,96.
+6. Contrôle : planche des bouches avec le mot chanté sous chaque image (intro, avant chaque personnage, fin), puis planche de la vidéo finale.

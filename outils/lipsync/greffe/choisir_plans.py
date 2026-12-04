@@ -13,6 +13,8 @@ def greffable(clip, i):
 def own(clip, i):
     lt = L.get((clip, i)); return float(np.clip((lt.get('rouge', 40) - 40) / 180, 0, 1)) if lt and lt['ok'] else 1.0
 import render_chanson as RC
+SORTIE = sys.argv[1] if len(sys.argv) > 1 else 'plans_v4.json'
+FORCE = {'A': ('1_attente_coucou', 55, 60)}   # « ici Louloup ! » : il fait coucou
 plans = [(k[2:], a, b) for a, b, k in RC.T_BRUT if k.startswith('S:') and len(k) == 3]
 CL = {'1_attente_coucou': 0, '2_montre': 0, '6_danse_marche': 0, '7_parle_ecoute': 0, '5_chante': 3}
 G = {c: [greffable(c, i) for i in range(121)] for c in CL}
@@ -22,7 +24,9 @@ choix = {}; usage = {}
 for nom, a, b in plans:
     n = int(round((b - a) * 24)) + 1; best = None
     for c in CL:
+        if nom in FORCE and c != FORCE[nom][0]: continue
         for st in range(0, 121 - n):
+            if nom in FORCE and not (FORCE[nom][1] <= st <= FORCE[nom][2]): continue
             if not all(G[c][st:st + n]): continue
             sc = sum(O[c][st:st + n]) / n * 10 + CL[c] + 2 * usage.get(c, 0)
             # éviter de reprendre le même morceau que le plan précédent
@@ -31,4 +35,4 @@ for nom, a, b in plans:
     if best is None: print('AUCUN corps entièrement greffable pour', nom, n); continue
     choix[nom] = [best[1], best[2]]; usage[best[1]] = usage.get(best[1], 0) + 1
     print(nom, round(a, 2), n, best)
-json.dump(choix, open('plans_v3.json', 'w'))
+json.dump(choix, open(SORTIE, 'w'))

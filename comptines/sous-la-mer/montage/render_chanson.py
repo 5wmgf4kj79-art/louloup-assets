@@ -136,16 +136,22 @@ def bounce(t):  # rebond d'entrée
 
 # --- timeline (temps de la chanson d'origine)
 # temps = marqueurs de phrases (transcription v2 avec les vraies paroles, vérifiée voix seule + chanson)
-T = [(0, 1.68, 'titre'), (1.68, 4.08, 'S:A'), (4.08, 6.76, 'S:B'), (6.76, 8.16, 'L:danse'),
-     (8.16, 10.48, 'S:C'), (10.48, 13.92, 'S:D'), (13.92, 16.96, 'S:E'), (16.96, 19.76, 'S:F'),
+# V4 (4 déc.) : début = montage rapide des 8 animaux, calé sur les mots (Ivan : « rends le début cool à voir »)
+T = [(0, 1.68, 'titre'), (1.68, 2.32, 'A:1_poisson_clown'), (2.32, 2.94, 'A:2_pieuvre'), (2.94, 4.08, 'S:A'), (4.08, 6.76, 'S:B'),
+     (6.76, 7.46, 'A:3_baleine'), (7.46, 8.16, 'A:5_tortue'),
+     (8.16, 10.48, 'S:C'), (10.48, 13.92, 'S:D'),
+     (13.92, 14.70, 'A:6_meduse'), (14.70, 15.60, 'A:4_crabe'), (15.60, 16.24, 'A:7_etoile_de_mer'), (16.24, 16.96, 'A:8_dauphin'),
+     (16.96, 19.76, 'S:F'),
      (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
      (46.28, 48.32, 'S:G'), (48.32, 51.96, 'S:H'), (51.96, 54.78, 'S:I'), (54.78, 57.76, 'S:J'),
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
-     (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'L:danse'),
+     (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'S:N'),
      (96.24, 98.66, 'S:L'), (98.66, CUT0, 'S:M')]
+COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
+BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles qui couvre la coupe (6,76)
 import json as _j, os as _o
 T_BRUT = list(T)
-_PL = CFG.WORK + '/ls/plans_v3.json'
+_PL = CFG.WORK + '/ls/plans_v4.json'
 if _o.path.exists(_PL):
     _p = _j.load(open(_PL)); T = [(a, b, f"S:{_p[k[2:]][0]}:{_p[k[2:]][1]}" if k.startswith('S:') and len(k) == 3 else k) for a, b, k in T]
 # outro (temps de sortie)
@@ -181,10 +187,59 @@ def lou_ref(t):
         clip, seq = seqs['danse']; return clip, seq[int(round(lt * 24)) % len(seq)]
     return None
 
+def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
+def char_pop(n, lt, dur):
+    """montage rapide : le personnage arrive avec un petit « punch » (léger zoom qui se pose) puis avance doucement"""
+    img = char_frame(n, lt); z = 1 + 0.12 * (1 - ease(lt / 0.2)) + 0.04 * lt / dur
+    w, h = int(W / z), int(H / z); x, y = (W - w) // 2, max(0, (H - h) // 2 - 10)
+    return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LANCZOS4)
+_chiffres = {}
+def chiffre(c):
+    if c not in _chiffres:
+        f = ImageFont.truetype(FONT, 420); im = Image.new('RGBA', (520, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((260, 280), c, font=f, fill='#FFD23F', stroke_width=16, stroke_fill='#1B3A6B', anchor='mm')
+        a = np.array(im); _chiffres[c] = (cv2.cvtColor(a[..., :3], cv2.COLOR_RGB2BGR).astype(np.float32), a[..., 3:].astype(np.float32) / 255)
+    return _chiffres[c]
+def poser_rgba(img, rgb, al, cx, cy, s):
+    h, w = al.shape[:2]; nw, nh = max(1, int(w * s)), max(1, int(h * s))
+    rgb = cv2.resize(rgb, (nw, nh)); al = cv2.resize(al, (nw, nh))[..., None]
+    x0, y0 = int(cx - nw / 2), int(cy - nh / 2); xa, ya = max(x0, 0), max(y0, 0); xb, yb = min(x0 + nw, W), min(y0 + nh, H)
+    if xb <= xa or yb <= ya: return img
+    r = rgb[ya - y0:yb - y0, xa - x0:xb - x0]; a = al[ya - y0:yb - y0, xa - x0:xb - x0]
+    img = img.astype(np.float32); img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - a) + r * a
+    return img.astype(np.uint8)
+def compte(img, t):
+    for k, (tc, c) in enumerate(COMPTE):
+        tn = COMPTE[k + 1][0] if k + 1 < len(COMPTE) else BULLES[0]
+        if tc <= t < tn:
+            u = (t - tc) / 0.18; s = 1.0 + 0.5 * (1 - ease(u)) if u < 1 else 1.0
+            rgb, al = chiffre(c); return poser_rgba(img, rgb, al, 1520, 450, s)
+    return img
+_rng = np.random.default_rng(7)
+_bul = [(_rng.uniform(-40, W + 40), _rng.uniform(14, 85), H + _rng.uniform(0, 900), _rng.uniform(1500, 2600)) for _ in range(140)]
+def bulles(img, t):
+    if not (BULLES[0] <= t < BULLES[1]): return img
+    u = t - BULLES[0]; col = np.zeros((H, W, 3), np.uint8); al = np.zeros((H, W), np.uint8)
+    for x, r, y0, v in _bul:
+        y = y0 - v * u
+        if y < -r or y > H + r: continue
+        c = (int(x), int(y)); ri = int(r)
+        cv2.circle(al, c, ri, 70, -1, cv2.LINE_AA); cv2.circle(col, c, ri, (255, 240, 220), -1, cv2.LINE_AA)
+        cv2.circle(al, c, ri, 220, max(3, ri // 9), cv2.LINE_AA)
+        cv2.circle(al, (int(x - r * 0.35), int(y - r * 0.35)), max(2, ri // 5), 230, -1, cv2.LINE_AA)
+    a = (al.astype(np.float32) / 255)[..., None]
+    return (img * (1 - a) + col * a).astype(np.uint8)
+
 def render(t):
+    img = render0(t)
+    if COMPTE[0][0] <= t < BULLES[0]: img = compte(img, t)
+    return bulles(img, t)
+
+def render0(t):
     for a, b, k in T:
         if a <= t < b: break
     lt = t - a
+    if k.startswith('A:'): return char_pop(k[2:], lt, b - a)
     if k == 'titre':
         s, y = bounce(lt); return title_img(s, y)
     if k.startswith('C:'): return char_frame(k[2:], lt)

@@ -66,3 +66,21 @@ def greffer2(T, LT, D, LD, ech=1.0):
     cv2.rectangle(m, (int(x - 1 * ech), int(y - 3 * ech)), (int(x + bw + 1 * ech), int(y + bh - 1.5 * ech)), 0, -1)
     m = cv2.GaussianBlur(m, (0, 0), 0.9 * ech)[..., None]
     return (T * (1 - m) + Dw * m).astype(np.uint8)
+
+def greffer3(T, nT, dT, aT, boxT, D, nD, dD, aD, ech=1.0):
+    """V4 : alignement par le nez + échelle et angle LISSÉS (pas les pupilles image par image, qui tremblent)."""
+    nT = np.array(nT) * ech; nD = np.array(nD) * ech
+    M = cv2.getRotationMatrix2D((float(nD[0]), float(nD[1])), -(aT - aD), dT / dD)
+    M[:, 2] += nT - nD
+    h, w = T.shape[:2]
+    Dw = cv2.warpAffine(D, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    d = dT * ech
+    mt = zone_museau(T, nT, d, None, ech); md = zone_museau(Dw, nT, d, None, ech)
+    m = (mt | md).astype(np.float32)
+    k = max(3, int(1.5 * ech)) | 1
+    m = cv2.dilate(m, np.ones((k, k), np.uint8))
+    m *= (peau(T) & peau(Dw)).astype(np.float32)
+    x, y, bw, bh = [v * ech for v in boxT]
+    cv2.rectangle(m, (int(x - 1 * ech), int(y - 3 * ech)), (int(x + bw + 1 * ech), int(y + bh - 1.5 * ech)), 0, -1)
+    m = cv2.GaussianBlur(m, (0, 0), 0.9 * ech)[..., None]
+    return (T * (1 - m) + Dw * m).astype(np.uint8)

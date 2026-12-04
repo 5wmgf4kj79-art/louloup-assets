@@ -68,8 +68,9 @@ Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans 
 - Vrais cris et bruits : `outils/sons/bibliotheque/<thème>/<nom>.mp3` (83 extraits de 4 s, liste dans `INDEX.md`). Tout autre son : `outils/sons/catalogue_bigsoundbank.json` (3 504 sons) puis `python outils/sons/chercher_son.py prendre <n°> <nom>` et `extrait.py`. Sons rares (baleine, dauphin, lion…) : Wikimedia Commons (`chercher_son.py commons <mots>`, vérifier la licence) ou ElevenLabs « Effets sonores » par Ivan.
 - Ne jamais faire dire un cri par la voix off : la voix pose la question, le vrai bruitage répond. L'agent n'entend pas : faire écouter un essai à Ivan pour tout nouveau son important.
 
-## Lèvres synchronisées (V2 chanson sous la mer, 3 déc. — en attente de l'avis d'Ivan)
-- Ivan a REFUSÉ : les gros plans sans tenue (marionnette Kling), la bouche Kling collée sur le modèle de base, et la V1 sous la mer (bouches des clips qui bougent au hasard = « lip sync horrible », gros zooms flous).
-- Méthode V2 : `outils/lipsync/greffe/LISEZMOI.md` (clips agrandis ×4 Real-ESRGAN, corps = clips bouche fermée, museau greffé depuis les images du même Louloup en tenue, choisi selon la voix avec la méthode v9).
+## Lèvres synchronisées sur Louloup en tenue (greffe du museau — V4 sous la mer, 4 déc.)
+- Ivan a REFUSÉ : gros plans sans tenue (marionnette Kling), bouche Kling collée sur le modèle de base, bouches des clips qui bougent au hasard (V1), gros zooms flous (V1), début non synchro / bouche qui s'efface (V2, V3).
+- Méthode : skill `lipsync-louloup`, section « Greffe sur Louloup en tenue », et `outils/lipsync/greffe/LISEZMOI.md`.
 - Cadrages : seulement large (1,0) et moyen (1,25). **Plus de gros plan ×1,8** (flou).
-- Toujours regarder les planches de la piste (coins de bouche, traits doublés, tête qui tourne) avant le rendu complet.
+- **Début de la vidéo = montage rapide et joyeux** (V4) : titre, puis coupes rapides des 8 animaux calées sur les mots (0,6-0,9 s chacune, petit « punch » d'entrée), Louloup seulement sur « ici Louloup ! » (il fait coucou) et « Mets ton masque… » (gros chiffres 3, 2, 1 calés sur la voix, vague de bulles sur « plongeon ! » qui cache la coupe). Ivan : « pas obligé d'avoir une synchro parfaite au début, rends l'image cool à voir ».
+- Toujours regarder les planches de bouche (`planche_v4.py`, mot chanté sous chaque image) avant le rendu complet.
