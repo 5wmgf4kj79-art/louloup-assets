@@ -108,6 +108,7 @@ Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans 
   - Couleur = le personnage en grand au milieu + 3 ronds de couleur (la bonne = sa vraie couleur) ;
   - Combien = les personnages au milieu + chiffres 1/2/3 avec points ; quand la voix compte « un, deux, trois », un numéro jaune apparaît sur chaque personnage (temps des mots dans le 7e champ) ;
   - « Où est… ? » / « Qui fait… ? » = 3 personnages (icône haut-parleur pour « Qui fait ») ;
+  - Jamais 2 personnages qui se ressemblent dans les mêmes choix (baleine + dauphin, deux poissons gris…) : regarder la planche des choix.
   - Refusé : 3 fois le même personnage en 3 couleurs, ou 1/2/3 personnages sans rien à compter au milieu.
 - Pas de lien avec la vidéo longue : pas de « tu as bien chanté », pas de « dernière question », pas de « la semaine prochaine ».
 - Accroche ≤ 5 s : quiz « C'est l'heure du quiz ! Ouvre grand tes yeux ! » ; ombres « C'est l'heure du jeu Qui se cache ! Regarde bien l'ombre » (couper « Coucou les amis » et « et devine qui c'est »). Le texte de l'accroche ne répète pas le titre. Fin « À très bientôt ! » + Louloup applaudit.
