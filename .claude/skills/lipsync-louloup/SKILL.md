@@ -59,3 +59,8 @@ Règles (V4) :
 4. **Greffer TOUTES les images** des plans chantés (même bouche fermée, même clignement) : sinon la bouche « s'efface ».
 5. **Trajet comme v9** : dans les images donneuses on avance/recule de −2 à +2 images, raccord seulement entre bouches quasi identiques (≤ 0,9 × écart naturel) : V4 = 0 raccord, corrélation ouverture/voix 0,96.
 6. Contrôle : planche des bouches avec le mot chanté sous chaque image (intro, avant chaque personnage, fin), puis planche de la vidéo finale.
+
+### V5 (4 déc.) — quand la greffe ne va pas
+- V4 refusée au début : « la bouche est horrible » sur les plans où la tête est de 3/4 (bouche greffée décalée sur le côté, largeur qui change entre bouche fermée large et bouche ouverte petite).
+- Solution validée pour le début : **vraie bouche du clip** (5_chante, 7_parle_ecoute), vitesse constante par plan, départ/vitesse choisis selon la voix (`natif.py`). Synchro moins précise (corrélation 0,4-0,7) mais aucune bouche collée. Ivan : « pas obligé d'avoir une synchro parfaite ».
+- Jamais de vitesse qui change d'une image à l'autre (0,5× puis 2×) : ça saccade.

@@ -25,7 +25,7 @@ HD = os.environ.get('LOULOUP_CLIPS_HD', CFG.WORK + '/clips_hd/')
 LS = (1968, 1131)                      # clips HD (x4 Real-ESRGAN) ramenés à la taille utile : net même en plan moyen
 def load_hd(path):
     return [cv2.resize(f, LS, interpolation=cv2.INTER_AREA) for f in load(path)]
-lou_src = {k: load_hd(HD + k + '.mp4') for k in ['4_applaudit_saute']}
+lou_src = {k: load_hd(HD + k + '.mp4') for k in ['4_applaudit_saute', '5_chante', '7_parle_ecoute']}
 class Piste:
     """plans chantés : images déjà préparées (bouche greffée, calée sur la voix), lues dans l'ordre"""
     def __init__(self, p):
@@ -137,16 +137,19 @@ def bounce(t):  # rebond d'entrée
 # --- timeline (temps de la chanson d'origine)
 # temps = marqueurs de phrases (transcription v2 avec les vraies paroles, vérifiée voix seule + chanson)
 # V4 (4 déc.) : début = montage rapide des 8 animaux, calé sur les mots (Ivan : « rends le début cool à voir »)
-T = [(0, 1.68, 'titre'), (1.68, 2.32, 'A:1_poisson_clown'), (2.32, 2.94, 'A:2_pieuvre'), (2.94, 4.08, 'S:A'), (4.08, 6.76, 'S:B'),
-     (6.76, 7.46, 'A:3_baleine'), (7.46, 8.16, 'A:5_tortue'),
-     (8.16, 10.48, 'S:C'), (10.48, 13.92, 'S:D'),
-     (13.92, 14.70, 'A:6_meduse'), (14.70, 15.60, 'A:4_crabe'), (15.60, 16.24, 'A:7_etoile_de_mer'), (16.24, 16.96, 'A:8_dauphin'),
-     (16.96, 19.76, 'S:F'),
+# V5 (4 déc.) : début plus calme (3 animaux seulement) ; Louloup avec SA VRAIE BOUCHE (clips qui chantent / parlent),
+# le clip avance plus ou moins vite pour que sa bouche suive la voix (natif.py) : aucune bouche collée au début
+T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 6.76, 'N:7_parle_ecoute'), (6.76, 8.16, 'A:8_dauphin'),
+     (8.16, 10.48, 'N:5_chante'), (10.48, 13.92, 'N:7_parle_ecoute'),
+     (13.92, 15.44, 'A:6_meduse'), (15.44, 16.96, 'A:5_tortue'),
+     (16.96, 19.76, 'N:5_chante'),
      (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
      (46.28, 48.32, 'S:G'), (48.32, 51.96, 'S:H'), (51.96, 54.78, 'S:I'), (54.78, 57.76, 'S:J'),
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
      (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'S:N'),
      (96.24, 98.66, 'S:L'), (98.66, CUT0, 'S:M')]
+_NAT = CFG.WORK + '/ls/natif_v5.json'
+NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
 BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles qui couvre la coupe (6,76)
 import json as _j, os as _o
@@ -167,7 +170,7 @@ CAD={'L':(1.0,960,540),'M':(1.25,960,560)}   # V2 : plus de gros plan (image flo
 SEQ=iter('LMLMLMLMLMLMLMLML')
 FRAMING={}
 for e in T:
-    if e[2].startswith('S:') or e[2]=='L:danse': FRAMING[e]=next(SEQ)
+    if e[2].startswith(('S:', 'N:')) or e[2]=='L:danse': FRAMING[e]=next(SEQ)
 def cam(img,e,lt):
     z0,cx,cy=CAD[FRAMING[e]]; z=z0*(1+0.05*lt/(e[1]-e[0]))
     w,h=int(W/z),int(H/z); x=int(min(max(cx-w/2,0),W-w)); y=int(min(max(cy-h/2,0),H-h))
@@ -190,7 +193,7 @@ def lou_ref(t):
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
 def char_pop(n, lt, dur):
     """montage rapide : le personnage arrive avec un petit « punch » (léger zoom qui se pose) puis avance doucement"""
-    img = char_frame(n, lt); z = 1 + 0.12 * (1 - ease(lt / 0.2)) + 0.04 * lt / dur
+    img = char_frame(n, lt); z = 1 + 0.05 * (1 - ease(lt / 0.35)) + 0.03 * lt / dur   # entrée douce
     w, h = int(W / z), int(H / z); x, y = (W - w) // 2, max(0, (H - h) // 2 - 10)
     return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LANCZOS4)
 _chiffres = {}
@@ -240,6 +243,8 @@ def render0(t):
         if a <= t < b: break
     lt = t - a
     if k.startswith('A:'): return char_pop(k[2:], lt, b - a)
+    if k.startswith('N:'):
+        clip, p = NATIF[int(round(t * FPS))]; return cam(lou_frame_idx(clip, p, False), (a, b, k), lt)
     if k == 'titre':
         s, y = bounce(lt); return title_img(s, y)
     if k.startswith('C:'): return char_frame(k[2:], lt)
