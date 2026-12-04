@@ -115,7 +115,7 @@ def char_frame(n, lt):
 # --- carton titre
 font_big = ImageFont.truetype(FONT, 120)
 blur = Image.fromarray(cv2.cvtColor(bg.astype(np.uint8), cv2.COLOR_BGR2RGB)).filter(ImageFilter.GaussianBlur(12))
-def title_img(scale, y_off, base=None):
+def title_img(scale, y_off, base=None, alpha=1.0):
     im = (base or blur).copy().convert('RGBA')
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     lines = ["Sous la mer", "avec Louloup"]
@@ -126,29 +126,32 @@ def title_img(scale, y_off, base=None):
         y += 170
     lw, lh = int(W * scale), int(H * scale)
     layer = layer.resize((lw, lh), Image.LANCZOS)
+    if alpha < 1: layer.putalpha(layer.getchannel('A').point(lambda v: int(v * alpha)))
     im.alpha_composite(layer, ((W - lw) // 2, (H - lh) // 2 + int(y_off)))
     return cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR)
 
-def bounce(t):  # rebond d'entrée
-    if t < 0.6:
-        x = t / 0.6; return 0.3 + 0.85 * (1 - (1 - x) ** 3), 0
-    return 1.0 + 0.04 * np.sin((t - 0.6) * 5), 0
+def lisse(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+def titre_anim(t):
+    """V8 : apparition douce (fondu + léger zoom qui se pose, sans rebond ni à-coup), puis très lente avancée"""
+    alpha = lisse(t / 0.5); s = 0.9 + 0.1 * lisse(t / 0.9) + 0.02 * max(t - 0.9, 0) / 1.2
+    return s, 0, alpha
+FONDU_TITRE = (1.68, 1.96)          # fondu enchaîné titre -> Louloup
 
 # --- timeline (temps de la chanson d'origine)
 # temps = marqueurs de phrases (transcription v2 avec les vraies paroles, vérifiée voix seule + chanson)
 # V4 (4 déc.) : début = montage rapide des 8 animaux, calé sur les mots (Ivan : « rends le début cool à voir »)
 # V5 (4 déc.) : début plus calme (3 animaux seulement) ; Louloup avec SA VRAIE BOUCHE (clips qui chantent / parlent),
 # le clip avance plus ou moins vite pour que sa bouche suive la voix (natif.py) : aucune bouche collée au début
-T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 8.16, 'N:7_parle_ecoute'),   # V6 : plus de dauphin, les bulles passent sur Louloup
-     (8.16, 10.48, 'N:5_chante'), (10.48, 13.92, 'N:7_parle_ecoute'),
+T = [(0, 1.68, 'titre'), (1.68, 2.64, 'N:5_chante'), (2.64, 4.08, 'N:?a'), (4.08, 8.16, 'N:?b'),   # V8 : bouche ronde (O) sur « Glouglou, glouglou », coupe sur « ici Louloup ! »
+     (8.16, 10.48, 'N:?c'), (10.48, 13.92, 'N:?d'),
      (13.92, 15.44, 'A:6_meduse'), (15.44, 16.96, 'A:5_tortue'),
-     (16.96, 19.76, 'N:5_chante'),
+     (16.96, 19.76, 'N:?e'),
      (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
      (46.28, 48.32, 'N:?G'), (48.32, 51.96, 'N:?H'), (51.96, 54.78, 'N:?I'), (54.78, 57.76, 'N:?J'),
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
      (83.82, 87.16, 'N:?K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'N:?N'),
      (96.24, 98.66, 'N:?L'), (98.66, CUT0, 'N:?M')]
-_NAT = CFG.WORK + '/ls/natif_v7.json'
+_NAT = CFG.WORK + '/ls/natif_v8.json'
 NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
 # V7 : tous les refrains avec la vraie bouche ; 'N:?X' = clip choisi par natif2.py (alternance 5_chante / 7_parle_ecoute)
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
@@ -168,7 +171,7 @@ FIN_TITRE = o
 PLAN={}  # (ancien essai de synchro syllabe par syllabe : refusé par Ivan, ne pas réutiliser)
 
 CAD={'L':(1.0,960,540),'M':(1.25,960,560)}   # V2 : plus de gros plan (image floue), clips HD
-SEQ=iter('LMLMLMLMLMLMLMLML')
+SEQ=iter('MLMLMLMLMLMLMLMLM')   # V8 : « Glouglou » en plan rapproché pour voir la bouche ronde
 FRAMING={}
 for e in T:
     if e[2].startswith(('S:', 'N:')) or e[2]=='L:danse': FRAMING[e]=next(SEQ)
@@ -238,6 +241,9 @@ def bulles(img, t):
 
 def render(t):
     img = render0(t)
+    if FONDU_TITRE[0] <= t < FONDU_TITRE[1]:
+        w = lisse((t - FONDU_TITRE[0]) / (FONDU_TITRE[1] - FONDU_TITRE[0])); s_, y_, al = titre_anim(t)
+        img = (title_img(s_, y_, alpha=al).astype(np.float32) * (1 - w) + img.astype(np.float32) * w).astype(np.uint8)
     if COMPTE[0][0] <= t < BULLES[0]: img = compte(img, t)
     if COMPTE2[0][0] <= t < 87.16: img = compte(img, t, COMPTE2, 87.16)
     return bulles(img, t)
@@ -250,8 +256,11 @@ def render0(t):
     if k.startswith('N:'):
         clip, p = NATIF[int(round(t * FPS))]; return cam(lou_frame_idx(clip, p, False), (a, b, k), lt)
     if k == 'titre':
-        s, y = bounce(lt); return title_img(s, y)
-    if k.startswith('C:'): return char_frame(k[2:], lt)
+        s, y, al = titre_anim(lt); return title_img(s, y, alpha=al)
+    if k.startswith('C:'):   # couplet : lente avancée de caméra (Ken Burns), le personnage vit
+        img = char_frame(k[2:], lt); z = 1 + 0.06 * lisse(lt / (b - a))
+        w, h = int(W / z), int(H / z); x, y = (W - w) // 2, max(0, (H - h) // 2 - 15)
+        return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LANCZOS4)
     if k.startswith('S:'):
         _, clip, st = k.split(':'); dur = b - a
         st = max(0, min(int(st), 120 - int(dur * 24)))

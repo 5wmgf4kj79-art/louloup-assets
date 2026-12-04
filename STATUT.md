@@ -5,7 +5,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
-| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée le 4 déc. (vraie bouche sur tous les refrains, chiffres 5-4-3-2-1), en attente d'avis ; reste quiz, jeu, Shorts |
+| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée (vraie bouche partout) ; V8 envoyée le 4 déc. (bouche ronde sur « Glouglou », titre en fondu sans à-coup, avancée de caméra sur les couplets), en attente d'avis ; reste quiz, jeu, Shorts |
 | noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
 | orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |

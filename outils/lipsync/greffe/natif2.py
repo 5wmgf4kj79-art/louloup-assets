@@ -8,20 +8,32 @@ from lipsync_fluide import cibles_precises
 import render_chanson as RC
 W0 = '/home/user/work_mer'; FPS = 24; Q = 8
 L = {(l['clip'], l['i']): l for l in json.load(open(f'{W0}/ls/biblio.json'))}
-cible, _ = cibles_precises('/home/user/sep/955717e8/chanson/vocals.wav', f'{W0}/ls/mots_v2.json', 0.0, RC.CUT0 + 1)
+cible, voy = cibles_precises('/home/user/sep/955717e8/chanson/vocals.wav', f'{W0}/ls/mots_v2.json', 0.0, RC.CUT0 + 1)
 g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
 cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2
 cible = np.append(cible[1:], cible[-1])          # une image d'avance
+voy = voy[1:] + ['']
+# forme de la bouche (largeur / hauteur de l'intérieur, forme_bouche.py) : ronde sur ou / o / u / eu, étirée sur a / è / é / i
+FORME = json.load(open(f'{W0}/ls/forme.json'))
+from lipsync_fluide import ROND, LARGE
+def rapport(clip):
+    return np.array([x['w'] / x['h'] if x and x['a'] > 150 and x['h'] > 0 else np.nan for x in FORME[clip]])
 def ouv(clip):
     o = np.array([np.clip((L[(clip, i)]['rouge'] - 40) / 180, 0, 1) if L.get((clip, i)) and L[(clip, i)]['ok'] and 'rouge' in L[(clip, i)] else np.nan for i in range(121)])
     ok = ~np.isnan(o); return np.interp(np.arange(121), np.where(ok)[0], o[ok])
+W_ROND = 6.0
 VS = np.arange(6, 13)            # vitesses en 1/8 d'image par image : 0,75× … 1,5×
 QS = np.arange(2 * Q, 118 * Q + 1)
 def trajet(clip, f0, n):
-    o = ouv(clip); oq = o[np.round(QS / Q).astype(int)]; cc = cible[f0:f0 + n]
+    o = ouv(clip); iq = np.round(QS / Q).astype(int); oq = o[iq]; cc = cible[f0:f0 + n]
+    rq = np.nan_to_num(rapport(clip)[iq], nan=-1.0)          # -1 = bouche fermée / trop petite : pas de forme
     NQ, NV = len(QS), len(VS); INF = 1e18
-    def loc(c): return 10 * (oq - c) ** 2 + 10 * np.clip(oq - c - 0.15, 0, None)
-    cost = np.repeat(loc(cc[0])[:, None], NV, 1) + 0.01 * (VS[None] - Q) ** 2
+    def loc(t):
+        c = cc[t]; v = voy[f0 + t]; x = 10 * (oq - c) ** 2 + 10 * np.clip(oq - c - 0.15, 0, None)
+        if c > 0.1 and v in ROND: x = x + np.where(rq > 0, W_ROND * np.clip(rq - 1.3, 0, None) ** 2, 0)
+        elif c > 0.1 and v in LARGE: x = x + np.where(rq > 0, 3 * np.clip(1.7 - rq, 0, None) ** 2, 0)
+        return x
+    cost = np.repeat(loc(0)[:, None], NV, 1) + 0.01 * (VS[None] - Q) ** 2
     back = np.zeros((n, NQ, NV), np.int8)
     for t in range(1, n):
         new = np.full((NQ, NV), INF); arg = np.zeros((NQ, NV), np.int8)
@@ -32,12 +44,14 @@ def trajet(clip, f0, n):
                 src = np.full(NQ, INF); src[v:] = cost[:NQ - v, jp]
                 tot = src + (0.03 if acc else 0) + 0.01 * (v - Q) ** 2
                 m = tot < new[:, j]; new[m, j] = tot[m]; arg[m, j] = acc
-        cost = new + loc(cc[t])[:, None]; back[t] = arg
+        cost = new + loc(t)[:, None]; back[t] = arg
     qi, j = np.unravel_index(np.argmin(cost), cost.shape); qs = []
     for t in range(n - 1, -1, -1):
         qs.append(QS[qi])
         if t: acc = back[t, qi, j]; qi -= VS[j]; j -= acc
     qs = np.array(qs[::-1]); path = np.round(qs / Q).astype(int)
+    r = rapport(clip)[path]; ronds = [t for t in range(n) if voy[f0 + t] in ROND and cc[t] > 0.1]
+    trajet.rond = np.nanmean(r[ronds]) if ronds else float('nan')
     return path, float(np.corrcoef(o[path], cc)[0, 1]), float(cost.min())
 res = {}
 plans = [(a, b, k) for a, b, k in RC.T if k.startswith('N:')]
@@ -55,13 +69,16 @@ for a, b, k in plans:
 groupes.append(cur)
 A, B = '5_chante', '7_parle_ecoute'
 for gr in groupes:
-    if not gr[0][2].startswith('N:?'):
-        choix = [k[2:] for _, _, k in gr]
+    if not gr[0][2].startswith('N:?'):   # plan imposé, puis les '?' collés alternent en commençant par l'autre clip
+        c0 = gr[0][2][2:]; autre = B if c0 == A else A
+        choix = [c0] + [(autre, c0)[i % 2] for i in range(len(gr) - 1)]
     else:
         alts = [[(A, B)[i % 2] for i in range(len(gr))], [(B, A)[i % 2] for i in range(len(gr))]]
         choix = max(alts, key=lambda al: sum(calc[(a, k)][1][c][1] for (a, b, k), c in zip(gr, al)))
     for (a, b, k), clip in zip(gr, choix):
         f0, out = calc[(a, k)]; path, r, _ = out[clip]
-        print(k, a, b, clip, 'corr', round(r, 2), 'images', path[0], '->', path[-1])
+        if abs(a - 1.68) < 1e-6 and clip == '5_chante':   # V8 « Glouglou, glouglou » : la seule vraie bouche en O (images 78-89, sans le clin d'œil de 90+), jouée lentement
+            path = np.round(np.linspace(78, 87, len(path))).astype(int); r = float('nan')
+        trajet(clip, f0, len(path)); print(k, a, b, clip, 'corr', round(r, 2), 'images', path[0], '->', path[-1], 'forme sur ou/o', round(trajet.rond, 2))
         for t, p in enumerate(path): res[f0 + t] = [clip, int(p)]
-json.dump(res, open(f'{W0}/ls/natif_v7.json', 'w'))
+json.dump(res, open(f'{W0}/ls/natif_v8.json', 'w'))

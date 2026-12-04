@@ -26,7 +26,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
 
 ## Chanson seule (validée en V5)
-- Carton titre (décor flou + titre jaune qui rebondit) jusqu'à la 1re parole.
+- Carton titre (décor flou + titre jaune) jusqu'à la 1re parole : **apparition en fondu + petit zoom doux, puis fondu enchaîné vers Louloup**. Plus de rebond (Ivan, 4 déc. : « à-coup bizarre »).
 - Louloup sur le décor (échelle 0,82 du cadre 640×368 → 1574×905, centré, remonté de 130 px).
 - Une coupe à chaque phrase chantée, en alternant `5_chante` (départ image 14) et `7_parle_ecoute` (départ 30) : chaque plan démarre bouche qui bouge.
 - **Changement de plan à chaque coupe** : large (1,0), moyen (×1,3 centré sur le corps), gros plan (×1,8 sur la tête, rare : ~3 fois). Jamais 2 fois le même cadrage de suite. Zoom lent +5 % pendant chaque plan.
@@ -136,3 +136,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-04 : Sous la mer J1 V4 : « la bouche au début est horrible », « trop de cuts avec les animaux, fais-en moins, tranquille, c'est une chanson pour enfants », « au tout début il crie trop » (Glouglou… ici Loulou). V5 : 3 animaux seulement dans les 20 premières secondes (dauphin, méduse, tortue, ≥ 1,4 s), Louloup avec sa vraie bouche (clips qui chantent, vitesse constante calée sur la voix), voix du « Glouglou » baissée de 4,5 dB (piste voix demucs, musique intacte).
 - 2026-12-04 : J1 V5 : « Mieux. Enlève le dauphin au tout début, il ne sert à rien, et améliore encore la synchro ». V6 : plus de dauphin (Louloup reste jusqu'au refrain, les bulles passent sur lui), vitesse du clip qui varie doucement pour suivre la voix (natif2.py).
 - 2026-12-04 : J1 V6 : « J'aime bien… continue à améliorer ». V7 : tous les refrains passent à la vraie bouche (natif2.py, alternance 5_chante / 7_parle_ecoute, plus aucune bouche collée dans la vidéo) + gros chiffres 5-4-3-2-1 sur « Tout le monde compte », comme le 3-2-1 du début.
+- 2026-12-04 : J1 V7 → Ivan : « bouche en rond sur glouglou », « le titre jaune fait un à-coup bizarre, je veux une transition normale », « améliore tout comme un monteur pro ». V8 : vraie bouche ronde de 5_chante (78-87) au ralenti en plan moyen sur « Glouglou, glouglou », titre en fondu + zoom doux puis fondu enchaîné vers Louloup, lente avancée de caméra sur les couplets.
