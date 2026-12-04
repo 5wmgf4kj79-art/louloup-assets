@@ -1,0 +1,48 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: P,Fredoka Light,78,&H00FFFFFF,&H00FFFFFF,&H006B3A1B,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,2,120,120,40,1
+Style: T,Fredoka Light,54,&H003FD2FF,&H003FD2FF,&H006B3A1B,&H00000000,-1,0,0,0,100,100,0,0,1,5,0,9,40,50,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.58,0:00:03.96,P,,0,0,0,,Glouglou, glouglou, ici Louloup !
+Dialogue: 0,0:00:03.98,0:00:07.26,P,,0,0,0,,Mets ton masque… 3, 2, 1… plongeon !
+Dialogue: 0,0:00:08.06,0:00:10.36,P,,0,0,0,,Nage, nage avec Louloup,
+Dialogue: 0,0:00:10.38,0:00:13.80,P,,0,0,0,,Le plongeur gentil et tout doux !
+Dialogue: 0,0:00:13.82,0:00:16.84,P,,0,0,0,,Les bulles dansent, la mer est belle,
+Dialogue: 0,0:00:16.86,0:00:19.64,P,,0,0,0,,Sous la mer, on nage avec les poissons arc-en-ciel !
+Dialogue: 0,0:00:19.66,0:00:23.82,P,,0,0,0,,Le poisson-clown est joyeux, il joue dans les coraux,
+Dialogue: 0,0:00:23.84,0:00:26.92,P,,0,0,0,,Blop blop blop, il fait des bulles dans l'eau !
+Dialogue: 0,0:00:26.94,0:00:30.14,P,,0,0,0,,La pieuvre est très habile, elle a huit grands bras,
+Dialogue: 0,0:00:30.16,0:00:33.00,P,,0,0,0,,Sploutch sploutch sploutch, elle jongle, regarde-la !
+Dialogue: 0,0:00:33.02,0:00:36.28,P,,0,0,0,,La baleine est géante, elle chante tout là-bas,
+Dialogue: 0,0:00:36.30,0:00:39.60,P,,0,0,0,,Sa chanson arrive jusqu'à toi !
+Dialogue: 0,0:00:39.62,0:00:42.92,P,,0,0,0,,Le crabe est rigolo, il marche de côté,
+Dialogue: 0,0:00:42.94,0:00:46.04,P,,0,0,0,,Clic clac clic, il pince pour jouer !
+Dialogue: 0,0:00:46.18,0:00:48.20,P,,0,0,0,,Nage, nage avec Louloup,
+Dialogue: 0,0:00:48.22,0:00:51.84,P,,0,0,0,,Le plongeur gentil et tout doux !
+Dialogue: 0,0:00:51.86,0:00:54.66,P,,0,0,0,,Les bulles dansent, la mer est belle,
+Dialogue: 0,0:00:54.68,0:00:57.64,P,,0,0,0,,Sous la mer, on nage avec les poissons arc-en-ciel !
+Dialogue: 0,0:00:57.66,0:01:01.60,P,,0,0,0,,La tortue est tranquille, elle nage doucement,
+Dialogue: 0,0:01:01.62,0:01:04.70,P,,0,0,0,,Flip flop flip, elle prend tout son temps !
+Dialogue: 0,0:01:04.72,0:01:08.18,P,,0,0,0,,La méduse est toute molle, elle danse en flottant,
+Dialogue: 0,0:01:08.20,0:01:10.82,P,,0,0,0,,Bloub bloub bloub, elle brille en dansant !
+Dialogue: 0,0:01:10.84,0:01:14.20,P,,0,0,0,,L'étoile de mer est câline, elle dort sur un rocher,
+Dialogue: 0,0:01:14.22,0:01:17.48,P,,0,0,0,,Elle fait une petite sieste d'été !
+Dialogue: 0,0:01:17.50,0:01:20.88,P,,0,0,0,,Le dauphin est joueur, il saute dans les vagues,
+Dialogue: 0,0:01:20.90,0:01:23.70,P,,0,0,0,,Hi hi hi, il rit et fait des blagues !
+Dialogue: 0,0:01:23.72,0:01:27.04,P,,0,0,0,,Tout le monde compte : 5, 4, 3, 2, 1 !
+Dialogue: 0,0:01:27.06,0:01:30.08,P,,0,0,0,,Tout le monde nage, comme un poisson !
+Dialogue: 0,0:01:30.10,0:01:32.88,P,,0,0,0,,Tout le monde fait des bulles, blop blop blop !
+Dialogue: 0,0:01:32.90,0:01:36.12,P,,0,0,0,,Et maintenant… on chante !
+Dialogue: 0,0:01:36.14,0:01:38.54,P,,0,0,0,,Nage, nage avec Louloup,
+Dialogue: 0,0:01:38.56,0:01:41.86,P,,0,0,0,,Le plongeur gentil et tout doux !
+Dialogue: 0,0:01:42.52,0:01:45.10,P,,0,0,0,,Maintenant, petit malin,
+Dialogue: 0,0:01:45.20,0:01:50.20,P,,0,0,0,,Réponds aux questions de Louloup, à la fin !
+Dialogue: 0,0:00:01.58,0:01:52.00,T,,0,0,0,,Sous la mer avec Louloup

@@ -15,6 +15,7 @@ Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506
 - centres à ≥ 470 px (scène 1600×900), cercles qui ne se touchent pas ;
 - couleur changée seulement si sa teinte est à > 50° du décor autour (jamais bleu sur bleu) ;
 - « retourné » seulement pour un personnage qui regarde d'un côté ; agrandi ×1,5 ; jamais « plus petit » ;
+- **la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans une vidéo** (`make_plan` refait le tirage) ;
 - les mondes et combinaisons tournent d'un jeu à l'autre, et `scenes_deja()` empêche de refaire une scène (même décor + mêmes personnages) des vidéos déjà faites.
 
 ## Faire une vidéo

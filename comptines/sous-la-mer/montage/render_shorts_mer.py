@@ -138,10 +138,10 @@ def ill(kind, n, w=420, h=380):
 QUIZ = [
     ('De quelle couleur est la pieuvre ?', [('couleur:#FFD23F', None), ('couleur:#9B59D0', None), ('couleur:#3CC85A', None)], 1, (7.42, 9.06), (9.06, 10.82), False, ('perso', '2_pieuvre')),
     ('Qui fait « Clic clac clic » ?', [('perso', '5_tortue'), ('perso', '6_meduse'), ('perso', '4_crabe')], 2, (10.82, 12.80), (12.80, 14.62), True, None),
-    ('Où est la baleine ?', [('perso', '3_baleine'), ('perso', '8_dauphin'), ('perso', '1_poisson_clown')], 0, (14.62, 15.80), (15.80, 17.60), False, None),
+    ('Où est la baleine ?', [('perso', '3_baleine'), ('perso', '6_meduse'), ('perso', '1_poisson_clown')], 0, (14.62, 15.80), (15.80, 17.60), False, None),
     ('Combien de poissons-clowns ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 2, (18.68, 20.34), (20.34, 24.20), False, ('groupe', '1_poisson_clown', 3, [20.34, 20.78, 21.40])),
     ('De quelle couleur est le crabe ?', [('couleur:#2F7FD8', None), ('couleur:#3CC85A', None), ('couleur:#E8413C', None)], 2, (24.20, 25.88), (25.88, 27.44), False, ('perso', '4_crabe')),
-    ('Qui fait « Hi hi hi » ?', [('perso', '7_etoile_de_mer'), ('perso', '8_dauphin'), ('perso', '3_baleine')], 1, (27.44, 29.22), (29.22, 31.18), True, None),
+    ('Qui fait « Hi hi hi » ?', [('perso', '7_etoile_de_mer'), ('perso', '8_dauphin'), ('perso', '2_pieuvre')], 1, (27.44, 29.22), (29.22, 31.18), True, None),
     ('Où est la tortue ?', [('perso', '2_pieuvre'), ('perso', '4_crabe'), ('perso', '5_tortue')], 2, (31.18, 32.28), (32.28, 33.74), False, None),
     ("Combien d'étoiles de mer ?", [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 1, (34.76, 36.36), (36.36, 39.56), False, ('groupe', '7_etoile_de_mer', 2, [36.36, 36.78])),
 ]
@@ -156,7 +156,7 @@ OMBRES = [
     ('7_etoile_de_mer', "L'étoile de mer !", ['1_poisson_clown', '7_etoile_de_mer', '5_tortue'], (69.24, 70.50), (70.50, 73.26)),
     ('5_tortue', 'La tortue !', ['3_baleine', '2_pieuvre', '5_tortue'], (73.26, 74.18), (74.18, 76.52)),
     ('6_meduse', 'La méduse !', ['6_meduse', '8_dauphin', '7_etoile_de_mer'], (76.52, 78.38), (78.38, 80.84)),
-    ('8_dauphin', 'Le dauphin !', ['3_baleine', '8_dauphin', '4_crabe'], (80.84, 83.06), (83.06, 85.18)),
+    ('8_dauphin', 'Le dauphin !', ['7_etoile_de_mer', '8_dauphin', '4_crabe'], (80.84, 83.06), (83.06, 85.18)),
 ]
 OMB_HOOK = [('7_parle_ecoute', 47.28, 50.42)]   # « C'est l'heure du jeu Qui se cache ! Regarde bien l'ombre » (accroche courte : sans « Coucou les amis » ni « et devine… »)
 OMB_FIN = [('5_chante', 89.50, 91.08)]                                      # « À très bientôt avec Loulou ! »
@@ -298,7 +298,7 @@ if __name__ == '__main__':
             t = min(e[1] - 0.05, e[0] + 1.0)
             cv2.imwrite(f'{CFG.WORK}/shorts/apercu_{kind}{k + 1}_{e[2]}_{e[3]}.jpg', fr(t))
         print(round(total, 1)); sys.exit()
-    out = f'{CFG.WORK}/livraison/J{[2, 4, 6, 7][k]}_Short_{kind}_{k + 1}_V2.mp4'; wav = f'{CFG.WORK}/_{kind}{k}.wav'
+    out = f'{CFG.WORK}/livraison/J{[2, 4, 6, 7][k]}_Short_{kind}_{k + 1}_V{2 if k == 0 and kind == "quiz" else 1}.mp4'; wav = f'{CFG.WORK}/_{kind}{k}.wav'
     audio_mix.mix(wav, total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',

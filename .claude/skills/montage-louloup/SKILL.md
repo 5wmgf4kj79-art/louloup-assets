@@ -80,9 +80,8 @@ Script : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre
 | Script | À changer |
 |---|---|
 | sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `mots_v2.json` + `paroles.txt` (fin = min(fin, début suivant − 0,02)), puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. « Louloup » avec p à l'écran. Retirer les mots que Suno n'a pas chantés. |
-| `render_quiz.py` (Chanson + quiz) | **À METTRE À JOUR avec les écrans validés des Shorts** : 3 choix en images, couleur = personnage au milieu + 3 ronds, combien = personnages au milieu + chiffres avec points et comptage animé. `SONG_END` ; `T2` ; `QS`. |
-| `render_quiz2.py` | temps de l'intro (2 morceaux), `QUIZTXT`, temps de la fin du quiz (2 morceaux). |
-| `render_ombres.py` | `ROUNDS` : 8 × (personnage, « Le nom ! », (voix question), (voix réponse)) dans l'ordre de la voix off ; temps intro/fin du jeu. |
+| Chanson + quiz (J3) | **référence sous la mer** : `chanson_j3.py` (images de la Chanson seule réutilisées jusqu'à la phrase du quiz, puis plans `N:`/`F:` + `natif_j3.py`), `quiz_j3.py` (écrans des Shorts en 16:9, Louloup en miroir en bas à gauche, compte 7 s, +4 dB sur le quiz), fondu 1 s + sous-titres par ffmpeg (`xfade`, `ass`). À changer : `QZ`, `INTRO`, `OUTRO`, `SONG_END`, `BED`, les plans de la phrase du quiz. |
+| Jeu « Qui se cache ? » (J5) | **référence sous la mer** : `jeu_j5.py` (rond de lumière + ombre + 3 choix + compte 5 s, fin avec les 8). Reprend `OMBRES` des Shorts ; changer `INTRO`, `OUTRO`. Son : `audio_mix.mix` puis loudnorm -16. |
 | `render_shorts_mer.py` (Shorts) | `QUIZ`, `QUIZ_HOOK`, `QUIZ_FIN`, `OMBRES`, `OMB_HOOK`, `OMB_FIN` (voir § Shorts). |
 | `audio_mix.py` | `LOULOUP_BED=<début>,<fin>` = 15 s de l'instrumental final (musique de fond, ≈ 0,22). |
 | `miniatures.py` | titres, personnages des cartes, couleurs (2 Shorts du même jour = couleurs différentes, poses de Louloup toutes différentes). |
@@ -91,7 +90,8 @@ Avant de rendre une vidéo entière, rends **6 images clés** et regarde-les.
 ## 6. Rendu (24 i/s, libx264 crf 19 veryfast)
 - **Mémoire (15 Go partagés)** : un processus de chanson charge 4 clips HD (≈ 3,2 Go) → **au plus 2 rendus en même temps** (4 = processus tués). Rendre en morceaux (`rendre_moitie.py out a b`, en images), puis `ffmpeg -f concat` + audio + `ass=`. Ne jamais mettre `| head` derrière une commande qui doit écrire un fichier (elle est coupée avant).
 - Chanson seule : morceaux 0-1468 / 1468-fin, concat + `audio_chanson_v5.wav` + `ass=chanson.ass`.
-- Chanson + quiz, jeu : 2 moitiés en parallèle, concat.
+- Chanson + quiz : `chanson_j3.py chanson.mp4` (crf 16) ; `quiz_j3.py video quizA.mp4 0 <milieu>` et `… quizB.mp4 <milieu>` en parallèle ; `quiz_j3.py audio j3.wav` ; concat des 2 moitiés puis `ffmpeg -i chanson.mp4 -i quiz.mp4 -i j3.wav -filter_complex "[0:v]settb=1/24,fps=24[a];[1:v]settb=1/24,fps=24[b];[a][b]xfade=transition=fade:duration=1:offset=<SONG_END>[x];[x]ass=quiz_j3.ass[v]"` (≈ 2 min).
+- Jeu : `jeu_j5.py audio`, 2 moitiés `jeu_j5.py video`, concat + son avec `loudnorm=I=-16`.
 - Shorts : un par un (`render_shorts_mer.py quiz|ombres k`, `apercu` en 3e argument pour les images clés).
 - Durées de référence : chanson 2 min 02 (sous la mer), quiz ≈ 4 min 35, jeu ≈ 2 min 12, Shorts 36-42 s.
 
