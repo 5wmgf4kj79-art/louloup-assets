@@ -27,7 +27,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
 
-## Chanson seule (validée en V5)
+## Chanson seule (validée en V5 ; méthode sous la mer V10 validée le 4 déc. = référence, voir skill montage-louloup)
 - Carton titre (décor flou + titre jaune) jusqu'à la 1re parole : **apparition en fondu + petit zoom doux, puis fondu enchaîné vers Louloup**. Plus de rebond (Ivan, 4 déc. : « à-coup bizarre »).
 - Louloup sur le décor (échelle 0,82 du cadre 640×368 → 1574×905, centré, remonté de 130 px).
 - Une coupe à chaque phrase chantée, en alternant `5_chante` (départ image 14) et `7_parle_ecoute` (départ 30) : chaque plan démarre bouche qui bouge.
@@ -141,3 +141,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-04 : J1 V7 → Ivan : « bouche en rond sur glouglou », « le titre jaune fait un à-coup bizarre, je veux une transition normale », « améliore tout comme un monteur pro ». V8 : vraie bouche ronde de 5_chante (78-87) au ralenti en plan moyen sur « Glouglou, glouglou », titre en fondu + zoom doux puis fondu enchaîné vers Louloup, lente avancée de caméra sur les couplets.
 - 2026-12-04 : J1 V8 → Ivan : « quand il dit Loulou, bouche en rond ; et sur plongeon, garde la bouche en rond tout le temps qu'il dit plongeon ». V9 : bouche ronde tenue sur chaque « Loulou » (5 fois) et sur « plongeon » ; la vague de bulles arrive juste après « plongeon » pour ne pas cacher la bouche.
 - 2026-12-04 : Conseil d'Ivan sur la V9 : pas besoin de montrer Louloup en train de chanter tout le temps ; là où la synchro galère, le faire danser / bouger / zoomer, même avec les animaux qui dansent (joyeux, festif). V10 : 2 plans de danse solo + 5 plans de fête (Louloup + 4 ou 8 animaux qui rebondissent en rythme).
+- 2026-12-04 : **J1 Chanson seule V10 VALIDÉE** (« J'adore… très très bien ») : on la garde, on améliorera au fil des semaines. Méthode V10 (vraie bouche là où elle marche + rond tenu sur ou/o + danse/fête avec les animaux ailleurs + titre en fondu) = la référence pour toutes les chansons.
