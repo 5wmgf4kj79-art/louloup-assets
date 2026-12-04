@@ -1,6 +1,6 @@
 """Vidéo longue « Le jeu des 3 différences » (1920x1080, 24 i/s).
 Usage :
-  python3 render_long.py plan   <dossier> <graine>          -> plan.json (jeux)
+  python3 render_long.py plan   <dossier> <graine> [monde:nb,...]  -> plan.json (jeux)
   python3 render_long.py video  <dossier> [nb_process] [nb_jeux_test]
 Règles Louloup (LECONS.md) : clips entiers joués vers l'avant (images 2->118), fondu de 3 images au raccord,
 vitesse 0,75x-1,7x, synchro labiale par clip (zone bouche 7_parle_ecoute 33->90), pouce levé au ding (3_reflechit 70)."""
@@ -21,16 +21,33 @@ CD = (960, 880); CHK = [(1500, 880), (1630, 880), (1760, 880)]
 
 # ---------------------------------------------------------------- plan
 ORDRE = [('sous-la-mer', 7), ('dans-la-jungle', 6), ('a-la-ferme', 6), ('espace', 6)]
-def make_plan(seed):
-    rng = random.Random(seed); games = []
-    for monde, k in ORDRE:
+# 3 types différents par jeu (jeux.py le garantit) ; on fait tourner les combinaisons pour varier d'un jeu à l'autre
+COMBOS = [['cache', 'couleur', 'grand'], ['ajout', 'retourne', 'couleur'], ['cache', 'grand', 'retourne'], ['ajout', 'couleur', 'grand'],
+          ['cache', 'retourne', 'couleur'], ['ajout', 'grand', 'retourne'], ['couleur', 'grand', 'retourne']]
+def scenes_deja(sauf=None):
+    """Scènes des vidéos déjà faites (plan_video_*.json) : on ne refait pas le même décor avec les mêmes personnages."""
+    import glob
+    out = set()
+    for f in glob.glob(R + 'comptines/3-differences/plan_video_*.json'):
+        if sauf and os.path.abspath(f) == os.path.abspath(sauf): continue
+        for g in json.load(open(f)):
+            out.add(jeux.cle_scene(g))
+    return out
+def make_plan(seed, ordre=ORDRE, sauf=None):
+    rng = random.Random(seed); games = []; deja = scenes_deja(sauf); c = rng.randrange(len(COMBOS))
+    for monde, k, *nf in ordre:
         decs = jeux.MONDES[monde]['decors']
         for j in range(k):
-            n = 4 if j < 2 else (5 if j < k - 2 else 5 + (monde in ('sous-la-mer', 'espace')))
+            n = nf[0] if nf else (4 if j < 2 else (5 if j < k - 2 else 5 + (monde in ('sous-la-mer', 'espace'))))
+            g = None
             for nn in (n, n - 1, n - 2):
-                try: g = jeux.make_game(monde, rng, n=nn, difficile=j >= k - 2, decor=decs[j % len(decs)]); break
-                except RuntimeError: print('repli', monde, nn)
-            games.append(g)
+                for types in (COMBOS[c % len(COMBOS)], None):
+                    try: g = jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja); break
+                    except RuntimeError: print('repli', monde, nn, types)
+                if g: break
+            c += 1; games.append(g); deja.add(jeux.cle_scene(g))
+            pb = jeux.controle(g)
+            print(len(games), monde, [d['kind'] + ':' + g['A'][d['idx']]['name'] for d in g['diffs']], pb or 'OK')
     return games
 
 # ---------------------------------------------------------------- timeline
@@ -279,7 +296,10 @@ def render_part(d, a, b, k):
 if __name__ == '__main__':
     cmd, d = sys.argv[1], sys.argv[2]; os.makedirs(d, exist_ok=True)
     if cmd == 'plan':
-        g = make_plan(int(sys.argv[3])); json.dump(g, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1); print(len(g), 'jeux')
+        # ordre facultatif : "sous-la-mer:1,dans-la-jungle:1,a-la-ferme:1,espace:1"
+        # (monde:nb[:nb_personnages], ex. "espace:1:5")
+        ordre = [(x.split(':')[0], *map(int, x.split(':')[1:])) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else ORDRE
+        g = make_plan(int(sys.argv[3]), ordre); json.dump(g, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1); print(len(g), 'jeux')
     elif cmd in ('video', 'part'):
         GAMES = json.load(open(d + '/plan.json'))
         if cmd == 'video' and len(sys.argv) > 4: GAMES = GAMES[:int(sys.argv[4])]; json.dump(GAMES, open(d + '/plan_test.json', 'w'))
