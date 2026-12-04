@@ -5,7 +5,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
-| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée (vraie bouche partout) ; V8 (bouche ronde glouglou, titre en fondu) ; V9 (bouche ronde tenue Loulou/plongeon) ; **V10 VALIDÉE le 4 déc.** (`J1_Chanson_seule_V10.mp4`) ; Shorts J2 : ombres 1 V1 + quiz 1 V2 (question autonome : sujet montré, réponses ronds de couleur / chiffres) envoyés le 4 déc. au soir, en attente d'avis (`comptines/sous-la-mer/montage/render_shorts_mer.py`) ; reste quiz, jeu, Shorts |
+| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | J1 Chanson seule : V1 refusée (zooms flous, lip-sync) ; V6 aimée ; V7 envoyée (vraie bouche partout) ; V8 (bouche ronde glouglou, titre en fondu) ; V9 (bouche ronde tenue Loulou/plongeon) ; **V10 VALIDÉE le 4 déc.** (`J1_Chanson_seule_V10.mp4`) ; Shorts J2 : ombres 1 V1 + quiz 1 V2 **VALIDÉS le 4 déc.** (`comptines/sous-la-mer/montage/render_shorts_mer.py`) ; reste les 6 autres Shorts, le quiz long, le jeu (`comptines/sous-la-mer/montage/render_shorts_mer.py`) ; reste quiz, jeu, Shorts |
 | noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
 | orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
@@ -24,7 +24,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Reçus le 2 déc. : 4 instrumentales (ferme, jungle, espace, sous la mer) + voix off générique ElevenLabs (à vérifier). Pas encore sur GitHub (dépôt bloqué par le système, à refaire).
 - Voix off vérifiée (25 phrases OK, transcription dans `comptines/3-differences/voix/`).
 - Maquette validée le 2 déc. Vidéo 1 montée le 2 déc. (20 min 18, 25 jeux : sous la mer 7, jungle 6, ferme 6, espace 6 ; plan `comptines/3-differences/plan_video_01.json`) ; refaite avec intro courte le 3 déc. et envoyée : Ivan la publie ven. 4 déc. (miniature + textes dans louloup-videos/3-differences/). Ensuite : miniature + texte YouTube, puis 2 vidéos chaque samedi.
-- Vidéo 2 : petite V1 de test (4 jeux, 3 min 26) faite le 4 déc. avec les nouvelles règles automatiques de `jeux.py` (plan `comptines/3-differences/plan_video_02_test.json`, vidéo `/home/user/work_mer/livraison/3_differences_video_02_test_V1.mp4`). **En attente de l'avis d'Ivan** avant la vidéo complète de 20 min.
+- Vidéo 2 : petite V1 de test (4 jeux, 3 min 26) faite le 4 déc. avec les nouvelles règles automatiques de `jeux.py` (plan `comptines/3-differences/plan_video_02_test.json`, vidéo `/home/user/work_mer/livraison/3_differences_video_02_test_V1.mp4`). **VALIDÉE par Ivan le 4 déc.** (« parfait ») : on peut faire la vidéo complète de 20 min avec les mêmes règles.
 - Livraison : les releases GitHub sont refusées dans les sessions cloud → envoyer la vidéo dans la conversation (+ copie compressée dans `louloup-videos/3-differences/`).
 
 ## Comptines terminées

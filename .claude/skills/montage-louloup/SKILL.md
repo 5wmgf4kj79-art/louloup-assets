@@ -89,3 +89,9 @@ Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans 
 - **Bouche au début = la VRAIE bouche des clips** `5_chante` / `7_parle_ecoute` (aucune greffe : sur une tête de 3/4 la greffe est « horrible »), clip joué vers l'avant à **vitesse constante par plan** (0,8-1,3×), départ et vitesse choisis pour que sa bouche suive la voix : `outils/lipsync/greffe/natif.py`.
 - **Voix trop forte** (« il crie trop » sur « Glouglou… ici Loulou ! ») : baisser seulement la voix avec la piste demucs (mix + (g−1)·voix, ici −4,5 dB) ; attention, la voix demucs est décalée de 1105 échantillons à 48 kHz (23 ms) par rapport au MP3 : mesurer le décalage par corrélation avant.
 - Toujours regarder les planches de bouche (`planche_v4.py`, mot chanté sous chaque image) avant le rendu complet.
+
+## Shorts (validés par Ivan le 4 déc. sur sous la mer : « parfait, nickel »)
+- Script de référence : `comptines/sous-la-mer/montage/render_shorts_mer.py` (copier, changer QUIZ / OMBRES / accroches / fin pour le thème). Variables : `LOULOUP_CLIPS_HD` (Louloup net, clips ×4), `LOULOUP_BED=<début>,<fin>` (fin instrumentale de la chanson en musique de fond).
+- **Un Short se suffit à lui-même : la réponse doit se VOIR à l'écran.** Couleur = le personnage en grand au milieu + 3 ronds de couleur ; Combien = les personnages au milieu + chiffres 1/2/3 avec points, un numéro jaune apparaît sur chaque personnage quand la voix compte ; « Où est… ? » / « Qui fait… ? » = 3 personnages. Refusé : 3 fois le même personnage en 3 couleurs (n'a de sens que si on a vu la chanson).
+- Ombres : ombre dans le rond de lumière + 3 choix ; accroche ≤ 5 s (couper « Coucou les amis » et la fin de phrase si besoin).
+- Louloup : image Kling entière la plus proche, jamais de fondu entre 2 images. Son normalisé −16 LUFS.
