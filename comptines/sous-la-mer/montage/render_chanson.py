@@ -25,7 +25,7 @@ HD = os.environ.get('LOULOUP_CLIPS_HD', CFG.WORK + '/clips_hd/')
 LS = (1968, 1131)                      # clips HD (x4 Real-ESRGAN) ramenés à la taille utile : net même en plan moyen
 def load_hd(path):
     return [cv2.resize(f, LS, interpolation=cv2.INTER_AREA) for f in load(path)]
-lou_src = {k: load_hd(HD + k + '.mp4') for k in ['4_applaudit_saute', '5_chante', '7_parle_ecoute']}
+lou_src = {k: load_hd(HD + k + '.mp4') for k in ['4_applaudit_saute', '5_chante', '6_danse_marche', '7_parle_ecoute']}
 class Piste:
     """plans chantés : images déjà préparées (bouche greffée, calée sur la voix), lues dans l'ordre"""
     def __init__(self, p):
@@ -143,15 +143,17 @@ FONDU_TITRE = (1.68, 1.96)          # fondu enchaîné titre -> Louloup
 # V5 (4 déc.) : début plus calme (3 animaux seulement) ; Louloup avec SA VRAIE BOUCHE (clips qui chantent / parlent),
 # le clip avance plus ou moins vite pour que sa bouche suive la voix (natif.py) : aucune bouche collée au début
 T = [(0, 1.68, 'titre'), (1.68, 2.64, 'N:5_chante'), (2.64, 4.08, 'N:?a'), (4.08, 8.16, 'N:?b'),   # V8 : bouche ronde (O) sur « Glouglou, glouglou », coupe sur « ici Louloup ! »
-     (8.16, 10.48, 'N:?c'), (10.48, 13.92, 'N:?d'),
+     (8.16, 10.48, 'N:?c'), (10.48, 13.92, 'D:6_danse_marche:0:1.0'),      # V10 : Louloup danse (zoom) là où la synchro était faible
      (13.92, 15.44, 'A:6_meduse'), (15.44, 16.96, 'A:5_tortue'),
-     (16.96, 19.76, 'N:?e'),
+     (16.96, 19.76, 'F:6_danse_marche:20:1.0:1_poisson_clown,6_meduse,5_tortue,4_crabe'),   # V10 : fête avec les poissons arc-en-ciel
      (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
-     (46.28, 48.32, 'N:?G'), (48.32, 51.96, 'N:?H'), (51.96, 54.78, 'N:?I'), (54.78, 57.76, 'N:?J'),
+     (46.28, 48.32, 'N:?G'), (48.32, 51.96, 'D:6_danse_marche:30:1.0'), (51.96, 54.78, 'N:?I'),
+     (54.78, 57.76, 'F:4_applaudit_saute:0:1.0:1_poisson_clown,2_pieuvre,3_baleine,4_crabe'),     # les 4 premiers amis dansent avec lui
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
-     (83.82, 87.16, 'N:?K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'N:?N'),
-     (96.24, 98.66, 'N:?L'), (98.66, CUT0, 'N:?M')]
-_NAT = CFG.WORK + '/ls/natif_v9.json'   # V9 : bouche ronde tenue sur « Loulou » / « plongeon » ([clip, image, miroir])
+     (83.82, 87.16, 'N:?K'), (87.16, 90.20, 'F:6_danse_marche:0:1.0:1_poisson_clown,2_pieuvre,3_baleine,4_crabe,5_tortue,6_meduse,7_etoile_de_mer,8_dauphin'),          # « Tout le monde nage… »
+     (90.20, 93.00, 'F:4_applaudit_saute:20:1.0:5_tortue,6_meduse,7_etoile_de_mer,8_dauphin,1_poisson_clown,2_pieuvre,3_baleine,4_crabe'), (93.00, 96.24, 'N:?N'),     # « Tout le monde fait des bulles… »
+     (96.24, 98.66, 'N:?L'), (98.66, CUT0, 'F:4_applaudit_saute:30:1.0:1_poisson_clown,2_pieuvre,3_baleine,4_crabe,5_tortue,6_meduse,7_etoile_de_mer,8_dauphin')]          # final en fête, Louloup saute de joie
+_NAT = CFG.WORK + '/ls/natif_v10.json'   # V9 : bouche ronde tenue sur « Loulou » / « plongeon » ([clip, image, miroir])
 NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
 # V7 : tous les refrains avec la vraie bouche ; 'N:?X' = clip choisi par natif2.py (alternance 5_chante / 7_parle_ecoute)
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
@@ -195,6 +197,54 @@ def lou_ref(t):
     return None
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
+# --- V10 (idée d'Ivan) : là où la synchro galère, Louloup DANSE (seul, avec zoom) ou FÊTE avec les animaux qui dansent en rythme
+BEATS = np.load(CFG.WORK + '/ls/beats.npy')            # temps de la chanson (librosa, 152 BPM)
+def rebond(t, ph=0.0):
+    """0 sur chaque temps, 1 au milieu : le personnage « atterrit » sur le temps"""
+    t = t + ph; k = np.searchsorted(BEATS, t) - 1
+    if k < 0 or k + 1 >= len(BEATS): return 0.0
+    u = (t - BEATS[k]) / (BEATS[k + 1] - BEATS[k]); return float(np.sin(np.pi * u))
+_pc = {}
+def perso_rgba(n, i, hgt):
+    k = (n, i, hgt)
+    if k not in _pc:
+        if len(_pc) > 400: _pc.clear()
+        f, a = keyer(chars[n][i]); x0, y0, x1, y1 = boite[n]; s_ = min(hgt / (y1 - y0), 1.25 * hgt / (x1 - x0))   # les larges (tortue, crabe) moins hauts
+        w, h = max(1, int((x1 - x0) * s_)), max(1, int((y1 - y0) * s_))
+        _pc[k] = (cv2.resize(f[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA).astype(np.float32),
+                  (cv2.resize(a[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255)[..., None])
+    return _pc[k]
+def poser(img, f, a, cx, by):
+    h, w = f.shape[:2]; x, y = int(cx - w / 2), int(by - h)
+    X0, Y0, X1, Y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
+    if X1 <= X0 or Y1 <= Y0: return
+    ff, aa = f[Y0 - y:Y1 - y, X0 - x:X1 - x], a[Y0 - y:Y1 - y, X0 - x:X1 - x]
+    img[Y0:Y1, X0:X1] = img[Y0:Y1, X0:X1] * (1 - aa) + ff * aa
+# places des danseurs autour de Louloup : (x centre, bas, hauteur) — rang du fond d'abord (plus petits, plus haut)
+PLACES = [(400, 690, 230), (1520, 690, 230), (185, 700, 220), (1735, 700, 220),
+          (540, 905, 300), (1380, 905, 300), (230, 950, 280), (1690, 950, 280)]
+def fete(t, lt, dur, clip, st, vit, amis):
+    p = min(len(lou_src[clip]) - 1, st + int(round(lt * 24 * vit)))
+    img = lou_frame_idx(clip, p, False).astype(np.float32)
+    pl = PLACES[4:] if len(amis) <= 4 else PLACES
+    ordre = sorted(range(len(amis)), key=lambda j: pl[j][1])
+    for j in ordre:
+        n = amis[j]; cx, by, hg = pl[j]; ph = 0.2 * (j % 2)                 # deux groupes un peu décalés
+        i = int((lt + 0.37 * j) * 16) % len(chars[n])
+        f, a = perso_rgba(n, i, hg)
+        sway = 10 * np.sin(np.pi * (t + 0.3 * j) / (2 * 0.395))              # se balance de gauche à droite sur 2 temps
+        poser(img, f, a, cx + sway, by - 26 * rebond(t, ph))
+    img = img.astype(np.uint8)
+    z = 1.10 - 0.10 * lisse(lt / dur)                                          # lent zoom arrière : on découvre la fête
+    w, h = int(W / z), int(H / z); x, y = (W - w) // 2, (H - h) // 2
+    return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LANCZOS4)
+def danse(t, lt, dur, clip, st, vit):
+    p = min(len(lou_src[clip]) - 1, st + int(round(lt * 24 * vit)))
+    img = lou_frame_idx(clip, p, False)
+    z = 1.0 + 0.12 * lisse(lt / dur)                                           # zoom avant doux vers Louloup qui danse (pieds toujours visibles)
+    w, h = int(W / z), int(H / z); x, y = (W - w) // 2, int((H - h) * 0.55)
+    return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LANCZOS4)
+
 def char_pop(n, lt, dur):
     """montage rapide : le personnage arrive avec un petit « punch » (léger zoom qui se pose) puis avance doucement"""
     img = char_frame(n, lt); z = 1 + 0.05 * (1 - ease(lt / 0.35)) + 0.03 * lt / dur   # entrée douce
@@ -253,6 +303,10 @@ def render0(t):
         if a <= t < b: break
     lt = t - a
     if k.startswith('A:'): return char_pop(k[2:], lt, b - a)
+    if k.startswith('F:'):
+        _, clip, st, vit, am = k.split(':'); return fete(t, lt, b - a, clip, int(st), float(vit), am.split(','))
+    if k.startswith('D:'):
+        _, clip, st, vit = k.split(':'); return danse(t, lt, b - a, clip, int(st), float(vit))
     if k.startswith('N:'):
         clip, p, *mi = NATIF[int(round(t * FPS))]; return cam(lou_frame_idx(clip, p, bool(mi and mi[0])), (a, b, k), lt)
     if k == 'titre':

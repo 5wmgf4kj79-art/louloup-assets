@@ -98,4 +98,4 @@ for gr in groupes:
         trajet(clip, f0, len(path)); zr = [t for t in range(len(path)) if en_zone(f0 + t)]
         print(k, a, b, clip, 'miroir' if mir else '', 'corr', round(r, 2), 'images', path[0], '->', path[-1], 'rond tenu', (sum(path[t] in ROND_OK[clip] for t in zr), len(zr)) if zr else '')
         for t, p in enumerate(path): res[f0 + t] = [clip, int(p), mir]
-json.dump(res, open(f'{W0}/ls/natif_v9.json', 'w'))
+json.dump(res, open(f'{W0}/ls/natif_v10.json', 'w'))
