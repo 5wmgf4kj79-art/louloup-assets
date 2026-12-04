@@ -73,6 +73,7 @@ Skill `miniatures-textes`, puis `controle-qualite`, puis `livraison`. Note dans 
 - Méthode : skill `lipsync-louloup`, section « Greffe sur Louloup en tenue », et `outils/lipsync/greffe/LISEZMOI.md`.
 - Cadrages : seulement large (1,0) et moyen (1,25). **Plus de gros plan ×1,8** (flou).
 - **Début de la vidéo (V5, 4 déc.)** : dynamique mais **calme** (chanson pour enfants). V4 refusée : « trop de cuts » (8 animaux en 20 s). Règle : au plus 3 animaux dans les 20 premières secondes, ≥ 1,4 s chacun, entrée douce (petit zoom qui se pose). Gros chiffres 3-2-1 calés sur la voix et vague de bulles sur « plongeon » : gardés.
+- **V6 aimée par Ivan (4 déc.)** ; V7 = la même méthode sur TOUS les refrains (plus de greffe). Comptes chantés (3-2-1, 5-4-3-2-1) = gros chiffres jaunes calés sur chaque mot.
 - **Bouche au début = la VRAIE bouche des clips** `5_chante` / `7_parle_ecoute` (aucune greffe : sur une tête de 3/4 la greffe est « horrible »), clip joué vers l'avant à **vitesse constante par plan** (0,8-1,3×), départ et vitesse choisis pour que sa bouche suive la voix : `outils/lipsync/greffe/natif.py`.
 - **Voix trop forte** (« il crie trop » sur « Glouglou… ici Loulou ! ») : baisser seulement la voix avec la piste demucs (mix + (g−1)·voix, ici −4,5 dB) ; attention, la voix demucs est décalée de 1105 échantillons à 48 kHz (23 ms) par rapport au MP3 : mesurer le décalage par corrélation avant.
 - Toujours regarder les planches de bouche (`planche_v4.py`, mot chanté sous chaque image) avant le rendu complet.

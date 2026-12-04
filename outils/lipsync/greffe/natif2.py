@@ -8,7 +8,7 @@ from lipsync_fluide import cibles_precises
 import render_chanson as RC
 W0 = '/home/user/work_mer'; FPS = 24; Q = 8
 L = {(l['clip'], l['i']): l for l in json.load(open(f'{W0}/ls/biblio.json'))}
-cible, _ = cibles_precises('/home/user/sep/955717e8/chanson/vocals.wav', f'{W0}/ls/mots_v2.json', 0.0, 21.0)
+cible, _ = cibles_precises('/home/user/sep/955717e8/chanson/vocals.wav', f'{W0}/ls/mots_v2.json', 0.0, RC.CUT0 + 1)
 g = np.exp(-0.5 * (np.arange(-6, 7) / 1.0) ** 2); g /= g.sum()
 cible = np.convolve(np.pad(cible, 6, mode='edge'), g, 'valid') * 1.2
 cible = np.append(cible[1:], cible[-1])          # une image d'avance
@@ -40,11 +40,28 @@ def trajet(clip, f0, n):
     qs = np.array(qs[::-1]); path = np.round(qs / Q).astype(int)
     return path, float(np.corrcoef(o[path], cc)[0, 1]), float(cost.min())
 res = {}
-for a, b, k in RC.T:
-    if not k.startswith('N:'): continue
-    f0, f1 = int(np.ceil(a * FPS - 1e-9)), int(np.ceil(b * FPS - 1e-9)); n = f1 - f0
-    out = {c: trajet(c, f0, n) for c in ('5_chante', '7_parle_ecoute')}
-    clip = k[2:]; path, r, _ = out[clip]
-    v = np.diff(path); print(k, a, b, 'corr', round(r, 2), '| autre clip', {c: round(x[1], 2) for c, x in out.items()}, 'images', path[0], '->', path[-1], 'pas', np.bincount(v, minlength=3)[:3])
-    for t, p in enumerate(path): res[f0 + t] = [clip, int(p)]
-json.dump(res, open(f'{W0}/ls/natif_v6.json', 'w'))
+plans = [(a, b, k) for a, b, k in RC.T if k.startswith('N:')]
+calc = {}
+for a, b, k in plans:
+    f0, f1 = int(np.ceil(a * FPS - 1e-9)), int(np.ceil(b * FPS - 1e-9))
+    calc[(a, k)] = (f0, {c: trajet(c, f0, f1 - f0) for c in ('5_chante', '7_parle_ecoute')})
+# clips imposés (début, validé V6) ; '?' : alternance 5_chante / 7_parle_ecoute, on garde le sens qui suit le mieux la voix
+groupes, cur = [], []
+for a, b, k in plans:
+    if k.startswith('N:?') and cur and abs(cur[-1][1] - a) < 1e-6: cur.append((a, b, k))
+    else:
+        if cur: groupes.append(cur)
+        cur = [(a, b, k)]
+groupes.append(cur)
+A, B = '5_chante', '7_parle_ecoute'
+for gr in groupes:
+    if not gr[0][2].startswith('N:?'):
+        choix = [k[2:] for _, _, k in gr]
+    else:
+        alts = [[(A, B)[i % 2] for i in range(len(gr))], [(B, A)[i % 2] for i in range(len(gr))]]
+        choix = max(alts, key=lambda al: sum(calc[(a, k)][1][c][1] for (a, b, k), c in zip(gr, al)))
+    for (a, b, k), clip in zip(gr, choix):
+        f0, out = calc[(a, k)]; path, r, _ = out[clip]
+        print(k, a, b, clip, 'corr', round(r, 2), 'images', path[0], '->', path[-1])
+        for t, p in enumerate(path): res[f0 + t] = [clip, int(p)]
+json.dump(res, open(f'{W0}/ls/natif_v7.json', 'w'))

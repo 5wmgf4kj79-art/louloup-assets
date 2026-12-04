@@ -144,12 +144,13 @@ T = [(0, 1.68, 'titre'), (1.68, 4.08, 'N:5_chante'), (4.08, 8.16, 'N:7_parle_eco
      (13.92, 15.44, 'A:6_meduse'), (15.44, 16.96, 'A:5_tortue'),
      (16.96, 19.76, 'N:5_chante'),
      (19.76, 27.04, 'C:1_poisson_clown'), (27.04, 33.12, 'C:2_pieuvre'), (33.12, 39.72, 'C:3_baleine'), (39.72, 46.28, 'C:4_crabe'),
-     (46.28, 48.32, 'S:G'), (48.32, 51.96, 'S:H'), (51.96, 54.78, 'S:I'), (54.78, 57.76, 'S:J'),
+     (46.28, 48.32, 'N:?G'), (48.32, 51.96, 'N:?H'), (51.96, 54.78, 'N:?I'), (54.78, 57.76, 'N:?J'),
      (57.76, 64.82, 'C:5_tortue'), (64.82, 70.94, 'C:6_meduse'), (70.94, 77.60, 'C:7_etoile_de_mer'), (77.60, 83.82, 'C:8_dauphin'),
-     (83.82, 87.16, 'S:K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'S:N'),
-     (96.24, 98.66, 'S:L'), (98.66, CUT0, 'S:M')]
-_NAT = CFG.WORK + '/ls/natif_v6.json'
+     (83.82, 87.16, 'N:?K'), (87.16, 90.20, 'C:1_poisson_clown'), (90.20, 93.00, 'C:6_meduse'), (93.00, 96.24, 'N:?N'),
+     (96.24, 98.66, 'N:?L'), (98.66, CUT0, 'N:?M')]
+_NAT = CFG.WORK + '/ls/natif_v7.json'
 NATIF = {int(k): tuple(v) for k, v in __import__('json').load(open(_NAT)).items()} if __import__('os').path.exists(_NAT) else {}
+# V7 : tous les refrains avec la vraie bouche ; 'N:?X' = clip choisi par natif2.py (alternance 5_chante / 7_parle_ecoute)
 COMPTE = [(5.20, '3'), (5.46, '2'), (5.90, '1')]     # « 3, 2, 1… » : gros chiffres
 BULLES = (6.32, 7.20)                                  # « plongeon ! » : vague de bulles sur Louloup
 import json as _j, os as _o
@@ -211,9 +212,11 @@ def poser_rgba(img, rgb, al, cx, cy, s):
     r = rgb[ya - y0:yb - y0, xa - x0:xb - x0]; a = al[ya - y0:yb - y0, xa - x0:xb - x0]
     img = img.astype(np.float32); img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - a) + r * a
     return img.astype(np.uint8)
-def compte(img, t):
-    for k, (tc, c) in enumerate(COMPTE):
-        tn = COMPTE[k + 1][0] if k + 1 < len(COMPTE) else BULLES[0]
+COMPTE2 = [(84.68, '5'), (85.14, '4'), (85.56, '3'), (85.98, '2'), (86.38, '1')]   # « Tout le monde compte : 5, 4, 3, 2, 1 ! »
+def compte(img, t, seq=None, fin=None):
+    seq = seq or COMPTE; fin = fin or BULLES[0]
+    for k, (tc, c) in enumerate(seq):
+        tn = seq[k + 1][0] if k + 1 < len(seq) else fin
         if tc <= t < tn:
             u = (t - tc) / 0.18; s = 1.0 + 0.5 * (1 - ease(u)) if u < 1 else 1.0
             rgb, al = chiffre(c); return poser_rgba(img, rgb, al, 1520, 450, s)
@@ -236,6 +239,7 @@ def bulles(img, t):
 def render(t):
     img = render0(t)
     if COMPTE[0][0] <= t < BULLES[0]: img = compte(img, t)
+    if COMPTE2[0][0] <= t < 87.16: img = compte(img, t, COMPTE2, 87.16)
     return bulles(img, t)
 
 def render0(t):
