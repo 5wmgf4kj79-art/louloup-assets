@@ -1,8 +1,11 @@
-import sys, json, numpy as np
+import sys, os, json, numpy as np
 sys.path.insert(0, '/home/user/louloup-assets/outils/differences')
 from gfx import *
 import jeux
-G = json.load(open('/home/user/louloup-assets/comptines/3-differences/plan_video_01.json'))
+# Usage : python3 miniature.py <n° du jeu dans le plan (0…)> [plan.json] [sortie.jpg]
+PLAN = sys.argv[2] if len(sys.argv) > 2 else '/home/user/louloup-assets/comptines/3-differences/plan_video_01.json'
+OUT = sys.argv[3] if len(sys.argv) > 3 else None
+G = json.load(open(PLAN))
 idx = int(sys.argv[1]); g = G[idx]
 sa, sb, circ = jeux.render_game(g)
 W, H = 1920, 1080
@@ -20,8 +23,9 @@ d.text((W // 2, 120), 'Trouve les 3 différences !', font=font(128), fill=JAUNE,
 d.rounded_rectangle((W - 420, H - 220, W - 60, H - 70), 50, fill=ROUGE, outline='white', width=8)
 d.text((W - 240, H - 145), '20 MIN', font=font(96), fill='white', anchor='mm')
 # texte bas
-d.text((W // 2 + 60, H - 140), '25 jeux !', font=font(110), fill='white', anchor='mm', stroke_width=12, stroke_fill=BLEU)
+d.text((W // 2 + 60, H - 140), f'{len(G)} jeux !', font=font(110), fill='white', anchor='mm', stroke_width=12, stroke_fill=BLEU)
 L = cut_green('/home/user/louloup-assets/comptines/sous-la-mer/depot/louloup.png')
 L = L.crop(L.getbbox()); s = 470 / L.height; L = L.resize((int(L.width * s), 470), Image.LANCZOS)
 im.alpha_composite(L, (60, H - 470 + 10))
-im.convert('RGB').save(f'/tmp/claude-0/mini/mini_{idx}.jpg', quality=92)
+if OUT is None: os.makedirs('/tmp/claude-0/mini', exist_ok=True); OUT = f'/tmp/claude-0/mini/mini_{idx}.jpg'
+im.convert('RGB').save(OUT, quality=92); print(OUT)

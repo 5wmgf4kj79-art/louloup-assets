@@ -15,7 +15,9 @@ Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506
 - centres à ≥ 470 px (scène 1600×900), cercles qui ne se touchent pas ;
 - couleur changée seulement si sa teinte est à > 50° du décor autour (jamais bleu sur bleu) ;
 - « retourné » seulement pour un personnage qui regarde d'un côté ; agrandi ×1,5 ; jamais « plus petit » ;
-- **la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans une vidéo** (`make_plan` refait le tirage) ;
+- **la même différence (type + personnage, ex. « couleur chat ») jamais 2 fois dans une vidéo** (`make_game(interdits=…)` l'exclut au tirage ; le plan affiche « répétitions dans la vidéo : 0 ») ;
+- dans chaque monde, les jeux vont du plus facile (moins de personnages) au plus dur (`progression()`) ;
+- la ferme n'a que 6 personnages : quand toutes les scènes à 5 sont déjà prises (vidéos précédentes), il ne reste que des jeux à 3-4 personnages. S'il reste une répétition, refaire seulement ce jeu avec `make_game(..., n=3, interdits=…, deja=…)` (fait le 4 déc. pour le jeu 16 de la vidéo 2). Il faudra la vache et le cheval (à demander à Ivan) pour les prochaines vidéos ;
 - les mondes et combinaisons tournent d'un jeu à l'autre, et `scenes_deja()` empêche de refaire une scène (même décor + mêmes personnages) des vidéos déjà faites.
 
 ## Faire une vidéo
@@ -27,6 +29,6 @@ python3 render_long.py video ../../comptines/3-differences 2 4    # TEST : 4 jeu
 python3 render_long.py video ../../comptines/3-differences 2      # vidéo complète (~20 min, ~22 jeux)
 ```
 - **Au plus 2 processus** (4 = manque de mémoire). Ne pas mettre `| head` derrière.
-- Contrôle : planche de chaque jeu (les 2 images + l'écran réponse) → chaque cercle est sur une vraie différence, visible pour un enfant de 4 ans. Puis skill `controle-qualite`.
-- Livraison : compressée < 95 Mo dans `louloup-videos/3-differences/`, envoyée à Ivan (skill `livraison`). Miniature : `miniature.py`.
+- Contrôle : planche de chaque jeu (`python3 planche.py <plan.json> <sortie.jpg>` : image A | image B avec les cercles ; découper le plan par 5 jeux pour que l'image reste lisible) → chaque cercle est sur une vraie différence, visible pour un enfant de 4 ans. Le tirage affiche « répétitions dans la vidéo : 0 » (sinon refaire avec une autre graine). Puis skill `controle-qualite`.
+- Livraison : compressée < 95 Mo dans `louloup-videos/3-differences/`, envoyée à Ivan (skill `livraison`). Miniature : `python3 miniature.py <n° du jeu> <plan.json> <sortie.jpg>` (choisir un jeu d'un autre monde que la miniature de la vidéo précédente, avec un changement de couleur bien visible).
 - Musique : instrumentales des comptines (~20 %). Voix off générique réutilisée chaque semaine (ne pas en redemander).

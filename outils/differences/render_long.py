@@ -65,7 +65,16 @@ def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
             pb = jeux.controle(g)
             print(len(games), monde, [d['kind'] + ':' + g['A'][d['idx']]['name'] for d in g['diffs']], pb or 'OK', f'(répétitions {rep})' if rep else '', flush=True)
     print('répétitions dans la vidéo :', sum(v - 1 for v in vus.values() if v > 1))
-    return games
+    return progression(games)
+
+def progression(games):
+    """Dans chaque monde (bloc de jeux consécutifs), du plus facile (moins de personnages) au plus dur : les replis
+    (n-1, n-2) imposés par les scènes déjà faites et les différences interdites cassaient l'ordre prévu."""
+    import itertools
+    out = []
+    for _, bloc in itertools.groupby(games, key=lambda g: g['monde']):
+        out += sorted(bloc, key=lambda g: len(g['A']))
+    return out
 
 # ---------------------------------------------------------------- timeline
 def clamp(v, a, b): return max(a, min(b, v))
