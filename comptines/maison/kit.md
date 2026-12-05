@@ -1,6 +1,6 @@
 # Kit — La maison qui fait du bruit avec Louloup 🏠
 
-Production : samedi 9 janvier. Publication : du jeudi 14 au mercredi 20 janvier.
+Production : samedi 16 janvier. Publication : du jeudi 21 au mercredi 27 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en pyjama, le(s) décor(s), les 8 personnages.
@@ -110,42 +110,42 @@ A cozy house at night lit by a small night light, soft blue shadows, mysterious 
 
 Personnage 1 → `1_reveil.png`
 ```
-A cute red alarm clock with two bells and a hurried face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute red alarm clock with two bells and a hurried face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 2 → `2_aspirateur.png`
 ```
-A cute blue vacuum cleaner with a hungry happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute blue vacuum cleaner with a hungry happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 3 → `3_bouilloire.png`
 ```
-A cute white kettle with a little puff of steam and a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute white kettle with a little puff of steam and a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 4 → `4_robinet.png`
 ```
-A cute silver tap with a water drop and a chatty face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute silver tap with a water drop and a chatty face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 5 → `5_machine_a_laver.png`
 ```
-A cute white washing machine with a round window full of bubbles and a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute white washing machine with a round window full of bubbles and a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 6 → `6_porte.png`
 ```
-A cute wooden door with a round knob and a grumpy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute wooden door with a round knob and a grumpy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 7 → `7_telephone.png`
 ```
-A cute red retro telephone with an impatient face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute red retro telephone with an impatient face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 8 → `8_lit.png`
 ```
-A cute cozy bed with a fluffy pillow, a blue blanket and a sleepy smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute cozy bed with a fluffy pillow, a blue blanket and a sleepy smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 ---

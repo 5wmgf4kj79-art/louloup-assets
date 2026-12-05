@@ -1,6 +1,6 @@
 # Kit — Quel temps fait-il ? avec Louloup 🌦️
 
-Production : samedi 26 décembre. Publication : du jeudi 31 décembre au mercredi 6 janvier.
+Production : samedi 2 janvier. Publication : du jeudi 7 au mercredi 13 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en météorologue, le(s) décor(s), les 8 personnages.
@@ -110,42 +110,42 @@ A cloudy evening sky over a calm hill, soft grey-blue light, mysterious mood, em
 
 Personnage 1 → `1_soleil.png`
 ```
-A cute bright yellow sun with round rays and a big smile, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute bright yellow sun with round rays and a big smile, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 2 → `2_nuage.png`
 ```
-A cute fluffy white-grey cloud with a grumpy pouting face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute fluffy white-grey cloud with a grumpy pouting face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 3 → `3_pluie.png`
 ```
-A cute blue raindrop with a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute blue raindrop with a happy face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 4 → `4_eclair.png`
 ```
-A cute bright yellow lightning bolt with a cheeky smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute bright yellow lightning bolt with a cheeky smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 5 → `5_tonnerre.png`
 ```
-A cute dark grey storm cloud holding a small drum, with a loud open-mouth smile, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute dark grey storm cloud holding a small drum, with a loud open-mouth smile, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 6 → `6_vent.png`
 ```
-A cute light blue swirl of wind with puffed cheeks blowing, with a playful face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute light blue swirl of wind with puffed cheeks blowing, with a playful face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 7 → `7_flocon.png`
 ```
-A cute white and light blue snowflake with a sweet smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute white and light blue snowflake with a sweet smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 8 → `8_arc_en_ciel.png` (fond magenta, car il est vert)
 ```
-A cute rainbow with two little clouds at its ends and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute rainbow with two little clouds at its ends and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 ---

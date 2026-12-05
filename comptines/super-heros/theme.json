@@ -1,0 +1,119 @@
+{
+ "theme": "super-heros",
+ "titre": "Les super-héros avec Louloup",
+ "dossier_pc": "Louloup super-héros",
+ "personnages": [
+  "1_guepard",
+  "2_lion",
+  "3_elephant",
+  "4_aigle",
+  "5_kangourou",
+  "6_chat",
+  "7_chien",
+  "8_souris"
+ ],
+ "suivant": "l'atelier du Père Noël",
+ "tenue_en": "a cute superhero costume: royal blue suit, orange cape, a yellow star emblem on the chest, yellow belt, orange boots, and black glasses",
+ "actions": {
+  "1_guepard": "The cheetah superhero runs in place very fast, its little cape flapping behind it, it smiles and blinks.",
+  "2_lion": "The brave lion superhero stands proudly, puffs out its chest and shakes its mane, its cape waves, it smiles and blinks.",
+  "3_elephant": "The strong elephant superhero lifts its arms like a champion, swings its trunk, its cape waves, it smiles and blinks.",
+  "4_aigle": "The eagle superhero flaps its wings gently and hovers in place, its cape waves, it smiles and blinks.",
+  "5_kangourou": "The kangaroo superhero bounces happily up and down, its cape flapping, it smiles and blinks.",
+  "6_chat": "The agile cat superhero stretches and wiggles its tail playfully, its cape waves, it smiles and blinks.",
+  "7_chien": "The loyal dog superhero wags its tail happily and sniffs the air, its cape waves, it smiles and blinks.",
+  "8_souris": "The tiny mouse superhero twitches its nose and whiskers and wiggles its ears, its cape waves, it smiles and blinks."
+ },
+ "quiz": [
+  [
+   "Comment est le guépard ?",
+   [
+    "rapide",
+    "minuscule"
+   ],
+   "mot",
+   "1_guepard",
+   0
+  ],
+  [
+   "Qui fait « Roaaar » ?",
+   [
+    "5_kangourou",
+    "2_lion"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Que fait l'éléphant ?",
+   [
+    "il soulève un camion",
+    "il vole"
+   ],
+   "mot",
+   "3_elephant",
+   0
+  ],
+  [
+   "Qui fait « Kiii kiii » ?",
+   [
+    "7_chien",
+    "4_aigle"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Comment est le chat ?",
+   [
+    "fidèle",
+    "agile"
+   ],
+   "mot",
+   "6_chat",
+   1
+  ],
+  [
+   "Que fait le kangourou ?",
+   [
+    "il saute",
+    "il nage"
+   ],
+   "mot",
+   "5_kangourou",
+   0
+  ],
+  [
+   "Comment est la souris ?",
+   [
+    "géante",
+    "minuscule"
+   ],
+   "mot",
+   "8_souris",
+   1
+  ],
+  [
+   "Qui fait « Ouaf ouaf » ?",
+   [
+    "7_chien",
+    "6_chat"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "ombres_ordre": [
+  "6_chat",
+  "4_aigle",
+  "1_guepard",
+  "8_souris",
+  "2_lion",
+  "7_chien",
+  "3_elephant",
+  "5_kangourou"
+ ]
+}

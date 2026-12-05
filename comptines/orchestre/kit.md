@@ -1,6 +1,6 @@
 # Kit — L'orchestre de Louloup 🥁
 
-Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre.
+Production : samedi 26 décembre. Publication : du jeudi 31 décembre au mercredi 6 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en chef d'orchestre, le(s) décor(s), les 8 personnages.
@@ -110,42 +110,42 @@ A concert stage in the dark with a single soft spotlight and closed red curtains
 
 Personnage 1 → `1_tambour.png`
 ```
-A cute red and gold drum with two drumsticks and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute red and gold drum with two drumsticks and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 2 → `2_trompette.png`
 ```
-A cute shiny golden trumpet with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute shiny golden trumpet with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 3 → `3_triangle.png`
 ```
-A cute little silver musical triangle with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute little silver musical triangle with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 4 → `4_violon.png`
 ```
-A cute brown violin with its bow and a gentle smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute brown violin with its bow and a gentle smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 5 → `5_maracas.png`
 ```
-Two cute colorful maracas with smiling faces, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. Two cute colorful maracas with smiling faces, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 6 → `6_piano.png`
 ```
-A cute small black and white piano with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute small black and white piano with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 7 → `7_xylophone.png` (fond magenta, car il est vert)
 ```
-A cute rainbow-colored xylophone with two mallets and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute rainbow-colored xylophone with two mallets and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 8 → `8_guitare.png`
 ```
-A cute orange acoustic guitar with cool sunglasses and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute orange acoustic guitar with cool sunglasses and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 ---

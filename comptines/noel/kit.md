@@ -1,6 +1,6 @@
 # Kit — L'atelier du Père Noël avec Louloup 🎄
 
-Production : samedi 12 décembre. Publication : du jeudi 17 au mercredi 23 décembre.
+Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
 1. **Images** (avec l'image de référence de Louloup) : Louloup en lutin, le(s) décor(s), les 8 personnages.
@@ -110,42 +110,42 @@ Santa's workshop at night, soft dark blue light, snow falling outside the window
 
 Personnage 1 → `1_renne.png`
 ```
-A cute brown reindeer with antlers and a little red nose, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute brown reindeer with antlers and a little red nose, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 2 → `2_bonhomme_de_neige.png`
 ```
-A cute round snowman with a carrot nose, a red scarf and a little black hat, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute round snowman with a carrot nose, a red scarf and a little black hat, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 3 → `3_cadeau.png`
 ```
-A cute wrapped Christmas present box with a big red bow and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute wrapped Christmas present box with a big red bow and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 4 → `4_sapin.png` (fond magenta, car il est vert)
 ```
-A cute decorated Christmas tree with colorful baubles, garlands and a golden star on top, with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute decorated Christmas tree with colorful baubles, garlands and a golden star on top, with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 5 → `5_lutin.png`
 ```
-A cute little Christmas elf child in a red and white outfit, holding a small wooden toy hammer, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute little Christmas elf child in a red and white outfit, holding a small wooden toy hammer, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 6 → `6_grelot.png`
 ```
-A cute golden jingle bell with a red ribbon and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute golden jingle bell with a red ribbon and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 7 → `7_pain_d_epices.png`
 ```
-A cute gingerbread man cookie with white icing and buttons, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute gingerbread man cookie with white icing and buttons, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Personnage 8 → `8_boule_de_noel.png`
 ```
-A cute shiny red Christmas bauble ornament with a golden cap and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute shiny red Christmas bauble ornament with a golden cap and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 ---

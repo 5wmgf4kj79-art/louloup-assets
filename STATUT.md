@@ -6,16 +6,18 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
 | sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
-| noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
-| orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
-| meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
-| cuisine | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
-| maison | sam. 9 janv. | 14 → 20 janv. | prêt | en attente | — | — |
+| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | en attente | — | — |
+| noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
+| orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
+| meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
+| cuisine | sam. 9 janv. | 14 → 20 janv. | prêt | en attente | — | — |
+| maison | sam. 16 janv. | 21 → 27 janv. | prêt | en attente | — | — |
 
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
 ## Questions pour Ivan
-- aucune
+- Sous la mer (J3, Chanson + quiz) : la voix off annonce « La semaine prochaine, on prépare Noël », mais la semaine suivante c'est les super-héros. Couper cette phrase au montage ou laisser ?
+- Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Comptines terminées
 - Sous la mer : livrée le 5 déc. 2026 (publication du jeu. 10 au mer. 16 déc.). Vidéos dans le dépôt privé `louloup-videos/sous-la-mer/` (pas de release : création refusée pour cette session). Fichiers d'Ivan laissés dans `depot/` (pas supprimés). Scripts de la semaine : `comptines/sous-la-mer/scripts/`.
