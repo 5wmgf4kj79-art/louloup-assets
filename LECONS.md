@@ -72,9 +72,18 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Intro **très courte** (~5 s, une seule phrase) : l'intro de 20 s a été refusée (« beaucoup trop longue »).
 - Script : `outils/differences/`.
 
-## Ordre de publication (fixe, toutes les semaines)
-J1 Chanson seule · J2 Short quiz 1 + Short ombres 1 · J3 Chanson + quiz · J4 Shorts 2 · J5 Jeu « Qui se cache ? » · J6 Shorts 3 · J7 Shorts 4. Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
-Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz_1.mp4`, `J2_Short_ombres_1.mp4`… et miniatures `J1_Chanson_seule.jpg`, etc.
+## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 5 déc.)
+| Jour | Publications |
+|---|---|
+| J1 jeudi | Chanson seule + 3 différences (longue) |
+| J2 vendredi | Short quiz 1 + Short ombres 1 |
+| J3 samedi | Chanson + quiz + 3 différences (longue) |
+| J4 dimanche | Short quiz 2 + Short ombres 2 |
+| J5 lundi | Jeu « Qui se cache ? » + **2 Shorts « 3 différences »** (verticaux, jeux repris des vidéos longues, `outils/differences/render_short.py`) |
+| J6 mardi | Short quiz 3 + Short ombres 3 |
+| J7 mercredi | Short quiz 4 + Short ombres 4 |
+Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
+**Fichiers livrés numérotés dans l'ordre de publication** (Ivan, 5 déc. : « je veux tout dans l'ordre » ; le tri alphabétique mettait « ombres » avant « quiz ») : `01_J1_Chanson_seule.mp4`, `02_J1_3_differences.mp4`, `03_J2_Short_quiz_1.mp4`, `04_J2_Short_ombres_1.mp4`, `05_J3_Chanson_quiz.mp4`, `06_J3_3_differences.mp4`, `07_J4_Short_quiz_2.mp4`, `08_J4_Short_ombres_2.mp4`, `09_J5_Jeu_Qui_se_cache.mp4`, `10_J5_Short_differences_1.mp4`, `11_J5_Short_differences_2.mp4`, `12_J6_Short_quiz_3.mp4`, `13_J6_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` ; miniature = même nom en `.jpg` ; `TEXTES_YOUTUBE` dans le même ordre, chaque section titrée avec le nom du fichier. Un seul ZIP pour la semaine.
 **3 différences (règle d'Ivan, 5 déc.) : les 2 vidéos de la semaine sortent le jour de la Chanson seule (J1) et le jour de la Chanson + quiz (J3).** Livrées dans le dossier de la semaine sous les noms `J1_3_differences.mp4` / `J3_3_differences.mp4` (+ `.jpg`), avec leurs textes à leur jour dans `TEXTES_YOUTUBE.md`.
 Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (vidéo 1 : ven. 4 déc. 11 h). Heure des vidéos longues pas encore fixée (proposé : 17 h, sortie d'école).
 
@@ -162,3 +171,4 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-04 (soir) : 3 différences vidéos 2 et 3 livrées le même soir (20 min, 25 jeux, 0 répétition chacune). Compression : avec le son à 192k la vidéo faisait 97 Mo → son à 128k (88 Mo, image identique).
 - 2026-12-05 : Ivan publie depuis son PC : liens GitHub = « trop long ». Il veut un dossier `Chante avec Louloup/Louloup sous la mer` sur son bureau ; son dossier n'est pas accessible depuis le cloud → un seul ZIP à extraire (216 Mo, envoyé dans la conversation sans souci).
 - 2026-12-05 : règle d'Ivan : les 3 différences sortent le jour de la Chanson seule et le jour de la Chanson + quiz (Sous la mer : vidéo 2 jeudi 10, vidéo 3 samedi 12) ; ajoutées au dossier de la semaine (`J1_3_differences`, `J3_3_differences`) + 2e ZIP envoyé.
+- 2026-12-05 : Ivan : fichiers à numéroter dans l'ordre de publication (les Shorts ombres passaient avant les Shorts quiz dans le dossier) ; **2 Shorts « 3 différences » en plus le lundi (jour du « Qui se cache ? », seul jour à 1 publication)** → 15 publications par semaine ; « fais comme tu le sens, ils peuvent être plus longs, prends des exemples sur les vidéos longues ». Maquette verticale envoyée (2 jeux des vidéos longues par Short, ~1 min 40, bleu / violet), en attente de son avis.
