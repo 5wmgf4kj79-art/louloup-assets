@@ -33,4 +33,4 @@ def planche(logos, noms, out, W=1200):
     for r in rows: im.paste(r.convert('RGB'), (0, y)); y += r.height + 14
     im.save(out, quality=90)
 if __name__ == '__main__':
-    planche(sys.argv[2:5], ['Appli', 'Autocollant', 'Coucou'], sys.argv[1])
+    n = len(sys.argv) - 2; planche(sys.argv[2:], ['Appli', 'Autocollant', 'Coucou'][:n] if n == 3 else ['Appli', 'Autocollant'][:n], sys.argv[1])

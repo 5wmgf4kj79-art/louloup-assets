@@ -31,7 +31,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 
 ## Comptines terminées
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
-- Chaîne : 1res propositions (5 déc.) refusées (« ringard »). **En cours : le logo (image de chaîne), ultra moderne et reconnaissable** ; ensuite les bannières (Louloup dans ses différentes tenues). Jamais le Louloup au micro.
+- Chaîne : logo en cours. Ivan hésite entre 1 (dégradé violet-bleu) et 2 (autocollant jaune), refaits avec la **vraie tête** de Louloup (`comptines/chaine/logos/planche_vrai.jpg`, `outils/chaine/logo_vrai.py`) → **attente de son choix**. Ensuite : bannières (Louloup dans ses différentes tenues). Jamais le Louloup au micro / costume du professeur.
 - Test robot Kaggle : `comptines/test-robot` — échoué le 1er déc. (Hugging Face 429 « trop de requêtes » au téléchargement des modèles, lancé en même temps que Sous la mer). Pas relancé : la vraie demande Sous la mer a validé tout le robot. À supprimer lors d'une prochaine séance si Ivan est d'accord. Leçon : ne pas lancer 2 demandes Kaggle en même temps (limite Hugging Face sans jeton).
 
 ## Shorts espace refaits (livrés le 3 déc., 2 h)
