@@ -5,7 +5,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
-| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | en cours (5 déc.) : transcriptions + détourages faits, scripts adaptés (`montage.md`), J1 Chanson seule rendue, quiz en cours, miniatures faites |
+| sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
 | noel | sam. 12 déc. | 17 → 23 déc. | prêt | en attente | — | — |
 | orchestre | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | meteo | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
@@ -18,5 +18,6 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - aucune
 
 ## Comptines terminées
+- Sous la mer : livrée le 5 déc. 2026 (publication du jeu. 10 au mer. 16 déc.). Vidéos dans le dépôt privé `louloup-videos/sous-la-mer/` (pas de release : création refusée pour cette session). Fichiers d'Ivan laissés dans `depot/` (pas supprimés). Scripts de la semaine : `comptines/sous-la-mer/scripts/`.
 - Dans l'espace : livrée le 1er déc. 2026 (publication du 3 au 9 déc.). Référence complète dans `comptines/espace/`.
 - Test robot Kaggle : `comptines/test-robot` — échoué le 1er déc. (Hugging Face 429 « trop de requêtes » au téléchargement des modèles, lancé en même temps que Sous la mer). Pas relancé : la vraie demande Sous la mer a validé tout le robot. À supprimer lors d'une prochaine séance si Ivan est d'accord. Leçon : ne pas lancer 2 demandes Kaggle en même temps (limite Hugging Face sans jeton).

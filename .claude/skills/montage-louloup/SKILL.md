@@ -27,6 +27,8 @@ Récupérer les animations : `gh`/`curl` sur la release `res-<theme>_anim-…` d
 Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond vert** (magenta si le personnage est vert). Donc :
 - Couplets de la chanson : incruster l'animation du personnage (chroma vert ou magenta, même méthode que Louloup) **sur le décor de la chanson** (légèrement flouté), personnage centré et grand — au lieu de l'animation plein écran de l'espace. Faire une maquette d'une image et l'envoyer à Ivan la première fois.
 - Cartes du quiz, ombres, miniatures : détourage par chroma (propre), plus besoin de rembg.
+- **Fait et validé en maquette pour Sous la mer (5 déc.)** : `outils/montage/chroma.py` (détourage doux vert/magenta, `python chroma.py entree.png cut/<n>.png`) et `outils/montage/chars.py` (personnage animé incrusté, centré, décor flouté, zoom lent). Scripts complets adaptés de la semaine : `comptines/sous-la-mer/scripts/` (+ `env.sh`) = **la nouvelle référence** (fond vert, un décor par vidéo via `LOULOUP_DECOR` / `LOULOUP_DECOR_FOND`, musique de fond via `LOULOUP_BED0/1`).
+- Phrase du quiz retirée : choisir CUT1 − CUT0 = un nombre entier de mesures (tempo par autocorrélation) pour garder le rythme. Fin instrumentale longue : défilé + applaudit (clip joué une fois) puis fondu de la musique.
 
 ## 2. Comprendre l'audio (le plus important pour la synchro)
 - `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json`.

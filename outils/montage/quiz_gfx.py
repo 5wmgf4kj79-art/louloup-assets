@@ -1,14 +1,17 @@
 import config as CFG
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-F='/root/.fonts/Fredoka-Bold.ttf'
-BG=Image.open(CFG.DECOR).convert('RGB').filter(ImageFilter.GaussianBlur(6))
+F=CFG.FONT
+BG=Image.open(CFG.DECOR_FOND).convert('RGB').filter(ImageFilter.GaussianBlur(6))
 BG=Image.blend(BG,Image.new('RGB',BG.size,(10,20,60)),0.25).convert('RGBA')
 _fc={}
+_CARD_BG=Image.open(CFG.DECOR).convert('RGB').filter(ImageFilter.GaussianBlur(4))
 def frame(n):
+    """Image 16:9 d'un personnage pour les cartes : personnage détouré (fond vert) posé sur le décor de la chanson."""
     if n not in _fc:
-        cap=cv2.VideoCapture(f'{CFG.ANIM}/{n}.mp4'); ok,f=cap.read()
-        _fc[n]=Image.fromarray(cv2.cvtColor(f,cv2.COLOR_BGR2RGB))
+        cut=Image.open(f'{CFG.CUT}/{n}.png').convert('RGBA'); bg=_CARD_BG.resize((960,540),Image.LANCZOS).convert('RGBA')
+        s=min(960*0.78/cut.width,540*0.88/cut.height); c=cut.resize((int(cut.width*s),int(cut.height*s)),Image.LANCZOS)
+        bg.alpha_composite(c,((960-c.width)//2,(540-c.height)//2+10)); _fc[n]=bg.convert('RGB')
     return _fc[n]
 def font(s): return ImageFont.truetype(F,s)
 def txt(d,xy,s,size,fill='#FFD23F',anchor='mm',sw=8):
@@ -16,8 +19,14 @@ def txt(d,xy,s,size,fill='#FFD23F',anchor='mm',sw=8):
 def card_img(n,w=600,h=338):
     img=frame(n).resize((w,h),Image.LANCZOS); m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),36,fill=255)
     out=Image.new('RGBA',(w+24,h+24),(0,0,0,0)); ImageDraw.Draw(out).rounded_rectangle((0,0,w+23,h+23),46,fill='white'); out.paste(img,(12,12),m); return out
-def card_word(s,w=560,h=190):
-    out=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(out); d.rounded_rectangle((0,0,w-1,h-1),46,fill='white'); txt(d,(w//2,h//2),s,78,fill='#1B3A6B',sw=0); return out
+def card_word(s,w=560,h=190,size=78):
+    out=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(out); d.rounded_rectangle((0,0,w-1,h-1),46,fill='white')
+    if font(size).getlength(s)<=w-60: txt(d,(w//2,h//2),s,size,fill='#1B3A6B',sw=0); return out
+    # texte long : 2 lignes (ex. « elle marche / de côté »)
+    ws=s.split(); best=min(range(1,len(ws)),key=lambda k:max(font(size).getlength(' '.join(ws[:k])),font(size).getlength(' '.join(ws[k:]))))
+    l1,l2=' '.join(ws[:best]),' '.join(ws[best:]); sz=size-12
+    while sz>40 and max(font(sz).getlength(l1),font(sz).getlength(l2))>w-60: sz-=2
+    txt(d,(w//2,h//2-sz*0.55),l1,sz,fill='#1B3A6B',sw=0); txt(d,(w//2,h//2+sz*0.55),l2,sz,fill='#1B3A6B',sw=0); return out
 def mark(cd,state):
     if state=='ok':
         g=Image.new('RGBA',cd.size,(0,0,0,0)); d=ImageDraw.Draw(g); d.rounded_rectangle((0,0,cd.width-1,cd.height-1),46,outline='#3CC85A',width=20)

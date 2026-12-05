@@ -8,7 +8,7 @@ from render_quiz import QS
 
 W, H, FPS = 1080, 1920, 24
 CD = 5
-d0 = Image.open(CFG.DECOR).convert('RGB')
+d0 = Image.open(CFG.DECOR_FOND).convert('RGB')
 d0 = d0.resize((int(d0.width * H / d0.height), H), Image.LANCZOS)
 x0 = (d0.width - W) // 2 + 150
 BG = d0.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(6))
@@ -16,12 +16,13 @@ BG = Image.blend(BG, Image.new('RGB', BG.size, (10, 20, 60)), 0.3).convert('RGBA
 QV = {i: q[5] for i, q in enumerate(QS)}; QV[7] = (38.58, 40.95)   # sans « Et la dernière question »
 
 def wrap(s, maxw, size):
-    f = G.font(size); words = s.split(); lines = ['']
-    for w_ in words:
-        t = (lines[-1] + ' ' + w_).strip()
-        if f.getlength(t) > maxw and lines[-1]: lines.append(w_)
-        else: lines[-1] = t
-    return lines
+    """Coupe la question en lignes équilibrées ; « ? » et « » » restent collés au mot."""
+    f = G.font(size)
+    s = s.replace(' ?', '\u00a0?').replace(' !', '\u00a0!').replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    words = s.split(' ')
+    if f.getlength(s) <= maxw or len(words) < 2: return [s]
+    k = min(range(1, len(words)), key=lambda k: max(f.getlength(' '.join(words[:k])), f.getlength(' '.join(words[k:]))))
+    return [' '.join(words[:k]), ' '.join(words[k:])]
 
 def build(pair):
     P = Plan(0.3); ev = []; ticks = []; dings = []

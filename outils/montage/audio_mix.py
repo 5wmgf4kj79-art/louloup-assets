@@ -11,7 +11,7 @@ def mix(out, total, voice, ticks=(), dings=(), bed_vol=0.22, fade_in=0.5, fade_o
     global _song, _vo
     if _song is None: _song = load(CFG.CHANSON); _vo = load(CFG.VOIX)
     n = int(total * SR); m = np.zeros((n + SR, 2), np.float32)
-    bed = _song[int(125.2 * SR):int(140.2 * SR)] * bed_vol; ov = int(0.5 * SR)
+    bed = _song[int(CFG.BED0 * SR):int(CFG.BED1 * SR)] * bed_vol; ov = int(0.5 * SR)
     p = 0
     while p < n:
         b = bed.copy(); b[:ov] *= np.linspace(0, 1, ov)[:, None]; b[-ov:] *= np.linspace(1, 0, ov)[:, None]

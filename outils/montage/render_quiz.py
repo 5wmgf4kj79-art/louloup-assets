@@ -143,7 +143,7 @@ def build_audio(out):
     seg = song[:s_end].copy(); fl = int(XF * SR)
     seg[-fl:] *= np.linspace(1, 0, fl)[:, None]
     mix[:len(seg)] += seg
-    bed = song[int(125.2 * SR):int(140.2 * SR)] * 0.22
+    bed = song[int(CFG.BED0 * SR):int(CFG.BED1 * SR)] * 0.22
     p = int(SONG_END * SR); first = True
     while p < n - SR:
         b = bed.copy()
