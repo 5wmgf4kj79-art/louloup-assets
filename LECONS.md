@@ -75,6 +75,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Ordre de publication (fixe, toutes les semaines)
 J1 Chanson seule · J2 Short quiz 1 + Short ombres 1 · J3 Chanson + quiz · J4 Shorts 2 · J5 Jeu « Qui se cache ? » · J6 Shorts 3 · J7 Shorts 4. Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz_1.mp4`, `J2_Short_ombres_1.mp4`… et miniatures `J1_Chanson_seule.jpg`, etc.
+Heures (Ivan, 3 déc.) : **Shorts à 9 h**. **3 différences : un jour de Short (jamais le même jour qu'une vidéo longue de la comptine), à 11 h** (vidéo 1 : ven. 4 déc. 11 h). Heure des vidéos longues pas encore fixée (proposé : 17 h, sortie d'école).
 
 ## Textes YouTube
 - Un seul fichier `TEXTES_YOUTUBE.md`, dans l'ordre J1 → J7. Pour chaque vidéo : nom du fichier, puis **Titre** (une ligne) et **Description**, chacun dans son propre bloc de code séparé (Ivan copie d'un double/triple clic). Pas d'explication collée au texte.
