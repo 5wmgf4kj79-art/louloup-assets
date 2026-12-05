@@ -75,7 +75,8 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Ordre de publication (fixe, toutes les semaines)
 J1 Chanson seule · J2 Short quiz 1 + Short ombres 1 · J3 Chanson + quiz · J4 Shorts 2 · J5 Jeu « Qui se cache ? » · J6 Shorts 3 · J7 Shorts 4. Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz_1.mp4`, `J2_Short_ombres_1.mp4`… et miniatures `J1_Chanson_seule.jpg`, etc.
-Heures (Ivan, 3 déc.) : **Shorts à 9 h**. **3 différences : un jour de Short (jamais le même jour qu'une vidéo longue de la comptine), à 11 h** (vidéo 1 : ven. 4 déc. 11 h). Heure des vidéos longues pas encore fixée (proposé : 17 h, sortie d'école).
+**3 différences (règle d'Ivan, 5 déc.) : les 2 vidéos de la semaine sortent le jour de la Chanson seule (J1) et le jour de la Chanson + quiz (J3).** Livrées dans le dossier de la semaine sous les noms `J1_3_differences.mp4` / `J3_3_differences.mp4` (+ `.jpg`), avec leurs textes à leur jour dans `TEXTES_YOUTUBE.md`.
+Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (vidéo 1 : ven. 4 déc. 11 h). Heure des vidéos longues pas encore fixée (proposé : 17 h, sortie d'école).
 
 ## Textes YouTube
 - Un seul fichier `TEXTES_YOUTUBE.md`, dans l'ordre J1 → J7. Pour chaque vidéo : nom du fichier, puis **Titre** (une ligne) et **Description**, chacun dans son propre bloc de code séparé (Ivan copie d'un double/triple clic). Pas d'explication collée au texte.
@@ -160,3 +161,4 @@ Heures (Ivan, 3 déc.) : **Shorts à 9 h**. **3 différences : un jour de Short 
 - 2026-12-04 (soir) : Ivan : produire dès que tout est là et validé, même avant le samedi, pour qu'il programme les publications → Sous la mer : dossier `louloup-videos/sous-la-mer/2_videos_pretes/` (11 vidéos finales + 11 miniatures + textes datés du 10 au 16 déc.) ; 3 différences vidéo 3 lancée dans la foulée (2 vidéos par semaine).
 - 2026-12-04 (soir) : 3 différences vidéos 2 et 3 livrées le même soir (20 min, 25 jeux, 0 répétition chacune). Compression : avec le son à 192k la vidéo faisait 97 Mo → son à 128k (88 Mo, image identique).
 - 2026-12-05 : Ivan publie depuis son PC : liens GitHub = « trop long ». Il veut un dossier `Chante avec Louloup/Louloup sous la mer` sur son bureau ; son dossier n'est pas accessible depuis le cloud → un seul ZIP à extraire (216 Mo, envoyé dans la conversation sans souci).
+- 2026-12-05 : règle d'Ivan : les 3 différences sortent le jour de la Chanson seule et le jour de la Chanson + quiz (Sous la mer : vidéo 2 jeudi 10, vidéo 3 samedi 12) ; ajoutées au dossier de la semaine (`J1_3_differences`, `J3_3_differences`) + 2e ZIP envoyé.

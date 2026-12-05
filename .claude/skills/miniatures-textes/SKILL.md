@@ -15,7 +15,7 @@ description: Créer les 11 miniatures et le fichier TEXTES_YOUTUBE.md (titres, d
 | J5 | Jeu « Qui se cache ? » | `J5_Jeu_Qui_se_cache.mp4` |
 | J6 | Short quiz 3 + Short ombres 3 | `J6_…_3.mp4` |
 | J7 | Short quiz 4 + Short ombres 4 | `J7_…_4.mp4` |
-Miniatures : même nom en `.jpg`. Les comptines sortent du jeudi au mercredi.
+Miniatures : même nom en `.jpg`. Les comptines sortent du jeudi au mercredi. **+ les 2 vidéos des 3 différences : `J1_3_differences.mp4` (jour de la Chanson seule) et `J3_3_differences.mp4` (jour de la Chanson + quiz)**, avec leur entrée à leur jour dans `TEXTES_YOUTUBE.md` (règle d'Ivan, 5 déc.).
 
 ## Miniatures (`outils/montage/miniatures.py`)
 - Longues 1280×720 : Chanson seule (rayons bleus, colline, « Chante avec Louloup » en blanc en haut, « <Thème> ! » en gros jaune en bas, Louloup qui chante au centre, 8 personnages détourés autour avec contour blanc) ; Chanson + quiz (rayons orange, « Chanson + Quiz ! », Louloup qui montre, 2 cartes + gros « ? » rouge) ; Jeu (rayons violets, « Qui se cache ? », une ombre dans un rond de lumière, Louloup qui réfléchit).
