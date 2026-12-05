@@ -1,7 +1,7 @@
 {
  "_info": "Shorts verticaux « 3 différences » (lundi = jour du « Qui se cache ? »). Jeux repris des vidéos longues de la semaine : ne pas reprendre les mêmes jeux les semaines suivantes. Rendu : python3 outils/differences/render_short.py video <dossier> <jeux> <couleur> ; miniature : outils/differences/miniature_short.py",
  "sous-la-mer (lun. 14 déc.)": {
-  "10_J5_Short_differences_1": {"jeux": "plan_video_03.json:0,plan_video_02.json:12", "mondes": "mer + jungle", "couleur": "bleu", "miniature": "bleu, loupe sur la pieuvre verte, Louloup pouce levé (3_reflechit_pouce 72)"},
-  "11_J5_Short_differences_2": {"jeux": "plan_video_03.json:16,plan_video_02.json:19", "mondes": "ferme + espace", "couleur": "violet", "miniature": "orange, loupe sur la planète verte, Louloup poing levé (4_applaudit_saute 20)"}
+  "10_J5_Short_differences_1": {"jeux": "plan_video_03.json:0,plan_video_02.json:12", "mondes": "mer + jungle", "couleur": "bleu", "miniature": "bleu, Louloup pouce en l'air (3_reflechit_pouce 72) en bas à droite, ? rouge à gauche"},
+  "11_J5_Short_differences_2": {"jeux": "plan_video_03.json:16,plan_video_02.json:19", "mondes": "ferme + espace", "couleur": "violet", "miniature": "orange, Louloup pouce en l'air (3_reflechit_pouce 85, miroir) en bas à gauche, ? rouge à droite"}
  }
 }

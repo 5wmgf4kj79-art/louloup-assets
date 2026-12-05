@@ -79,7 +79,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 | J2 vendredi | Short quiz 1 + Short ombres 1 |
 | J3 samedi | Chanson + quiz + 3 différences (longue) |
 | J4 dimanche | Short quiz 2 + Short ombres 2 |
-| J5 lundi | Jeu « Qui se cache ? » + **2 Shorts « 3 différences »** (verticaux, 2 jeux des vidéos longues chacun, ~1 min 40, `outils/differences/render_short.py` ; **format validé par Ivan le 5 déc. : « C'est parfait »**) |
+| J5 lundi | Jeu « Qui se cache ? » + **2 Shorts « 3 différences »** (verticaux, 2 jeux des vidéos longues chacun, ~1 min 40, `outils/differences/render_short.py` ; **format validé par Ivan le 5 déc. : « C'est parfait »** ; miniatures = les 2 images + Louloup pouce en l'air, `miniature_short.py`) |
 | J6 mardi | Short quiz 3 + Short ombres 3 |
 | J7 mercredi | Short quiz 4 + Short ombres 4 |
 Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
@@ -173,3 +173,4 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-05 : règle d'Ivan : les 3 différences sortent le jour de la Chanson seule et le jour de la Chanson + quiz (Sous la mer : vidéo 2 jeudi 10, vidéo 3 samedi 12) ; ajoutées au dossier de la semaine (`J1_3_differences`, `J3_3_differences`) + 2e ZIP envoyé.
 - 2026-12-05 : Ivan : fichiers à numéroter dans l'ordre de publication (les Shorts ombres passaient avant les Shorts quiz dans le dossier) ; **2 Shorts « 3 différences » en plus le lundi (jour du « Qui se cache ? », seul jour à 1 publication)** → 15 publications par semaine ; « fais comme tu le sens, ils peuvent être plus longs, prends des exemples sur les vidéos longues ». Maquette verticale envoyée (2 jeux des vidéos longues par Short, ~1 min 40, bleu / violet), en attente de son avis.
 - 2026-12-05 : maquette des Shorts 3 différences **validée** (« C'est parfait ») + « fais des miniatures originales » → miniatures avec Louloup qui tient une loupe sur une différence (pose inédite), fond bleu / orange (le « Qui se cache ? » du même jour est violet). ZIP de la semaine numéroté 01 → 15 envoyé (398 Mio : la limite d'envoi est 400 Mio, les 2 Shorts 3 différences passés en crf 23 pour tenir).
+- 2026-12-05 : miniatures « loupe » des Shorts 3 différences REFUSÉES (« horribles avec la main que t'as grossie ») → règle : **jamais d'accessoire dessiné dans la main de Louloup** ; Ivan veut « juste Loulou qui fait le pouce en l'air, c'est parfait ». Refaites et envoyées seules dans la conversation (pas besoin de refaire le ZIP pour 2 images).
