@@ -82,7 +82,7 @@ Réponds aux questions de Loulou, à la fin !
 
 Louloup en super-héros → `louloup.png`
 ```
-The same wolf character as the reference image (grey wolf, black glasses, same face and proportions), dressed as a cute superhero: royal blue suit, orange cape, a yellow star emblem on the chest, yellow belt, orange boots, keeping his black glasses. Standing straight, facing the camera, neutral pose, arms relaxed along the body, full body visible from head to feet. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+The same wolf character as the reference image (grey wolf, black glasses, same face and proportions), dressed as a cute superhero in a smooth rounded red and gold armor suit: red armor, gold shoulder pads, gold gloves, gold belt and gold boots, a big gold double letter "LL" emblem on the chest, no helmet, no cape, keeping his black glasses. Standing straight, facing the camera, neutral pose, arms relaxed along the body, full body visible from head to feet. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Décor chanson → `decor_chanson.png`
