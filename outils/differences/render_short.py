@@ -205,6 +205,8 @@ if __name__ == '__main__':
         ps = [subprocess.Popen(['python3', __file__, 'part', d, sys.argv[3], COL, str(cuts[i]), str(cuts[i + 1]), str(i)]) for i in range(K)]
         for p in ps: p.wait()
         open(d + '/parts.txt', 'w').write(''.join(f"file 'part{i}.mp4'\n" for i in range(K)))
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', d + '/parts.txt', '-i', d + '/audio.wav', '-c:v', 'copy',
+        # crf 23 slow : image identique (PSNR 49 dB) et ~12 Mo au lieu de 15 -> le ZIP de la semaine reste sous 400 Mio
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', d + '/parts.txt', '-i', d + '/audio.wav',
+                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p',
                         '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', d + '/short.mp4'])
         print('ok', d + '/short.mp4')
