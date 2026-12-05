@@ -16,7 +16,6 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
 ## Questions pour Ivan
-- Sous la mer (J3, Chanson + quiz) : la voix off annonce « La semaine prochaine, on prépare Noël », mais la semaine suivante c'est les super-héros. Couper cette phrase au montage ou laisser ?
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Comptines terminées

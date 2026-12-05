@@ -94,3 +94,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-05 : création de release refusée dans les sessions planifiées (403) → vidéos poussées dans le dossier `louloup-videos/sous-la-mer/`. Fichiers d'Ivan du dossier `depot/` gardés (pas de suppression).
 
 - 2026-12-05 : Ivan ajoute « super-héros » (semaine de la sortie d'Avengers) à la place de Noël, Noël et la suite décalés d'une semaine. Il a refusé les « objets du quotidien super-héros » (super-chaussette…) ; il a choisi des super-animaux : guépard, lion, éléphant, aigle, kangourou, chat, chien, souris. Proposer 2 options quand il refuse une idée. Jamais de marque (Avengers, Marvel) dans les vidéos ni les textes.
+- 2026-12-05 : annonce « la semaine prochaine, Noël » dans le quiz Sous la mer devenue fausse → Ivan : « pas grave », on laisse. Un petit décalage d'annonce ne justifie pas de refaire une vidéo.
