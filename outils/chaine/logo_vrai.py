@@ -1,14 +1,20 @@
 """Logos 1 (Appli) et 2 (Autocollant) avec la VRAIE tête de Louloup (gros plan Kling, lunettes, sans tenue).
 Ivan (5 déc.) : le dessin vectoriel (logo.py) -> « on ne reconnaît plus du tout le Loulou » ; « mets la vraie tête de Loulou »,
 « j'aime bien le fond de la 2 », « j'hésite entre la 1 et la 2 ».
-Usage : python3 logo_vrai.py <dossier> [image Kling, 32 = grand sourire]  -> logo_1_vrai.png, logo_2_vrai.png (800x800)"""
+Usage : python3 logo_vrai.py <dossier> [fermee clin langue sourire]  -> logo_1_<expr>.png, logo_2_<expr>.png (800x800)"""
 import os, sys, numpy as np, cv2
 from PIL import Image, ImageFilter
 import vraie_tete as V, logo as L
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+EXPRESSIONS = {'fermee': ('Bouche fermée', lambda: V.tete(240)), 'clin': ("Clin d'œil", lambda: V.detoure(V.clin(32, 1))),
+               'langue': ('Petite langue', lambda: V.tete(168)), 'sourire': ('Grand sourire', lambda: V.tete(32))}
+
 def buste(i=32):
-    t = V.tete(i); a = np.array(t.getchannel('A')).astype(np.float32) / 255; H, W = a.shape
+    return buste_de(V.tete(i))
+
+def buste_de(t):
+    a = np.array(t.getchannel('A')).astype(np.float32) / 255; H, W = a.shape
     # bas du buste arrondi (la poitrine est coupée net par le bord de l'image) : ellipse large
     yy, xx = np.mgrid[0:H, 0:W]; cx = W / 2; e = ((xx - cx) / (W * 0.50)) ** 2 + ((yy - H * 0.40) / (H * 0.62)) ** 2
     a = a * np.clip((1.0 - e) * 40, 0, 1)
@@ -56,6 +62,6 @@ def logo_2(t, out):
     L.rendre(L.page(corps, 800, 800), out, 800, 800)
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else HERE; i = int(sys.argv[2]) if len(sys.argv) > 2 else 32
-    t = buste(i)
-    logo_1(t, f'{out}/logo_1_vrai.png'); logo_2(t, f'{out}/logo_2_vrai.png')
+    out = sys.argv[1] if len(sys.argv) > 1 else HERE; exprs = sys.argv[2:] or ['fermee', 'clin', 'langue']
+    for e in exprs:
+        t = buste_de(EXPRESSIONS[e][1]()); logo_1(t, f'{out}/logo_1_{e}.png'); logo_2(t, f'{out}/logo_2_{e}.png'); print(e)
