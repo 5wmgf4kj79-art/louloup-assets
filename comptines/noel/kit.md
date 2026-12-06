@@ -24,7 +24,7 @@ Le Noël magique de Louloup
 
 Style
 ```
-modern electro-pop Christmas anthem, magical shimmering synths, sleigh bells, four-on-the-floor beat, big festive chorus, 120 bpm, French lyrics, instrumental outro
+electro swing Christmas party, swinging brass and clarinet, upright bass, sleigh bells, crisp modern beat, playful and magical, big catchy chorus, 125 bpm, French lyrics, instrumental outro
 ```
 
 Paroles

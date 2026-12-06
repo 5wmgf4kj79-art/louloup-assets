@@ -21,6 +21,8 @@ Structure ~2 min 20, en français simple pour 2-6 ans :
 - `[Final Chorus]` 2 lignes du refrain + « Maintenant, petit malin, / Réponds aux questions de Loulou, à la fin ! »
 - Terminer par `[Instrumental outro]` (≈15 s sans voix = musique de fond du quiz).
 - Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, cri, action (le quiz en dépend).
+- **Créativité (consigne d'Ivan, 6 déc.)** : jamais de description des vêtements ni des couleurs. La 2e ligne de chaque personnage = une petite surprise drôle ou magique (« et s'il cachait un petit dragon tout doux ? », « elle change la neige en caramel »). Le refrain doit faire rêver, pas décrire Louloup. Relire et retravailler les paroles des kits faits d'avance avant de les donner à Ivan.
+- Style Suno : vérifier qu'il ne ressemble pas à celui de la semaine d'avant (ex. super-héros = synthwave → Noël = electro swing, pas electro-pop).
 
 ## 3. Style Suno
 Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaque semaine** (électro, pop-rock 2000, disco-funk, house, hip-hop orchestral…), jamais de style « comptine » (pas de « children's song », ukulélé, glockenspiel), + « catchy chorus, French lyrics, instrumental outro ». Voix : **toujours rappeler à Ivan de choisir la persona Suno « Voix de Louloup »** (en tête de la section Suno du kit ET dans la liste des tâches), sinon la voix change et il perd des crédits. Titre : « <Thème> avec Louloup ».

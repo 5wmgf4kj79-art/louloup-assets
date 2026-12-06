@@ -15,6 +15,9 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
+## À faire
+- Avant de donner les kits orchestre, météo, cuisine, maison : retravailler les paroles avec plus d'imagination (consigne d'Ivan du 6 déc.).
+
 ## Questions pour Ivan
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
