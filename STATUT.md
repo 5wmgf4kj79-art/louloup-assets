@@ -6,7 +6,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
 | sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
-| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | complet 12/12 (6 déc. ; décors : toit = chanson + quiz, rue = ombres ; chanson 3:53 dont 35 s d'outro, paroles minutées dans `paroles_suno.srt` ; voix off 99,6 s vérifiée, tout y est) | lancé (6 déc.) | — |
+| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | complet 12/12 (6 déc. ; décors : toit = chanson + quiz, rue = ombres ; chanson 3:53 dont 35 s d'outro, paroles minutées dans `paroles_suno.srt` ; voix off 99,6 s vérifiée, tout y est) | lancé (6 déc. 01 h 09 UTC) — **en file d'attente Kaggle** (QUEUED au contrôle du 6 déc. 18 h 40 UTC, > 12 h, Ivan prévenu) | — |
 | noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
 | meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
@@ -19,6 +19,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 - Avant de donner les kits orchestre, météo, cuisine, maison : retravailler les paroles avec plus d'imagination (consigne d'Ivan du 6 déc.).
 
 ## Questions pour Ivan
+- Super-héros : la demande Kaggle attend dans la file depuis plus de 12 h (6 déc.). Plan B si toujours bloquée : Ivan ouvre https://www.kaggle.com/code/navi1492/louloup-super-heros sur son PC et clique « Run All ».
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Comptines terminées
