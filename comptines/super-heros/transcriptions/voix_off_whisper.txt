@@ -1,0 +1,48 @@
+  0.00   3.84 Coucou les amis ! C'est moi Loulou, le super-héros rouge et or !
+  3.84   6.44 Tu as bien chanté avec moi et mes amis super-héros ?
+  6.44   8.96 Alors maintenant, c'est l'heure du quiz !
+  8.96  10.68 Ouvre grand tes oreilles !
+ 10.68  12.32 Comment est le guépard ?
+ 12.32  15.20 Le guépard en argent est rapide ! Bravo !
+ 15.20  17.12 Qui fait RAAAAH ?
+ 17.12  19.68 Le lion tout doré, il est courageux !
+ 19.68  21.04 Que fait l'éléphant ?
+ 21.04  24.24 L'éléphant en rouge soulève un camion ! Super !
+ 24.24  26.20 Qui fait KIKI ?
+ 26.20  28.56 L'aigle en blanc et or, bien joué !
+ 28.56  29.84 Comment est le chat ?
+ 29.92  32.56 Le chat en jaune est agile ! Génial !
+ 32.56  34.00 Que fait le kangourou ?
+ 34.00  37.16 Il saute très haut avec ses gants de boxe ! Bravo !
+ 37.16  38.40 Comment est la souris ?
+ 38.40  41.52 La souris masquée est minuscule ! Super !
+ 41.52  44.72 Et la dernière question, qui fait Waf waf ?
+ 44.72  47.24 Le chien à la cape rouge, bien joué !
+ 47.24  49.96 Bravo ! Tu as répondu à toutes les questions !
+ 49.96  52.92 La semaine prochaine, on prépare Noël avec Loulou !
+ 52.92  54.04 A très bientôt !
+ 54.04  57.08 Coucou les amis, c'est l'heure du jeu qui se cache !
+ 57.08  59.68 Regarde bien l'ombre et devine qui sait !
+ 59.76  61.68 Qui se cache derrière cet ombre ?
+ 61.68  62.92 C'est le chat en jaune !
+ 62.92  64.08 Meow meow !
+ 64.08  65.76 Et celle-ci, qui est-ce ?
+ 65.76  67.36 C'est l'aigle en blanc et or !
+ 67.36  68.60 KIKI !
+ 68.60  69.92 Qui se cache ici ?
+ 69.92  72.48 C'est le guépar en argent ! Zoom zoom !
+ 72.48  74.92 Attention, celle-ci est plus difficile !
+ 74.92  76.24 C'est la souris masquée !
+ 76.24  77.20 Quick quick !
+ 77.20  79.88 Et cet ombre-là, c'est le lion tout doré !
+ 79.88  81.08 Rar !
+ 81.08  82.04 Qui est-ce ?
+ 82.04  84.60 C'est le chien à la cape rouge ! Waf waf !
+ 84.60  86.48 Qui se cache derrière cet ombre ?
+ 86.48  89.00 C'est l'éléphant en rouge ! Bois !
+ 89.04  91.28 Et la dernière, la plus difficile !
+ 91.28  92.72 C'est le kangourou en bleu !
+ 92.72  93.96 Boing boing !
+ 93.96  96.16 Bravo ! Tu as trouvé tout le monde !
+ 96.16  98.08 Tu es un vrai super héros !
+ 98.08  99.60 A très bientôt avec Loulou !
