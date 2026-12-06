@@ -32,37 +32,37 @@ Paroles
 ```
 [Intro]
 Allô, allô, ici Loulou !
-Mets ta cape… 3, 2, 1… on s'envole !
+Armure rouge et or… 3, 2, 1… on s'envole !
 [Chorus]
 Fonce, fonce avec Loulou,
 Le super-héros gentil et tout doux !
-Avec sa cape et ses amis,
-Il aide tout le monde, jour et nuit !
+Rouge et or, deux L sur le cœur,
+Avec ses amis, il n'a jamais peur !
 [Verse 1]
-Le guépard est rapide, il court plus vite que le vent,
-Zoum zoum zoum, il file en riant !
-Le lion est courageux, il protège ses amis,
+Le guépard en argent est rapide, il court plus vite que le vent,
+Zoum zoum zoum, son grand G passe devant !
+Le lion tout doré est courageux, il protège ses amis,
 Roaaar roaaar roaaar, n'aie pas peur, c'est lui !
 [Verse 2]
-L'éléphant est super fort, il soulève un camion,
-Pouaaa pouaaa pouaaa, quel champion !
-L'aigle est léger, il vole au-dessus des nuages,
-Kiii kiii kiii, il fait un grand voyage !
+L'éléphant en rouge est super fort, il soulève un camion,
+Pouaaa pouaaa pouaaa, le grand E du champion !
+L'aigle en blanc et or est léger, il vole au-dessus des nuages,
+Kiii kiii kiii, son grand A fait le voyage !
 [Chorus]
 Fonce, fonce avec Loulou,
 Le super-héros gentil et tout doux !
-Avec sa cape et ses amis,
-Il aide tout le monde, jour et nuit !
+Rouge et or, deux L sur le cœur,
+Avec ses amis, il n'a jamais peur !
 [Verse 3]
-Le kangourou est bondissant, il saute par-dessus les maisons,
-Boing boing boing, quels grands bonds !
-Le chat est agile, il grimpe sur les toits,
-Miaou miaou miaou, il est déjà là !
+Le kangourou en bleu est bondissant, il saute par-dessus les maisons,
+Boing boing boing, avec ses gants de boxe, quels grands bonds !
+Le chat en jaune est agile, il grimpe sur les toits,
+Miaou miaou miaou, son grand C, le voilà !
 [Verse 4]
-Le chien est fidèle, il retrouve les objets perdus,
+Le chien à la cape rouge est fidèle, il retrouve les objets perdus,
 Ouaf ouaf ouaf, ton doudou est revenu !
-La souris est minuscule, elle se faufile partout,
-Couic couic couic, elle passe dans les trous !
+La souris masquée est minuscule, elle se faufile partout,
+Couic couic couic, tout en noir, elle passe dans les trous !
 [Bridge]
 Tout le monde compte : 5, 4, 3, 2, 1 !
 Tout le monde vole, les bras en avant !
@@ -147,34 +147,34 @@ Use the attached image (the grey wolf superhero on green background) ONLY as a s
 ## 3. Voix off ElevenLabs (un seul texte, une seule génération)
 
 ```
-[excited] Coucou les amis ! C'est moi Loulou !
+[excited] Coucou les amis ! C'est moi Loulou, le super-héros rouge et or !
 [cheerful] Tu as bien chanté avec moi et mes amis super-héros ?
 [excited] Alors maintenant, c'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
 [curious] Comment est le guépard ?
-[happy] Il est rapide ! Bravo !
+[happy] Le guépard en argent est rapide ! Bravo !
 
 [curious] Qui fait « Roaaar » ?
-[happy] Le lion, il est courageux !
+[happy] Le lion tout doré, il est courageux !
 
 [curious] Que fait l'éléphant ?
-[happy] Il soulève un camion ! Super !
+[happy] L'éléphant en rouge soulève un camion ! Super !
 
 [curious] Qui fait « Kiii kiii » ?
-[happy] L'aigle, bien joué !
+[happy] L'aigle en blanc et or, bien joué !
 
 [curious] Comment est le chat ?
-[happy] Il est agile ! Génial !
+[happy] Le chat en jaune est agile ! Génial !
 
 [curious] Que fait le kangourou ?
-[happy] Il saute très haut ! Bravo !
+[happy] Il saute très haut avec ses gants de boxe ! Bravo !
 
 [curious] Comment est la souris ?
-[happy] Elle est minuscule ! Super !
+[happy] La souris masquée est minuscule ! Super !
 
 [excited] Et la dernière question, qui fait « Ouaf ouaf » ?
-[happy] Le chien ! Bien joué !
+[happy] Le chien à la cape rouge ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !
 [cheerful] La semaine prochaine, on prépare Noël avec Loulou !
@@ -185,28 +185,28 @@ Use the attached image (the grey wolf superhero on green background) ONLY as a s
 [curious] Regarde bien l'ombre et devine qui c'est.
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le chat ! Miaou miaou !
+[happy] C'est le chat en jaune ! Miaou miaou !
 
 [curious] Et celle-ci, qui est-ce ?
-[happy] C'est l'aigle ! Kiii kiii !
+[happy] C'est l'aigle en blanc et or ! Kiii kiii !
 
 [curious] Qui se cache ici ?
-[happy] C'est le guépard ! Zoum zoum !
+[happy] C'est le guépard en argent ! Zoum zoum !
 
 [playful] Attention, celle-ci est plus difficile.
-[happy] C'est la souris ! Couic couic !
+[happy] C'est la souris masquée ! Couic couic !
 
 [curious] Et cette ombre-là ?
-[happy] C'est le lion ! Roaaar !
+[happy] C'est le lion tout doré ! Roaaar !
 
 [curious] Qui est-ce ?
-[happy] C'est le chien ! Ouaf ouaf !
+[happy] C'est le chien à la cape rouge ! Ouaf ouaf !
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est l'éléphant ! Pouaaa !
+[happy] C'est l'éléphant en rouge ! Pouaaa !
 
 [playful] Et la dernière, la plus difficile.
-[happy] C'est le kangourou ! Boing boing !
+[happy] C'est le kangourou en bleu ! Boing boing !
 
 [excited] Bravo ! Tu as trouvé tout le monde !
 [cheerful] Tu es un vrai super-héros !
