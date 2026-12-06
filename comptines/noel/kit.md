@@ -35,33 +35,33 @@ Un coup de baguette… 3, 2, 1… c'est Noël !
 [Chorus]
 Magie, magie avec Loulou,
 Le petit sorcier gentil et tout doux !
-Chapeau pointu, cape étoilée,
-C'est le Noël le plus enchanté !
+Les flocons dansent, la lune sourit,
+C'est le Noël le plus magique de la vie !
 [Verse 1]
 Le bonhomme de neige est tout rond, il tremble de froid,
-Brrr brrr brrr, avec son écharpe bleue, il a froid aux doigts !
+Brrr brrr brrr, un petit sort, et il danse avec moi !
 Le hibou est savant, il compte les étoiles,
-Hou hou hou, une, deux, trois, quelle nuit géniale !
+Hou hou hou, il en trouve mille, quelle nuit géniale !
 [Verse 2]
 Le sapin est brillant, il s'illumine tout seul,
-Ting ting ting, son étoile dorée brille comme un soleil !
+Ting ting ting, il allume la forêt comme un soleil !
 Le balai est pressé, il vole tout seul dans la nuit,
-Fiouuu fiouuu fiouuu, avec son ruban rouge, il est parti !
+Fiouuu fiouuu fiouuu, il fait le tour de la lune et revient sans bruit !
 [Chorus]
 Magie, magie avec Loulou,
 Le petit sorcier gentil et tout doux !
-Chapeau pointu, cape étoilée,
-C'est le Noël le plus enchanté !
+Les flocons dansent, la lune sourit,
+C'est le Noël le plus magique de la vie !
 [Verse 3]
 Le cadeau est mystérieux, il se secoue,
-Tchic tchic tchic, son gros nœud doré, qu'y a-t-il dessous ?
+Tchic tchic tchic, et s'il cachait un petit dragon tout doux ?
 Le chaudron est bouillonnant, il prépare des potions,
-Blop blop blop, des bulles violettes en ronds !
+Blop blop blop, une goutte, et tu voles comme un papillon !
 [Verse 4]
 Le livre est magique, il tourne ses pages tout seul,
-Frrrt frrrt frrrt, des étoiles dorées sortent de ses feuilles !
+Frrrt frrrt frrrt, et les histoires s'envolent de ses feuilles !
 La baguette est étincelante, elle fait des étincelles,
-Bling bling bling, abracadabra, c'est Noël !
+Bling bling bling, elle change la neige en caramel !
 [Bridge]
 Tout le monde compte : 5, 4, 3, 2, 1 !
 Tout le monde tourne sa baguette !
@@ -156,16 +156,16 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [happy] Il est tout rond ! Bravo !
 
 [curious] Qui fait « Hou hou » ?
-[happy] Le hibou à l'écharpe rouge, il est savant !
+[happy] Le hibou, il est savant !
 
 [curious] Que fait le sapin ?
 [happy] Il s'illumine tout seul ! Super !
 
 [curious] Qui fait « Tchic tchic » ?
-[happy] Le cadeau au nœud doré, bien joué !
+[happy] Le cadeau, bien joué !
 
 [curious] Comment est le chaudron ?
-[happy] Il est bouillonnant, plein de bulles violettes ! Génial !
+[happy] Il est bouillonnant ! Génial !
 
 [curious] Que fait le balai ?
 [happy] Il vole tout seul ! Bravo !
@@ -186,10 +186,10 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [curious] Regarde bien l'ombre et devine qui c'est.
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le hibou à l'écharpe rouge ! Hou hou !
+[happy] C'est le hibou savant ! Hou hou !
 
 [curious] Et celle-ci, qui est-ce ?
-[happy] C'est le cadeau au nœud doré ! Tchic tchic !
+[happy] C'est le cadeau mystérieux ! Tchic tchic !
 
 [curious] Qui se cache ici ?
 [happy] C'est le balai magique ! Fiouuu !
@@ -204,7 +204,7 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [happy] C'est la baguette étincelante ! Bling bling !
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le chaudron aux bulles violettes ! Blop blop !
+[happy] C'est le chaudron bouillonnant ! Blop blop !
 
 [playful] Et la dernière, la plus difficile.
 [happy] C'est le livre magique ! Frrrt frrrt !

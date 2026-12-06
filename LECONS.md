@@ -9,6 +9,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Maquette avant tout nouvel écran.
 
 ## Suno
+- **Paroles : imagination et magie, jamais de description des vêtements/couleurs** (refusé le 6 déc.). Chaque 2e ligne = une petite surprise drôle ou magique.
 - **Style musical moderne, jamais « comptine »** : on modernise (espace = électro). Un genre actuel différent chaque semaine (pop-rock 2000, électro-pop, disco-funk, house…). Ne pas écrire « children's song », ukulélé, glockenspiel.
 - **Toujours la persona Suno « Voix de Louloup »** (la voix des premières comptines). Le kit doit le rappeler en gros avant de générer, sinon la voix change et Ivan gaspille ses crédits.
 
@@ -100,6 +101,7 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-06 : la demande Kaggle super-héros est partie 2 fois (push sur la branche de session ET sur main) → workflow kaggle-lancer limité à main. Pousser les runs/*.json sur main.
 - 2026-12-06 : décor super-héros = ville de nuit style dessin animé peint des années 90 (gratte-ciel art déco, ciel bleu nuit étoilé) d'après une image de référence d'Ivan.
 - 2026-12-06 : maquette des décors super-héros (ville de nuit) validée par Ivan (A).
-- 2026-12-06 : Ivan veut que la chanson et la voix off parlent des costumes des personnages (couleur, lettre, cape, masque) → paroles et voix off super-héros réécrites. À faire dès le kit quand les personnages ont un look marqué.
+- 2026-12-06 : Ivan veut que la chanson et la voix off parlent des costumes des personnages (couleur, lettre, cape, masque) → paroles et voix off super-héros réécrites. À faire dès le kit quand les personnages ont un look marqué. **ANNULÉ le même jour** (voir plus bas).
 - 2026-12-06 : voix off : « Alors maintenant… » et « Et la dernière question ! » sur des lignes séparées → coupe propre pour les Shorts (à faire dans tous les kits).
 - 2026-12-06 : Noël devient « Le Noël magique de Louloup » (Noël + magie, semaine du nouveau Harry Potter, rien de la marque). Personnages choisis par Ivan : bonhomme de neige, sapin, hibou, balai magique, chaudron, livre magique, cadeau, baguette. Louloup en sorcier de Noël. Ivan aime surfer sur les grosses sorties ciné/séries : le proposer quand une sortie tombe sur une semaine.
+- 2026-12-06 : Ivan : « arrête de décrire les vêtements dans les paroles, c'est mauvais. De la magie, de l'imagination. » → paroles = ce que fait le personnage, avec une chute rigolote ou magique (le cadeau cache un petit dragon, la baguette change la neige en caramel). Jamais de couleurs ni de vêtements dans les paroles ni dans la voix off.
