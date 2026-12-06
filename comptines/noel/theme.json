@@ -1,45 +1,45 @@
 {
  "theme": "noel",
- "titre": "L'atelier du Père Noël avec Louloup",
- "dossier_pc": "Louloup atelier du Père Noël",
+ "titre": "Le Noël magique de Louloup",
+ "dossier_pc": "Louloup Noël magique",
  "personnages": [
-  "1_renne",
-  "2_bonhomme_de_neige",
-  "3_cadeau",
-  "4_sapin",
-  "5_lutin",
-  "6_grelot",
-  "7_pain_d_epices",
-  "8_boule_de_noel"
+  "1_bonhomme_de_neige",
+  "2_hibou",
+  "3_sapin",
+  "4_balai",
+  "5_cadeau",
+  "6_chaudron",
+  "7_livre",
+  "8_baguette"
  ],
  "suivant": "l'orchestre de Louloup",
- "tenue_en": "a cute red and white Christmas elf outfit, a pointy red hat with a white pompom, small golden bells, red curly shoes and black glasses",
+ "tenue_en": "a cute Christmas wizard outfit: a long red robe with small golden stars, a red pointy wizard hat with white fur trim and a golden star, a brown belt with a small wooden wand tucked in it, and black glasses",
  "actions": {
-  "1_renne": "The cute reindeer hops happily in place, bobbing its head, its red nose glows, it smiles and blinks.",
-  "2_bonhomme_de_neige": "The round snowman shivers and trembles with cold, his scarf flutters, it smiles and blinks.",
-  "3_cadeau": "The present box shakes and wiggles mysteriously, its bow bounces, it smiles and blinks.",
-  "4_sapin": "The Christmas tree sways gently, its garlands and lights twinkle one after another, it smiles and blinks.",
-  "5_lutin": "The little elf giggles and taps his toy hammer playfully, it smiles and blinks.",
-  "6_grelot": "The golden jingle bell swings left and right as if ringing, its ribbon flutters, it smiles and blinks.",
-  "7_pain_d_epices": "The gingerbread man dances happily, swinging his arms and legs, it smiles and blinks.",
-  "8_boule_de_noel": "The Christmas bauble slowly spins and sways gently, sparkling softly, it smiles and blinks."
+  "1_bonhomme_de_neige": "The round snowman shivers and trembles with cold, his blue scarf flutters, it smiles and blinks.",
+  "2_hibou": "The wise owl looks up and nods its head as if counting stars, flaps its wings a little, it smiles and blinks.",
+  "3_sapin": "The Christmas tree sways gently, its lights switch on one after another and its golden star twinkles, it smiles and blinks.",
+  "4_balai": "The magic broom hovers and floats gently up and down, its red ribbon flutters, it smiles and blinks.",
+  "5_cadeau": "The present box shakes and wiggles mysteriously, its golden bow bounces, it smiles and blinks.",
+  "6_chaudron": "The cauldron wobbles happily as purple bubbles pop out of it, it smiles and blinks.",
+  "7_livre": "The magic book flaps its pages open and closed as little golden stars fly out, it smiles and blinks.",
+  "8_baguette": "The magic wand waves left and right and sparkles fly from its star, it smiles and blinks."
  },
  "quiz": [
   [
-   "Comment est le renne ?",
+   "Comment est le bonhomme de neige ?",
    [
-    "rapide",
-    "fragile"
+    "tout rond",
+    "pressé"
    ],
    "mot",
-   "1_renne",
+   "1_bonhomme_de_neige",
    0
   ],
   [
-   "Qui fait « Brrr brrr » ?",
+   "Qui fait « Hou hou » ?",
    [
-    "3_cadeau",
-    "2_bonhomme_de_neige"
+    "4_balai",
+    "2_hibou"
    ],
    "img",
    null,
@@ -48,58 +48,58 @@
   [
    "Que fait le sapin ?",
    [
-    "il brille",
-    "il danse"
+    "il s'illumine",
+    "il tremble"
    ],
    "mot",
-   "4_sapin",
+   "3_sapin",
    0
   ],
   [
    "Qui fait « Tchic tchic » ?",
    [
-    "3_cadeau",
-    "6_grelot"
+    "6_chaudron",
+    "5_cadeau"
    ],
    "img",
    null,
-   0
-  ],
-  [
-   "Comment est le lutin ?",
-   [
-    "tout rond",
-    "farceur"
-   ],
-   "mot",
-   "5_lutin",
    1
   ],
   [
-   "Que fait le grelot ?",
+   "Comment est le chaudron ?",
    [
-    "il sonne",
-    "il tremble"
+    "pressé",
+    "bouillonnant"
    ],
    "mot",
-   "6_grelot",
-   0
-  ],
-  [
-   "Comment est la boule de Noël ?",
-   [
-    "croustillante",
-    "fragile"
-   ],
-   "mot",
-   "8_boule_de_noel",
+   "6_chaudron",
    1
   ],
   [
-   "Qui fait « Crounch crounch » ?",
+   "Que fait le balai ?",
    [
-    "7_pain_d_epices",
-    "1_renne"
+    "il vole",
+    "il dort"
+   ],
+   "mot",
+   "4_balai",
+   0
+  ],
+  [
+   "Comment est la baguette ?",
+   [
+    "toute ronde",
+    "étincelante"
+   ],
+   "mot",
+   "8_baguette",
+   1
+  ],
+  [
+   "Qui fait « Frrrt frrrt » ?",
+   [
+    "7_livre",
+    "1_bonhomme_de_neige"
    ],
    "img",
    null,
@@ -107,13 +107,13 @@
   ]
  ],
  "ombres_ordre": [
-  "6_grelot",
-  "1_renne",
-  "3_cadeau",
-  "4_sapin",
-  "2_bonhomme_de_neige",
-  "8_boule_de_noel",
-  "5_lutin",
-  "7_pain_d_epices"
+  "2_hibou",
+  "5_cadeau",
+  "4_balai",
+  "3_sapin",
+  "1_bonhomme_de_neige",
+  "8_baguette",
+  "6_chaudron",
+  "7_livre"
  ]
 }

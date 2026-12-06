@@ -1,15 +1,15 @@
-# Kit — L'atelier du Père Noël avec Louloup 🎄
+# Kit — Le Noël magique de Louloup 🎄✨
 
-Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre.
+Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre (semaine du nouveau Harry Potter).
+⚠️ Rien de Harry Potter (nom, école, éclair sur le front, chouette blanche, lettres apportées par hibou, bougies qui flottent) : c'est la magie de Noël de Louloup, 100 % originale.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
-1. **Images** (avec l'image de référence de Louloup) : Louloup en lutin, le(s) décor(s), les 8 personnages.
-2. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller le titre, le style et les paroles → choisir la meilleure version → télécharger le MP3.
+1. **Images** (avec l'image de référence de Louloup) : Louloup en sorcier de Noël, le(s) décor(s), les 8 personnages.
+2. **Suno** : choisir la persona **« Voix de Louloup »** (sinon ce n'est pas la voix de Louloup), puis coller le titre, le style et les paroles → choisir la meilleure version → télécharger.
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
-4. **Déposer** (navigateur, pas l'appli GitHub) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/noel/depot
-   Noms : `louloup.png`, `1_renne.png`, `2_bonhomme_de_neige.png`, `3_cadeau.png`, `4_sapin.png`, `5_lutin.png`, `6_grelot.png`, `7_pain_d_epices.png`, `8_boule_de_noel.png`, `decor_chanson.png` + `decor_quiz.png` + `decor_ombres.png`, `chanson.mp3`, `voix_off.mp3` → bouton vert « Commit changes ».
-   Louloup + les 8 personnages d'abord : les animations partent automatiquement le soir même. Tout le reste avant le samedi de production 13 h.
-   Un seul décor suffit (il servira partout) ; tu peux en faire 3 : chanson, quiz, ombres.
+4. **M'envoyer tout dans la conversation** (je renomme et je range). Sinon (navigateur) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/noel/depot
+   Noms : `louloup.png`, `1_bonhomme_de_neige.png`, `2_hibou.png`, `3_sapin.png`, `4_balai.png`, `5_cadeau.png`, `6_chaudron.png`, `7_livre.png`, `8_baguette.png`, `decor_chanson.png` (+ `decor_quiz.png`, `decor_ombres.png`), `chanson.mp3`, `voix_off.mp3`.
+   Louloup + les 8 personnages d'abord : les animations partent le soir même. Tout le reste avant le samedi de production 13 h.
 
 ---
 
@@ -19,68 +19,59 @@ Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 déce
 
 Titre
 ```
-L'atelier du Père Noël avec Louloup
+Le Noël magique de Louloup
 ```
 
 Style
 ```
-modern electro-pop Christmas anthem, bright synths, sleigh bells, four-on-the-floor beat, big festive chorus, 120 bpm, French lyrics, instrumental outro
+modern electro-pop Christmas anthem, magical shimmering synths, sleigh bells, four-on-the-floor beat, big festive chorus, 120 bpm, French lyrics, instrumental outro
 ```
 
 Paroles
 ```
 [Intro]
-Ding dong, ding dong, ici Loulou !
-Mets ton bonnet… 3, 2, 1… c'est Noël !
-
+Abracadabra, ici Loulou !
+Un coup de baguette… 3, 2, 1… c'est Noël !
 [Chorus]
-Chante, chante avec Loulou,
-Le petit lutin gentil et tout doux !
-Les étoiles brillent, la neige est belle,
-À l'atelier, on prépare Noël !
-
+Magie, magie avec Loulou,
+Le petit sorcier gentil et tout doux !
+Chapeau pointu, cape étoilée,
+C'est le Noël le plus enchanté !
 [Verse 1]
-Le renne est rapide, il tire le traîneau,
-Hop hop hop, il vole tout là-haut !
 Le bonhomme de neige est tout rond, il tremble de froid,
-Brrr brrr brrr, il a froid aux doigts !
-
+Brrr brrr brrr, avec son écharpe bleue, il a froid aux doigts !
+Le hibou est savant, il compte les étoiles,
+Hou hou hou, une, deux, trois, quelle nuit géniale !
 [Verse 2]
-Le cadeau est mystérieux, il se secoue,
-Tchic tchic tchic, qu'y a-t-il dessous ?
-Le sapin est brillant, il allume ses guirlandes,
-Ting ting ting, il brille pour la bande !
-
+Le sapin est brillant, il s'illumine tout seul,
+Ting ting ting, son étoile dorée brille comme un soleil !
+Le balai est pressé, il vole tout seul dans la nuit,
+Fiouuu fiouuu fiouuu, avec son ruban rouge, il est parti !
 [Chorus]
-Chante, chante avec Loulou,
-Le petit lutin gentil et tout doux !
-Les étoiles brillent, la neige est belle,
-À l'atelier, on prépare Noël !
-
+Magie, magie avec Loulou,
+Le petit sorcier gentil et tout doux !
+Chapeau pointu, cape étoilée,
+C'est le Noël le plus enchanté !
 [Verse 3]
-Le lutin est farceur, il fabrique des jouets,
-Hihihi, il cache tous les sifflets !
-Le grelot est joyeux, il sonne dans la nuit,
-Ding ding ding, réveille-toi, c'est parti !
-
+Le cadeau est mystérieux, il se secoue,
+Tchic tchic tchic, son gros nœud doré, qu'y a-t-il dessous ?
+Le chaudron est bouillonnant, il prépare des potions,
+Blop blop blop, des bulles violettes en ronds !
 [Verse 4]
-Le pain d'épices est croustillant, il danse sur la table,
-Crounch crounch crounch, il est vraiment adorable !
-La boule de Noël est fragile, elle tourne doucement,
-Cling cling cling, elle brille en tournant !
-
+Le livre est magique, il tourne ses pages tout seul,
+Frrrt frrrt frrrt, des étoiles dorées sortent de ses feuilles !
+La baguette est étincelante, elle fait des étincelles,
+Bling bling bling, abracadabra, c'est Noël !
 [Bridge]
 Tout le monde compte : 5, 4, 3, 2, 1 !
-Tout le monde saute, comme un renne !
-Tout le monde sonne, ding ding ding !
+Tout le monde tourne sa baguette !
+Tout le monde dit : abracadabra !
 Et maintenant… on chante !
-
 [Final Chorus]
-Chante, chante avec Loulou,
-Le petit lutin gentil et tout doux !
+Magie, magie avec Loulou,
+Le petit sorcier gentil et tout doux !
 Maintenant, petit malin,
 Réponds aux questions de Loulou, à la fin !
-
 [Instrumental outro]
 ```
 
@@ -88,64 +79,66 @@ Réponds aux questions de Loulou, à la fin !
 
 ## 2. Images (16:9)
 
-Louloup en lutin → `louloup.png`
+Louloup sorcier de Noël → `louloup.png`
 ```
-The same wolf character as the reference image (grey wolf, black glasses, same face and proportions), dressed as a cute Christmas elf: red and white elf outfit, pointy red hat with a white pompom, small golden bells, red curly shoes. Standing straight, facing the camera, neutral pose, arms relaxed along the body, full body visible from head to feet. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+The same wolf character as the reference image (grey wolf, black glasses, same face and proportions), dressed as a cute Christmas wizard: a long red robe with small golden stars, a red pointy wizard hat with white fur trim and a golden star, a brown belt with a small wooden wand tucked in it, keeping his black glasses. Standing straight, facing the camera, neutral pose, arms relaxed along the body, full body visible from head to feet. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 Décor chanson → `decor_chanson.png`
 ```
-Cozy Santa's workshop for a children's cartoon: wooden walls, shelves full of toys, a warm fireplace, a snowy window, soft garlands and fairy lights, empty space in the center for a character. No characters, no animals, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+A cozy magical Christmas room in a snowy wooden house, in the style of a classic 1990s hand-painted animated series: a warm fireplace, a big snowy window with a starry night sky, shelves with old books and colorful potion bottles, red and gold Christmas garlands, a small decorated Christmas tree in a corner, wide empty wooden floor in the center for a character. Painted backgrounds, soft gradients, warm and magical mood. No characters, no animals, no text, no logos. 16:9.
 ```
 
 Décor quiz (facultatif) → `decor_quiz.png`
 ```
-A calm corner of Santa's workshop with a big wooden table, soft warm light, a few wrapped presents, empty space in the center. No characters, no animals, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+A calm corner of a cozy magical Christmas room, in the style of a classic 1990s hand-painted animated series: a big wooden table, an old open book, a few wrapped presents, warm candle light, wide empty space in the center. Painted backgrounds, soft gradients. No characters, no animals, no text, no logos. 16:9.
 ```
 
 Décor ombres (facultatif) → `decor_ombres.png`
 ```
-Santa's workshop at night, soft dark blue light, snow falling outside the window, a few glowing lights, mysterious and cozy, empty space in the center. No characters, no animals, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+A snowy forest at night, in the style of a classic 1990s hand-painted animated series: deep blue starry sky, a big round moon, snowy fir trees, a few magical golden sparkles in the air, mysterious and cozy, wide empty space in the center. Painted backgrounds, soft gradients. No characters, no animals, no text, no logos. 16:9.
 ```
 
-Personnage 1 → `1_renne.png`
+Pour les 8 personnages : joins l'image de Louloup sorcier (fond vert) à chaque fois.
+
+Personnage 1 (le bonhomme de neige) → `1_bonhomme_de_neige.png`
 ```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute brown reindeer with antlers and a little red nose, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute round snowman with a carrot nose, a blue scarf and a little black hat, big friendly eyes and a happy smile, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
-Personnage 2 → `2_bonhomme_de_neige.png`
+Personnage 2 (le hibou) → `2_hibou.png`
 ```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute round snowman with a carrot nose, a red scarf and a little black hat, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
-```
-
-Personnage 3 → `3_cadeau.png`
-```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute wrapped Christmas present box with a big red bow and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute wise brown owl with big round eyes, a small red Christmas scarf, a happy smile, standing, full body visible, centered. Brown owl, not white. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
-Personnage 4 → `4_sapin.png` (fond magenta, car il est vert)
+Personnage 3 (le sapin (fond magenta, car il est vert)) → `3_sapin.png`
 ```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute decorated Christmas tree with colorful baubles, garlands and a golden star on top, with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
-```
-
-Personnage 5 → `5_lutin.png`
-```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute little Christmas elf child in a red and white outfit, holding a small wooden toy hammer, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute decorated Christmas tree with warm lights, colorful baubles and a big golden star on top, with a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid magenta background (#FF00FF), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
-Personnage 6 → `6_grelot.png`
+Personnage 4 (le balai) → `4_balai.png`
 ```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute golden jingle bell with a red ribbon and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
-```
-
-Personnage 7 → `7_pain_d_epices.png`
-```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute gingerbread man cookie with white icing and buttons, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute magic straw broom character with a red ribbon tied on its handle, a smiling face, big friendly eyes and a happy smile, floating, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
-Personnage 8 → `8_boule_de_noel.png`
+Personnage 5 (le cadeau) → `5_cadeau.png`
 ```
-Use the attached image (the grey wolf in his outfit on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute shiny red Christmas bauble ornament with a golden cap and a smiling face, big friendly eyes and a happy smile, full body visible, centered. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute wrapped Christmas present box, red paper with a big golden bow, a smiling face, big friendly eyes and a happy smile, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+```
+
+Personnage 6 (le chaudron) → `6_chaudron.png`
+```
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute round black cauldron character with purple bubbling potion and little purple bubbles, a smiling face, big friendly eyes and a happy smile, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+```
+
+Personnage 7 (le livre) → `7_livre.png`
+```
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute magic book character with a purple cover decorated with golden stars, slightly open, a smiling face on the cover, big friendly eyes and a happy smile, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+```
+
+Personnage 8 (la baguette) → `8_baguette.png`
+```
+Use the attached image (the grey wolf wizard on green background) ONLY as a style reference: same cartoon drawing style, same outline thickness, same soft flat colors, same proportions and size as him, ready to be animated like him. Do NOT draw the wolf. A cute magic wand character: a wooden wand with a sparkly golden star on top, a smiling face, big friendly eyes, little arms, a happy smile, full body visible, centered. No green on the character. Plain solid bright green background (#00FF00), no shadow, no ground, no text. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
 ```
 
 ---
@@ -153,36 +146,36 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 ## 3. Voix off ElevenLabs (un seul texte, une seule génération)
 
 ```
-[excited] Coucou les amis ! C'est moi Loulou !
-[cheerful] Tu as bien chanté avec moi dans l'atelier du Père Noël ?
+[excited] Coucou les amis ! C'est moi Loulou, le petit sorcier de Noël !
+[cheerful] Tu as bien chanté avec moi pour le Noël magique ?
 [excited] Alors maintenant…
 [excited] C'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
-[curious] Comment est le renne ?
-[happy] Il est rapide ! Bravo !
+[curious] Comment est le bonhomme de neige ?
+[happy] Il est tout rond ! Bravo !
 
-[curious] Qui fait « Brrr brrr » ?
-[happy] Le bonhomme de neige, il a froid !
+[curious] Qui fait « Hou hou » ?
+[happy] Le hibou à l'écharpe rouge, il est savant !
 
 [curious] Que fait le sapin ?
-[happy] Il allume ses guirlandes ! Super !
+[happy] Il s'illumine tout seul ! Super !
 
 [curious] Qui fait « Tchic tchic » ?
-[happy] Le cadeau, bien joué !
+[happy] Le cadeau au nœud doré, bien joué !
 
-[curious] Comment est le lutin ?
-[happy] Il est farceur ! Génial !
+[curious] Comment est le chaudron ?
+[happy] Il est bouillonnant, plein de bulles violettes ! Génial !
 
-[curious] Que fait le grelot ?
-[happy] Il sonne ! Bravo !
+[curious] Que fait le balai ?
+[happy] Il vole tout seul ! Bravo !
 
-[curious] Comment est la boule de Noël ?
-[happy] Elle est fragile ! Super !
+[curious] Comment est la baguette ?
+[happy] Elle est étincelante ! Super !
 
 [excited] Et la dernière question !
-[curious] Qui fait « Crounch crounch » ?
-[happy] Le pain d'épices ! Bien joué !
+[curious] Qui fait « Frrrt frrrt » ?
+[happy] Le livre magique ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !
 [cheerful] La semaine prochaine, on fait de la musique avec Loulou !
@@ -193,30 +186,47 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 [curious] Regarde bien l'ombre et devine qui c'est.
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le grelot ! Ding ding ding !
+[happy] C'est le hibou à l'écharpe rouge ! Hou hou !
 
 [curious] Et celle-ci, qui est-ce ?
-[happy] C'est le renne ! Hop hop hop !
+[happy] C'est le cadeau au nœud doré ! Tchic tchic !
 
 [curious] Qui se cache ici ?
-[happy] C'est le cadeau ! Tchic tchic !
+[happy] C'est le balai magique ! Fiouuu !
 
 [playful] Attention, celle-ci est plus difficile.
-[happy] C'est le sapin ! Ting ting ting !
+[happy] C'est le sapin brillant ! Ting ting !
 
 [curious] Et cette ombre-là ?
 [happy] C'est le bonhomme de neige ! Brrr brrr !
 
 [curious] Qui est-ce ?
-[happy] C'est la boule de Noël ! Cling cling !
+[happy] C'est la baguette étincelante ! Bling bling !
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le lutin ! Hihihi !
+[happy] C'est le chaudron aux bulles violettes ! Blop blop !
 
 [playful] Et la dernière, la plus difficile.
-[happy] C'est le bonhomme pain d'épices ! Crounch crounch !
+[happy] C'est le livre magique ! Frrrt frrrt !
 
 [excited] Bravo ! Tu as trouvé tout le monde !
-[cheerful] Tu es un vrai champion de Noël !
+[cheerful] Tu es un vrai petit sorcier de Noël !
 [warm] À très bientôt avec Loulou !
 ```
+
+---
+
+## Pour le montage (agent)
+Personnages (adjectif · cri · action) : bonhomme de neige tout rond · brrr · tremble de froid ; hibou savant · hou hou · compte les étoiles ; sapin brillant (fond magenta) · ting ting · s'illumine tout seul ; balai pressé · fiouuu · vole tout seul ; cadeau mystérieux · tchic tchic · se secoue ; chaudron bouillonnant · blop blop · prépare des potions ; livre magique · frrrt · tourne ses pages tout seul ; baguette étincelante · bling bling · fait des étincelles.
+
+Quiz (bonne réponse en gras) :
+1. Comment est le bonhomme de neige ? **tout rond** / pressé
+2. Qui fait « Hou hou » ? balai / **hibou**
+3. Que fait le sapin ? **il s'illumine** / il tremble
+4. Qui fait « Tchic tchic » ? chaudron / **cadeau**
+5. Comment est le chaudron ? pressé / **bouillonnant**
+6. Que fait le balai ? **il vole** / il dort
+7. Comment est la baguette ? toute ronde / **étincelante**
+8. Qui fait « Frrrt frrrt » ? **livre** / bonhomme de neige
+
+Ombres : hibou, cadeau, balai, sapin, bonhomme de neige, baguette, chaudron, livre.
