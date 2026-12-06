@@ -98,3 +98,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-05 : Louloup super-héros = armure rouge et or avec un double « LL » doré sur la poitrine (choix d'Ivan). Rester original : pas de rond lumineux sur la poitrine, pas de casque à visière.
 - 2026-12-06 : costumes des super-animaux choisis par Ivan (guépard argent G, lion tout doré, éléphant rouge E, aigle blanc et or A, kangourou bleu K + gants de boxe, chat jaune C, chien bleu et rouge cape C, souris noire masque noir). Écusson rond (pas de losange) pour le chien, pas de chauve-souris pour la souris : rester original.
 - 2026-12-06 : la demande Kaggle super-héros est partie 2 fois (push sur la branche de session ET sur main) → workflow kaggle-lancer limité à main. Pousser les runs/*.json sur main.
+- 2026-12-06 : décor super-héros = ville de nuit style dessin animé peint des années 90 (gratte-ciel art déco, ciel bleu nuit étoilé) d'après une image de référence d'Ivan.

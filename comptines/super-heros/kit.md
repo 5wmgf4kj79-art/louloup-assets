@@ -87,7 +87,7 @@ The same wolf character as the reference image (grey wolf, black glasses, same f
 
 Décor chanson → `decor_chanson.png`
 ```
-A colorful cartoon city for a children's superhero story: friendly rooftops, round buildings, a sunny blue sky with a few soft clouds, empty space in the center for a character. No characters, no animals, no text, no logos. Simple children's illustration, clean outlines, soft flat colors, no shiny highlights, no effects. 16:9.
+A big city at night seen from a rooftop terrace, in the style of a classic 1990s hand-painted animated series: deep navy blue and purple night sky full of small stars, tall elegant art deco skyscrapers with glowing yellow windows, soft blue haze between the buildings, a dark rooftop floor and a curvy iron railing in the foreground, wide empty space in the center for a character. Painted backgrounds, soft gradients, calm and magical mood. No characters, no animals, no text, no logos. 16:9.
 ```
 
 Décor quiz (facultatif) → `decor_quiz.png`
