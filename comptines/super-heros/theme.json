@@ -15,14 +15,14 @@
  "suivant": "l'atelier du Père Noël",
  "tenue_en": "a cute red and gold superhero armor suit with gold shoulder pads, gold gloves, gold belt, gold boots, a big gold \"LL\" emblem on the chest, no helmet, and black glasses",
  "actions": {
-  "1_guepard": "The cheetah superhero runs in place very fast, its little cape flapping behind it, it smiles and blinks.",
-  "2_lion": "The brave lion superhero stands proudly, puffs out its chest and shakes its mane, its cape waves, it smiles and blinks.",
-  "3_elephant": "The strong elephant superhero lifts its arms like a champion, swings its trunk, its cape waves, it smiles and blinks.",
-  "4_aigle": "The eagle superhero flaps its wings gently and hovers in place, its cape waves, it smiles and blinks.",
-  "5_kangourou": "The kangaroo superhero bounces happily up and down, its cape flapping, it smiles and blinks.",
-  "6_chat": "The agile cat superhero stretches and wiggles its tail playfully, its cape waves, it smiles and blinks.",
-  "7_chien": "The loyal dog superhero wags its tail happily and sniffs the air, its cape waves, it smiles and blinks.",
-  "8_souris": "The tiny mouse superhero twitches its nose and whiskers and wiggles its ears, its cape waves, it smiles and blinks."
+  "1_guepard": "The cheetah superhero in a silver suit runs in place very fast, it smiles and blinks.",
+  "2_lion": "The brave lion superhero in a gold suit stands proudly, puffs out its chest and shakes its mane, it smiles and blinks.",
+  "3_elephant": "The strong elephant superhero in a red suit lifts its arms like a champion and swings its trunk, it smiles and blinks.",
+  "4_aigle": "The eagle superhero in a white and gold suit flaps its wings gently and hovers in place, it smiles and blinks.",
+  "5_kangourou": "The kangaroo superhero in a blue suit bounces happily up and down and punches the air gently with its boxing gloves, it smiles and blinks.",
+  "6_chat": "The agile cat superhero in a yellow suit stretches and wiggles its tail playfully, it smiles and blinks.",
+  "7_chien": "The loyal dog superhero in a blue suit wags its tail happily and sniffs the air, its red cape waves, it smiles and blinks.",
+  "8_souris": "The tiny mouse superhero in a black suit and mask twitches its nose and whiskers and wiggles its ears, it smiles and blinks."
  },
  "quiz": [
   [
