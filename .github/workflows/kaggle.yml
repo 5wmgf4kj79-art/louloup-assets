@@ -2,6 +2,7 @@ name: kaggle-lancer
 # 1) Claude dépose une demande runs/*.json -> on envoie le notebook à Kaggle (Save & Run All)
 on:
   push:
+    branches: [main]
     paths: ['runs/*.json']
   workflow_dispatch:
     inputs:
