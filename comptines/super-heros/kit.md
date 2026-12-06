@@ -149,7 +149,8 @@ Use the attached image (the grey wolf superhero on green background) ONLY as a s
 ```
 [excited] Coucou les amis ! C'est moi Loulou, le super-héros rouge et or !
 [cheerful] Tu as bien chanté avec moi et mes amis super-héros ?
-[excited] Alors maintenant, c'est l'heure du quiz !
+[excited] Alors maintenant…
+[excited] C'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
 [curious] Comment est le guépard ?
@@ -173,7 +174,8 @@ Use the attached image (the grey wolf superhero on green background) ONLY as a s
 [curious] Comment est la souris ?
 [happy] La souris masquée est minuscule ! Super !
 
-[excited] Et la dernière question, qui fait « Ouaf ouaf » ?
+[excited] Et la dernière question !
+[curious] Qui fait « Ouaf ouaf » ?
 [happy] Le chien à la cape rouge ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !

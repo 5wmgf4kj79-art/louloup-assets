@@ -101,3 +101,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-06 : décor super-héros = ville de nuit style dessin animé peint des années 90 (gratte-ciel art déco, ciel bleu nuit étoilé) d'après une image de référence d'Ivan.
 - 2026-12-06 : maquette des décors super-héros (ville de nuit) validée par Ivan (A).
 - 2026-12-06 : Ivan veut que la chanson et la voix off parlent des costumes des personnages (couleur, lettre, cape, masque) → paroles et voix off super-héros réécrites. À faire dès le kit quand les personnages ont un look marqué.
+- 2026-12-06 : voix off : « Alors maintenant… » et « Et la dernière question ! » sur des lignes séparées → coupe propre pour les Shorts (à faire dans tous les kits).

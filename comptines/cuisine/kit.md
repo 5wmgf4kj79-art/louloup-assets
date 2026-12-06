@@ -155,7 +155,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 ```
 [excited] Coucou les amis ! C'est moi Loulou !
 [cheerful] Tu as bien chanté avec moi dans la cuisine ?
-[excited] Alors maintenant, c'est l'heure du quiz !
+[excited] Alors maintenant…
+[excited] C'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
 [curious] Comment est la carotte ?
@@ -179,7 +180,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 [curious] Comment est le citron ?
 [happy] Il est acide ! Super !
 
-[excited] Et la dernière question, qui fait « Miam miam » ?
+[excited] Et la dernière question !
+[curious] Qui fait « Miam miam » ?
 [happy] Le gâteau ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !

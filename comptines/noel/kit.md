@@ -155,7 +155,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 ```
 [excited] Coucou les amis ! C'est moi Loulou !
 [cheerful] Tu as bien chanté avec moi dans l'atelier du Père Noël ?
-[excited] Alors maintenant, c'est l'heure du quiz !
+[excited] Alors maintenant…
+[excited] C'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
 [curious] Comment est le renne ?
@@ -179,7 +180,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 [curious] Comment est la boule de Noël ?
 [happy] Elle est fragile ! Super !
 
-[excited] Et la dernière question, qui fait « Crounch crounch » ?
+[excited] Et la dernière question !
+[curious] Qui fait « Crounch crounch » ?
 [happy] Le pain d'épices ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !

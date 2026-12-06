@@ -155,7 +155,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 ```
 [excited] Coucou les amis ! C'est moi Loulou !
 [cheerful] Tu as bien chanté avec moi avec l'orchestre ?
-[excited] Alors maintenant, c'est l'heure du quiz !
+[excited] Alors maintenant…
+[excited] C'est l'heure du quiz !
 [playful] Ouvre grand tes oreilles !
 
 [curious] Comment est le tambour ?
@@ -179,7 +180,8 @@ Use the attached image (the grey wolf in his outfit on green background) ONLY as
 [curious] Comment est la guitare ?
 [happy] Elle est cool ! Super !
 
-[excited] Et la dernière question, qui fait « Plink plonk » ?
+[excited] Et la dernière question !
+[curious] Qui fait « Plink plonk » ?
 [happy] Le piano ! Bien joué !
 
 [excited] Bravo ! Tu as répondu à toutes les questions !
