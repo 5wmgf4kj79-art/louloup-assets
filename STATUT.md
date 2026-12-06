@@ -6,7 +6,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
 | sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
-| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | 1/12 (louloup.png) | — | — |
+| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | 9/12 (Louloup + 8 personnages ; manquent décor, chanson, voix off) | lancé (6 déc.) | — |
 | noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente | — | — |
 | orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
 | meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
