@@ -17,15 +17,18 @@ jobs:
       KAGGLE_USERNAME: navi1492
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
+        with: {fetch-depth: 0}
       - name: Trouver la demande
         id: req
         run: |
           if [ -n "${{ github.event.inputs.run_file }}" ]; then F="${{ github.event.inputs.run_file }}";
-          else F=$(git diff --name-only HEAD~1 HEAD -- 'runs/*.json' | tail -1); fi
+          else F=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" HEAD -- 'runs/*.json' | grep -E '^runs/[^/]+\.json$' | tail -1); fi
+          if [ -z "$F" ]; then echo "Aucune nouvelle demande"; exit 0; fi
           echo "file=$F" >> $GITHUB_OUTPUT; cat "$F"
       - run: pip install -q --upgrade kaggle
+        if: steps.req.outputs.file != ''
       - name: Envoyer à Kaggle et noter en cours
+        if: steps.req.outputs.file != ''
         run: |
           F="${{ steps.req.outputs.file }}"
           python3 .github/scripts/prepare.py "$F" /tmp/k

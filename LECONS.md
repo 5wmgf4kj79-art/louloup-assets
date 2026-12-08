@@ -108,3 +108,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-06 : consigne durable d'Ivan : créativité dans les chansons (paroles imaginatives, styles variés). Noël magique = electro swing (super-héros était en synthwave).
 - 8 déc. 2026 : Ivan ne veut plus de rappel tous les soirs. Notification seulement 1 fois par problème (demande Kaggle bloquée plus de 12 h, ou vrai problème nouveau), jamais répétée. Le blocage Kaggle super-héros est géré par sa session Claude Code.
 - 2026-12-08 : super-héros bloqué 66 h en QUEUED sur Kaggle (sans doute à cause du double envoi du 6 déc.) → relancé par workflow_dispatch, RUNNING tout de suite.
+- 2026-12-08 : bug robot : un commit de fusion faisait relire runs/fini/… (KeyError 'notebook') → kaggle-lancer ne prend plus que les nouveaux fichiers runs/<nom>.json ajoutés depuis le push précédent.
