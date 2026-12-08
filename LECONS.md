@@ -76,7 +76,7 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - Détourage sur fond chargé : rembg `isnet-anime` (https://huggingface.co/tomjackson2023/rembg/resolve/main/isnet-anime.onnx dans `~/.u2net/`) puis GrabCut initialisé par le masque, puis retirer sol et petits objets. Sur fond vert : chroma simple.
 - Rendu : 2 processus en parallèle (2 CPU) en coupant la timeline en deux, puis concat.
 - Synchro labiale « vraie » : LatentSync (Kaggle) ne reconnaît pas le visage de Louloup → ne pas réessayer. Kling Lip Sync pas encore testé.
-- Kaggle : les lancements en arrière-plan peuvent rester des heures en file d'attente (novembre 2026) mais ont fini par passer. Lancer le plus tôt possible.
+- Kaggle : les lancements en arrière-plan peuvent rester des heures en file d'attente. **Si QUEUED plus de 12 h : relancer la demande** (workflow kaggle-lancer en workflow_dispatch avec run_file) → nouvelle version, partie en RUNNING en 1 min le 8 déc. (après 66 h bloquée). Pas besoin d'Ivan.
 
 ## Journal
 - 2026-11-29 : Chanson seule V1→V5 (lèvres, allers-retours refusés, coupes + changements de plan validés).
@@ -107,3 +107,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-06 : Ivan : « arrête de décrire les vêtements dans les paroles, c'est mauvais. De la magie, de l'imagination. » → paroles = ce que fait le personnage, avec une chute rigolote ou magique (le cadeau cache un petit dragon, la baguette change la neige en caramel). Jamais de couleurs ni de vêtements dans les paroles ni dans la voix off.
 - 2026-12-06 : consigne durable d'Ivan : créativité dans les chansons (paroles imaginatives, styles variés). Noël magique = electro swing (super-héros était en synthwave).
 - 8 déc. 2026 : Ivan ne veut plus de rappel tous les soirs. Notification seulement 1 fois par problème (demande Kaggle bloquée plus de 12 h, ou vrai problème nouveau), jamais répétée. Le blocage Kaggle super-héros est géré par sa session Claude Code.
+- 2026-12-08 : super-héros bloqué 66 h en QUEUED sur Kaggle (sans doute à cause du double envoi du 6 déc.) → relancé par workflow_dispatch, RUNNING tout de suite.
