@@ -6,7 +6,7 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 | Thème (dossier) | Production | Publication | Kit | Fichiers d'Ivan | Kaggle | Montage |
 |---|---|---|---|---|---|---|
 | sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
-| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | complet 12/12 (6 déc. ; décors : toit = chanson + quiz, rue = ombres ; chanson 3:53 dont 35 s d'outro, paroles minutées dans `paroles_suno.srt` ; voix off 99,6 s vérifiée, tout y est) | relancé le 8 déc. 18 h 57 UTC (version 3, après ~66 h bloqué en file) → **en cours** (RUNNING à 18 h 58 UTC, ~3 h 30) | — |
+| super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | complet 12/12 (6 déc. ; décors : toit = chanson + quiz, rue = ombres ; chanson 3:53 dont 35 s d'outro, paroles minutées dans `paroles_suno.srt` ; voix off 99,6 s vérifiée, tout y est) | fini le 8 déc. 23 h 30 UTC (release res-super-heros_anim-202612082330) → `comptines/super-heros/anim/`, vérifié par planche : 7 clips de Louloup OK, 6 personnages OK ; **souris** (yeux fermés sous le masque ~2 s) et **kangourou** (le K devient X pendant le coup de poing) relancés le 8 déc. 23 h 40 UTC (`runs/super-heros_retouche.json`) | — |
 | noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente (0/12 au 8 déc.) | — | — |
 | orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
 | meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
