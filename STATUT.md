@@ -7,11 +7,11 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 |---|---|---|---|---|---|---|
 | sous-la-mer | sam. 5 déc. | 10 → 16 déc. | prêt | complet (12/12) | fini (2 déc., release res-sous-la-mer_anim-202612020008, vérifié : 7 clips + 8 personnages OK) → `comptines/sous-la-mer/anim/` | **livré (5 déc.)** → dépôt privé `louloup-videos/sous-la-mer/`, contrôle qualité passé |
 | super-heros | sam. 12 déc. | 17 → 23 déc. | prêt (5 déc.) | complet 12/12 (6 déc. ; décors : toit = chanson + quiz, rue = ombres ; chanson 3:53 dont 35 s d'outro, paroles minutées dans `paroles_suno.srt` ; voix off 99,6 s vérifiée, tout y est) | fini le 8 déc. 23 h 30 UTC (release res-super-heros_anim-202612082330) → `comptines/super-heros/anim/`, vérifié par planche : 7 clips de Louloup OK, 6 personnages OK ; **souris** (yeux fermés sous le masque ~2 s) et **kangourou** (le K devient X pendant le coup de poing) retouchés (release res-super-heros_retouche-202612090033) : K toujours lisible, souris yeux ouverts presque tout le temps (2 clignements courts) → **animations complètes, prêtes pour le montage** (anciennes versions dans `anim/personnages/v1/`) | **en cours** : J1 Chanson seule montée le 9 déc. (3:28, contrôle qualité fait), envoyée à Ivan (« très bien »). 9 déc. : Ivan demande **une 2e action par animal** + **nouvelles animations de Louloup** (envol, danse, pose de héros) pour l'intro et les passages musicaux → faites sur Kaggle (release res-super-heros_extras-202612091121, `anim/personnages/*_b.mp4` + `anim/louloup_extras/`), vérifiées par planche ; J1 Chanson seule v2 (intro avec les animations Wan de Louloup) **refusée** (« horrible », yeux bizarres) → v3 façon Sous la mer (intro : Louloup parle / danse + les amis sur « 3, 2, 1 » ; couplets : action 1 / action 2) mais retouche des clignements **refusée** → **v4** = v3 avec le Louloup d'origine (sans retouche des yeux). Envoyée à Ivan, en attente de son avis |
-| noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente (0/12 au 8 déc.) | — | — |
-| orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente | — | — |
-| meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente | — | — |
-| cuisine | sam. 9 janv. | 14 → 20 janv. | prêt | en attente | — | — |
-| maison | sam. 16 janv. | 21 → 27 janv. | prêt | en attente | — | — |
+| noel | sam. 19 déc. | 24 → 30 déc. | prêt | en attente (0/12 au 9 déc.) | — | — |
+| orchestre | sam. 26 déc. | 31 déc. → 6 janv. | prêt | en attente (0/12 au 9 déc.) | — | — |
+| meteo | sam. 2 janv. | 7 → 13 janv. | prêt | en attente (0/12 au 9 déc.) | — | — |
+| cuisine | sam. 9 janv. | 14 → 20 janv. | prêt | en attente (0/12 au 9 déc.) | — | — |
+| maison | sam. 16 janv. | 21 → 27 janv. | prêt | en attente (0/12 au 9 déc.) | — | — |
 
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
