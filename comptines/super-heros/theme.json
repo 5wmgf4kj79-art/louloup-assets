@@ -115,5 +115,51 @@
   "7_chien",
   "3_elephant",
   "5_kangourou"
- ]
+ ],
+ "extras": {
+  "1_guepard_b": [
+   "1_guepard",
+   "The cheetah superhero in a silver suit runs super fast in a small circle around the center like a flash, then stops. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "2_lion_b": [
+   "2_lion",
+   "The lion superhero in a gold suit lets out a big friendly roar, mouth wide open, its mane puffing up proudly. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "3_elephant_b": [
+   "3_elephant",
+   "The elephant superhero in a red suit raises its trunk high and trumpets happily, then flexes its strong arms like a champion. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "4_aigle_b": [
+   "4_aigle",
+   "The eagle superhero in a white and gold suit takes off, flies up in a small circle above, then lands softly back in the same place. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "5_kangourou_b": [
+   "5_kangourou",
+   "The kangaroo superhero in a blue suit makes two big high jumps, very bouncy and joyful, its boxing gloves stay low so the letter on its chest is always visible. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "6_chat_b": [
+   "6_chat",
+   "The cat superhero in a yellow suit does a graceful acrobatic jump with a little flip and lands softly on its feet. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "7_chien_b": [
+   "7_chien",
+   "The dog superhero in a blue suit sniffs around happily, wags its tail very fast and jumps with joy, its red cape waves. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "8_souris_b": [
+   "8_souris",
+   "The tiny mouse superhero in a black suit tiptoes sneakily to the side and back like a little ninja, its big eyes stay wide open and visible inside the mask. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "louloup_envol": [
+   "louloup",
+   "The grey wolf superhero in red and gold armor bends his knees, raises one fist and flies up high like a superhero, then flies back down and lands softly. His black glasses stay on. Then it comes back to the exact same pose as the first frame. He smiles."
+  ],
+  "louloup_danse": [
+   "louloup",
+   "The grey wolf superhero in red and gold armor dances happily: a few groovy steps from side to side, swinging his arms to the beat. His black glasses stay on, the LL emblem stays visible. Then it comes back to the exact same pose as the first frame. He smiles."
+  ],
+  "louloup_heros": [
+   "louloup",
+   "The grey wolf superhero in red and gold armor strikes a proud superhero pose, fists on his hips, chest out, chin up, the wind blowing his fur. His black glasses stay on. Then it comes back to the exact same pose as the first frame. He smiles and blinks."
+  ]
+ }
 }
