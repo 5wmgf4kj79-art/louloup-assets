@@ -55,7 +55,36 @@ def lou_frame_idx(clip, i, mir):
 # --- personnages plein écran (boucles parfaites 16 fps)
 names = ['1_guepard', '2_lion', '3_elephant', '4_aigle', '5_kangourou', '6_chat', '7_chien', '8_souris']
 import chars as CH   # personnages sur fond vert incrustés sur le décor (à partir de Sous la mer)
-def char_frame(n, lt, dur=None): return CH.char_frame(n, lt, dur)
+def char_frame(n, lt, dur=None, mode='ab'): return CH.char_frame(n, lt, dur, mode=mode)
+
+
+# --- nouvelles animations de Louloup (Wan 2.2, 768x432, 16 i/s, boucle : même image au début et à la fin)
+EXTRAS = {}
+def extra_frames(n):
+    if n not in EXTRAS:
+        cap = cv2.VideoCapture(f'{CFG.WORK}/extras/{n}.mp4'); fr = []
+        while True:
+            ok, f = cap.read()
+            if not ok: break
+            fr.append(f)
+        EXTRAS[n] = fr
+    return EXTRAS[n]
+# même taille et même place que Louloup des clips (pieds et centre alignés)
+XS = 836 / 395; XW, XH = int(768 * XS), int(432 * XS); XX, XY = int(935 - 372 * XS), int(950.6 - 413 * XS)
+def extra_at(n, pos):
+    fr = extra_frames(n); i = min(int(pos), len(fr) - 1); f = fr[i].astype(np.int32)
+    b, g, r = f[..., 0], f[..., 1], f[..., 2]
+    key = (g > 150) & (g > r + 60) & (g > b + 60)
+    spill = (g > r) & (g > b) & ~key
+    f[..., 1] = np.where(spill, np.maximum(r, b), g)
+    a = cv2.GaussianBlur(np.where(key, 0, 255).astype(np.uint8), (3, 3), 0)
+    f = cv2.resize(f.astype(np.uint8), (XW, XH), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    a = (cv2.resize(a, (XW, XH), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255)[..., None]
+    out = bg.copy()
+    y0, y1 = max(XY, 0), min(XY + XH, H); x0, x1 = max(XX, 0), min(XX + XW, W)
+    sf = f[y0 - XY:y1 - XY, x0 - XX:x1 - XX]; sa = a[y0 - XY:y1 - XY, x0 - XX:x1 - XX]
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - sa) + sf * sa
+    return out.astype(np.uint8)
 
 # --- carton titre
 font_big = ImageFont.truetype(FONT, 120)
@@ -85,11 +114,12 @@ C_ = lambda ve: ('S', '5_chante', 14, ve)          # bouche qui bouge 14 -> 90
 P_ = lambda ve: ('S', '7_parle_ecoute', 30, ve)    # bouche qui bouge 33 -> 90
 D_ = ('D', '6_danse_marche', 2, None)              # instrumental : danse jouée vers l'avant (vitesse 1)
 T = [(0, 4.55, 'titre'),
-     (4.55, 8.30, C_(7.9)), (8.30, 11.07, D_), (11.07, 13.50, P_(13.4)), (13.50, 17.60, C_(17.0)), (17.60, 20.21, D_),   # intro
-     (20.21, 23.46, P_(22.7)), (23.46, 27.49, C_(26.5)), (27.49, 30.89, P_(30.5)), (30.89, 35.60, C_(35.3)), (35.60, 38.27, D_),  # refrain 1
+     (4.55, 9.61, ('X', 'louloup_heros', 1.0)), (9.61, 14.67, ('X', 'louloup_danse', 1.0)),       # intro parlée : nouvelles animations
+     (14.67, 20.21, ('X', 'louloup_envol', 0.91)),                                                    # « on s'envole » : il décolle vers 16,4 s
+     (20.21, 23.46, P_(22.7)), (23.46, 27.49, C_(26.5)), (27.49, 30.89, P_(30.5)), (30.89, 35.60, C_(35.3)), (35.60, 38.27, ('X', 'louloup_danse', 1.0)),  # refrain 1
      (38.27, 52.73, 'C:1_guepard'), (52.73, 66.58, 'C:2_lion'),            # couplet 1
      (66.58, 80.97, 'C:3_elephant'), (80.97, 96.30, 'C:4_aigle'),          # couplet 2
-     (96.30, 99.46, P_(98.6)), (99.46, 103.47, C_(103.0)), (103.47, 106.73, P_(106.4)), (106.73, 111.40, C_(110.9)), (111.40, 113.56, D_),  # refrain 2
+     (96.30, 99.46, P_(98.6)), (99.46, 103.47, C_(103.0)), (103.47, 106.73, P_(106.4)), (106.73, 111.40, C_(110.9)), (111.40, 113.56, ('X', 'louloup_heros', 1.0)),  # refrain 2
      (113.56, 127.78, 'C:5_kangourou'), (127.78, 141.58, 'C:6_chat'),      # couplet 3
      (141.58, 155.72, 'C:7_chien'), (155.72, 170.10, 'C:8_souris'),        # couplet 4
      (170.10, 173.86, P_(173.8)),                                          # pont : 5, 4, 3, 2, 1
@@ -104,7 +134,7 @@ T.append((o, DUR, 'B:bravo'))   # applaudit, clip joué une fois vers l'avant
 FIN_TITRE = o
 
 CAD = {'L': (1.0, 960, 540), 'M': (1.3, 960, 560), 'G': (1.8, 960, 420)}
-SEQ = iter('LMLGM' + 'LMLML' + 'GMLML' + 'MGL' + 'ML')   # jamais 2 fois le même cadrage de suite, G rare
+SEQ = iter('LML' + 'GMLML' + 'GMLML' + 'MGL' + 'ML')   # l'envol (3e) toujours en plan large   # jamais 2 fois le même cadrage de suite, G rare
 FRAMING = {}
 for e in T:
     if isinstance(e[2], tuple): FRAMING[e] = next(SEQ)
@@ -135,10 +165,14 @@ def render(t):
     lt = t - a
     if k == 'titre':
         s, y = bounce(lt); return title_img(s, y)
+    if isinstance(k, tuple) and k[0] == 'X':
+        return cam(extra_at(k[1], lt * 16 * k[2]), e, lt)
     if isinstance(k, tuple):
         sp = speed_of(a, b, k)
         return cam(lou_at(k[1], min(118, k[2] + lt * 24 * sp)), e, lt)
-    if k.startswith('C:'): return char_frame(k[2:], lt, b - a)
+    if k.startswith('C:'):
+        mode = 'ab' if b - a > 4 else ('a' if a >= CUT0 else 'b')   # couplets : alternance ; pont : 2e action ; défilé : 1re
+        return char_frame(k[2:], lt, b - a, mode)
     if k == 'B:bravo':   # 4_applaudit_saute, images 2 -> 118
         f = 2 + (118 - 2) * min(1, lt / (b - a)); return lou_at('4_applaudit_saute', f)
 
