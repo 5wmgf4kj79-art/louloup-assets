@@ -25,6 +25,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Bouche qui bouge : `5_chante` images 14→90, `7_parle_ecoute` 33→90 (fermée vers 50→66). Les autres clips ont la bouche fermée ou figée.
 - Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
+- Ne pas animer Louloup avec Wan 2.2 I2V (clé `extras`) : yeux et lunettes abîmés, refusé le 9 déc. Seulement ses 7 clips Wan Animate.
 
 ## Chanson seule (validée en V5)
 - Carton titre (décor flou + titre jaune qui rebondit) jusqu'à la 1re parole.
@@ -113,3 +114,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-09 : Ivan demande de monter la Chanson seule en avance (mardi) pour pouvoir corriger avant samedi. Montée avec les réglages validés + vitesse auto pour la bouche, danse sans aller-retour.
 - 2026-12-09 : Chanson seule super-héros : « très bien ». Mais boucles de 5 s des animaux trop répétitives → **2 actions par animal** (la 2e illustre la 2e ligne du couplet / le cri), enchaînées sans coupure (même image au début et à la fin). Intro de la chanson (paroles parlées, synchro labiale fausse) : utiliser de **nouvelles animations de Louloup** (s'envole et revient, danse, pose de héros) faites comme les personnages (Wan 2.2 I2V, clé `extras` de theme.json : nom -> [image du dépôt, action]).
 - 2026-12-09 : Chanson seule v2 : intro (paroles parlées) = louloup_heros → louloup_danse → louloup_envol (décolle sur « on s'envole », plan large) ; instrumentaux = danse / héros ; couplets = boucles entières action 1 / action 2 en alternance (même cadrage pour les deux, sans saut de taille) ; pont = action 2 ; défilé final = action 1.
+- 2026-12-09 : **refusé** : Chanson seule v2 avec les animations Wan 2.2 de Louloup (envol, danse, pose de héros) : « horrible », yeux bizarres (Wan 2.2 I2V abîme les yeux et les lunettes de Louloup). **Ne plus animer Louloup avec Wan 2.2 I2V** ; garder ses 7 clips Wan Animate. Modèle validé = Sous la mer : mélange Louloup chante / parle / danse + plans courts des amis qui bougent.

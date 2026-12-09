@@ -114,12 +114,13 @@ C_ = lambda ve: ('S', '5_chante', 14, ve)          # bouche qui bouge 14 -> 90
 P_ = lambda ve: ('S', '7_parle_ecoute', 30, ve)    # bouche qui bouge 33 -> 90
 D_ = ('D', '6_danse_marche', 2, None)              # instrumental : danse jouée vers l'avant (vitesse 1)
 T = [(0, 4.55, 'titre'),
-     (4.55, 9.61, ('X', 'louloup_heros', 1.0)), (9.61, 14.67, ('X', 'louloup_danse', 1.0)),       # intro parlée : nouvelles animations
-     (14.67, 20.21, ('X', 'louloup_envol', 0.91)),                                                    # « on s'envole » : il décolle vers 16,4 s
-     (20.21, 23.46, P_(22.7)), (23.46, 27.49, C_(26.5)), (27.49, 30.89, P_(30.5)), (30.89, 35.60, C_(35.3)), (35.60, 38.27, ('X', 'louloup_danse', 1.0)),  # refrain 1
+     (4.55, 8.30, P_(7.9)), (8.30, 11.07, D_), (11.07, 13.50, P_(13.4)),               # intro parlée : Louloup parle (pas chante), danse
+     (13.50, 14.52, 'C:4_aigle'), (14.52, 15.54, 'C:7_chien'), (15.54, 16.56, 'C:5_kangourou'), (16.56, 17.60, 'C:1_guepard'),  # « 3, 2, 1… on s'envole » : les amis bougent
+     (17.60, 20.21, D_),
+     (20.21, 23.46, P_(22.7)), (23.46, 27.49, C_(26.5)), (27.49, 30.89, P_(30.5)), (30.89, 35.60, C_(35.3)), (35.60, 38.27, D_),  # refrain 1
      (38.27, 52.73, 'C:1_guepard'), (52.73, 66.58, 'C:2_lion'),            # couplet 1
      (66.58, 80.97, 'C:3_elephant'), (80.97, 96.30, 'C:4_aigle'),          # couplet 2
-     (96.30, 99.46, P_(98.6)), (99.46, 103.47, C_(103.0)), (103.47, 106.73, P_(106.4)), (106.73, 111.40, C_(110.9)), (111.40, 113.56, ('X', 'louloup_heros', 1.0)),  # refrain 2
+     (96.30, 99.46, P_(98.6)), (99.46, 103.47, C_(103.0)), (103.47, 106.73, P_(106.4)), (106.73, 111.40, C_(110.9)), (111.40, 113.56, D_),  # refrain 2
      (113.56, 127.78, 'C:5_kangourou'), (127.78, 141.58, 'C:6_chat'),      # couplet 3
      (141.58, 155.72, 'C:7_chien'), (155.72, 170.10, 'C:8_souris'),        # couplet 4
      (170.10, 173.86, P_(173.8)),                                          # pont : 5, 4, 3, 2, 1
@@ -134,7 +135,7 @@ T.append((o, DUR, 'B:bravo'))   # applaudit, clip joué une fois vers l'avant
 FIN_TITRE = o
 
 CAD = {'L': (1.0, 960, 540), 'M': (1.3, 960, 560), 'G': (1.8, 960, 420)}
-SEQ = iter('LML' + 'GMLML' + 'GMLML' + 'MGL' + 'ML')   # l'envol (3e) toujours en plan large   # jamais 2 fois le même cadrage de suite, G rare
+SEQ = iter('LMLG' + 'LMLML' + 'GMLML' + 'MGL' + 'ML')   # jamais 2 fois le même cadrage de suite, G rare
 FRAMING = {}
 for e in T:
     if isinstance(e[2], tuple): FRAMING[e] = next(SEQ)
@@ -172,6 +173,7 @@ def render(t):
         return cam(lou_at(k[1], min(118, k[2] + lt * 24 * sp)), e, lt)
     if k.startswith('C:'):
         mode = 'ab' if b - a > 4 else ('a' if a >= CUT0 else 'b')   # couplets : alternance ; pont : 2e action ; défilé : 1re
+        if mode == 'b': lt += 0.5   # plans courts : on démarre la 2e action en plein mouvement
         return char_frame(k[2:], lt, b - a, mode)
     if k == 'B:bravo':   # 4_applaudit_saute, images 2 -> 118
         f = 2 + (118 - 2) * min(1, lt / (b - a)); return lou_at('4_applaudit_saute', f)
