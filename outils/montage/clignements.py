@@ -34,5 +34,13 @@ def corriger(frames):
         xa, xb = max(cx - 95, 0), min(cx + 95, frames[i].shape[1])
         m = np.zeros(frames[i].shape[:2], np.float32); m[ya:yb, xa:xb] = 1
         m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]
-        out[i] = (frames[j] * m + frames[i] * (1 - m)).astype(np.uint8)
+        # recaler l'image voisine sur la tête de l'image à corriger (sinon lunettes en double)
+        ra, rb = y0, y0 + int(0.45 * h)
+        ga = cv2.cvtColor(frames[j][ra:rb, xa:xb], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        gb = cv2.cvtColor(frames[i][ra:rb, xa:xb], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        (dx, dy), _ = cv2.phaseCorrelate(ga, gb)
+        M = np.float32([[1, 0, dx], [0, 1, dy]])
+        don = cv2.warpAffine(frames[j], M, (frames[j].shape[1], frames[j].shape[0]), borderMode=cv2.BORDER_REPLICATE)
+        m = cv2.warpAffine(m[..., 0], M, (m.shape[1], m.shape[0]))[..., None]
+        out[i] = (don * m + frames[i] * (1 - m)).astype(np.uint8)
     return out, sorted(bad)
