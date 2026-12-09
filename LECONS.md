@@ -11,6 +11,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Suno
 - **Paroles : imagination et magie, jamais de description des vêtements/couleurs** (refusé le 6 déc.). Chaque 2e ligne = une petite surprise drôle ou magique.
 - **Style musical moderne, jamais « comptine »** : on modernise (espace = électro). Un genre actuel différent chaque semaine (pop-rock 2000, électro-pop, disco-funk, house…). Ne pas écrire « children's song », ukulélé, glockenspiel.
+- **Super-héros (9 déc.) : musique « horrible » et paroles « très mauvaises »** (style « 80s synthwave superhero anthem », paroles qui listent les costumes, les lettres et des onomatopées « zoum zoum zoum / boing boing boing », intro parlée « Allô, allô… 3, 2, 1 »). **Plus jamais ce genre de paroles ni ce style.** Prendre modèle sur Sous la mer (validée).
 - **Toujours la persona Suno « Voix de Louloup »** (la voix des premières comptines). Le kit doit le rappeler en gros avant de générer, sinon la voix change et Ivan gaspille ses crédits.
 
 ## Les images d'Ivan
@@ -26,6 +27,9 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
 - **Ne jamais retoucher les clignements des yeux de Louloup** : la correction du 9 déc. (yeux d'une image voisine) a été jugée « ultra bizarre ». Garder ses 7 clips tels quels.
+- **Synchro labiale = méthode Sous la mer** : clip joué à vitesse normale (24 i/s), images entières, sans fondu ni vitesse variable (la vitesse auto + fondu du 9 déc. = « synchro horrible »).
+- Gros plans : liseré vert visible → alpha érodé de 2 px + suppression du vert sur le bord (sans toucher au jaune).
+- Personnage qui sort par le haut de son clip (saut, envol) : caler le haut du clip sur le haut de l'écran (sinon la tête disparaît au milieu du décor, « très bizarre »). Fait dans `chars.py` (super-héros).
 - Ne pas animer Louloup avec Wan 2.2 I2V (clé `extras`) : yeux et lunettes abîmés, refusé le 9 déc. Seulement ses 7 clips Wan Animate.
 
 ## Chanson seule (validée en V5)
@@ -117,3 +121,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-09 : Chanson seule v2 : intro (paroles parlées) = louloup_heros → louloup_danse → louloup_envol (décolle sur « on s'envole », plan large) ; instrumentaux = danse / héros ; couplets = boucles entières action 1 / action 2 en alternance (même cadrage pour les deux, sans saut de taille) ; pont = action 2 ; défilé final = action 1.
 - 2026-12-09 : **refusé** : Chanson seule v2 avec les animations Wan 2.2 de Louloup (envol, danse, pose de héros) : « horrible », yeux bizarres (Wan 2.2 I2V abîme les yeux et les lunettes de Louloup). **Ne plus animer Louloup avec Wan 2.2 I2V** ; garder ses 7 clips Wan Animate. Modèle validé = Sous la mer : mélange Louloup chante / parle / danse + plans courts des amis qui bougent.
 - 2026-12-09 : **refusé** : retouche des clignements de Louloup (« ultra bizarre, tu ajoutes des nouveautés que je n'ai pas demandées »). Règle : faire comme Sous la mer, ne rien inventer, ne changer que ce qu'Ivan demande.
+- 2026-12-09 : Chanson seule v4 : liseré vert sur les gros plans de Louloup, tête de l'aigle (et d'autres) coupée dans le décor quand il saute, synchro labiale « horrible », musique et paroles « horribles » (gardées car déjà faites) → v5 : synchro comme Sous la mer, bord nettoyé, haut des clips calé sur le haut de l'écran.

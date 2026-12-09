@@ -40,7 +40,9 @@ def lou_frame_idx(clip, i, mir):
     key = (g > 150) & (g > r + 60) & (g > b + 60)
     spill = (g > r) & (g > b) & ~key
     f[..., 1] = np.where(spill, np.maximum(r, b), g)
-    a = np.where(key, 0, 255).astype(np.uint8)
+    bord = (cv2.dilate(key.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0) & ~key   # bord de Louloup : plus aucun reflet vert
+    f[..., 1] = np.where(bord & (f[..., 1] > (r + b) // 2), (r + b) // 2, f[..., 1])
+    a = cv2.erode(np.where(key, 0, 255).astype(np.uint8), np.ones((5, 5), np.uint8))   # enlève le liseré vert (gros plans)   # enlève le liseré vert (gros plans)
     if mir: f = f[:, ::-1].copy(); a = a[:, ::-1].copy()
     f = cv2.resize(f.astype(np.uint8), (LW, LH), interpolation=cv2.INTER_LANCZOS4)
     a = cv2.resize(cv2.GaussianBlur(a, (3, 3), 0), (LW, LH), interpolation=cv2.INTER_LINEAR)
@@ -168,15 +170,15 @@ def render(t):
         s, y = bounce(lt); return title_img(s, y)
     if isinstance(k, tuple) and k[0] == 'X':
         return cam(extra_at(k[1], lt * 16 * k[2]), e, lt)
-    if isinstance(k, tuple):
-        sp = speed_of(a, b, k)
-        return cam(lou_at(k[1], min(118, k[2] + lt * 24 * sp)), e, lt)
+    if isinstance(k, tuple):   # comme Sous la mer : vitesse normale, images entières, pas de fondu
+        st = max(0, min(k[2], 120 - int((b - a) * 24)))
+        return cam(lou_frame_idx(k[1], min(120, st + int(lt * 24)), False), e, lt)
     if k.startswith('C:'):
         mode = 'ab' if b - a > 4 else ('a' if a >= CUT0 else 'b')   # couplets : alternance ; pont : 2e action ; défilé : 1re
         if mode == 'b': lt += 0.5   # plans courts : on démarre la 2e action en plein mouvement
         return char_frame(k[2:], lt, b - a, mode)
     if k == 'B:bravo':   # 4_applaudit_saute, images 2 -> 118
-        f = 2 + (118 - 2) * min(1, lt / (b - a)); return lou_at('4_applaudit_saute', f)
+        f = 2 + (118 - 2) * min(1, lt / (b - a)); return lou_frame_idx('4_applaudit_saute', int(f), False)
 
 if __name__ == '__main__':
     out = sys.argv[1]

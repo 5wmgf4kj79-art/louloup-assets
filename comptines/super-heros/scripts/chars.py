@@ -28,9 +28,13 @@ def _load(n):
     ys, xs = np.where(union); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     s = min(BOX_H * H / (y1 - y0), BOX_W * W / (x1 - x0))
     fr0 = clips['a'][0]
+    coupe = y0 <= 2   # le personnage sort par le haut du clip (saut, envol) : le haut du clip = le haut de l'écran, sinon la tête disparaît au milieu du décor
     pad = 6; y0, x0 = max(0, y0 - pad), max(0, x0 - pad); y1, x1 = min(fr0.shape[0], y1 + pad), min(fr0.shape[1], x1 + pad)
+    if coupe:
+        sol = CY + BOX_H * H / 2                     # pieds au même niveau que les autres personnages
+        s = min(sol / (y1 - y0), BOX_W * W / (x1 - x0))
     cw, ch = int((x1 - x0) * s), int((y1 - y0) * s)
-    px, py = (W - cw) // 2, CY - ch // 2
+    px, py = (W - cw) // 2, (int(sol) - ch if coupe else CY - ch // 2)
     out = {}
     for k in clips:
         out[k] = []
