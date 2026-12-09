@@ -25,6 +25,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Bouche qui bouge : `5_chante` images 14→90, `7_parle_ecoute` 33→90 (fermée vers 50→66). Les autres clips ont la bouche fermée ou figée.
 - Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
+- **Yeux vides quand Louloup cligne** (clips Wan Animate : lunettes blanches sans yeux pendant 3-5 images) = « bizarre dans les yeux » (Ivan, 9 déc.). Toujours corriger avec `outils/montage/clignements.py` (`corriger(frames)` : bande des yeux reprise d'une image voisine) sur 5_chante, 6_danse_marche, 7_parle_ecoute… (pas 4_applaudit : yeux fermés « heureux », corrects).
 - Ne pas animer Louloup avec Wan 2.2 I2V (clé `extras`) : yeux et lunettes abîmés, refusé le 9 déc. Seulement ses 7 clips Wan Animate.
 
 ## Chanson seule (validée en V5)

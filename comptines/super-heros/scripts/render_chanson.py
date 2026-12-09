@@ -21,6 +21,8 @@ def load(path, w=None, h=None):
 
 # --- Louloup : boucles aller-retour de la partie utile
 lou_src = {k: load(RES + k + '.mp4') for k in ['5_chante', '7_parle_ecoute', '6_danse_marche', '4_applaudit_saute']}
+from clignements import corriger   # yeux vides quand Louloup cligne -> bande des yeux d'une image voisine
+for _k in ['5_chante', '7_parle_ecoute', '6_danse_marche']: lou_src[_k] = corriger(lou_src[_k])[0]   # (4_applaudit : yeux fermés « heureux », corrects)
 parts = {'chante': ('5_chante', 14, 90), 'parle': ('7_parle_ecoute', 30, 90),
          'danse': ('6_danse_marche', 0, 120), 'bravo': ('4_applaudit_saute', 0, 120)}
 def pingpong(a, b): return list(range(a, b + 1)) + list(range(b - 1, a, -1))
