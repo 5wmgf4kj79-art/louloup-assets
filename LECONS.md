@@ -110,3 +110,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-08 : super-héros bloqué 66 h en QUEUED sur Kaggle (sans doute à cause du double envoi du 6 déc.) → relancé par workflow_dispatch, RUNNING tout de suite.
 - 2026-12-08 : bug robot : un commit de fusion faisait relire runs/fini/… (KeyError 'notebook') → kaggle-lancer ne prend plus que les nouveaux fichiers runs/<nom>.json ajoutés depuis le push précédent.
 - 2026-12-09 : Kaggle : pour un personnage masqué, préciser « its big eyes stay wide open » dans l'action (sinon il ferme les yeux longtemps) ; pour une lettre sur la poitrine, garder les bras le long du corps (sinon la lettre se déforme). Retouche de 2 personnages = ~1 h avec SEULEMENT + FAIRE_LOULOUP false.
+- 2026-12-09 : Ivan demande de monter la Chanson seule en avance (mardi) pour pouvoir corriger avant samedi. Montée avec les réglages validés + vitesse auto pour la bouche, danse sans aller-retour.
