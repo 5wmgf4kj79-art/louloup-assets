@@ -31,6 +31,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - **Passages parlés (intro)** : `7_parle_ecoute` ferme la bouche 2 fois au milieu (images 50→61 et après 86) → synchro « catastrophique » sur une phrase continue. Pour une phrase parlée continue : `5_chante` (bouche qui bouge sans arrêt 14→89), calé sur la **voix isolée** (demucs `--two-stems=vocals`) : bouche ouverte = voix présente, bouche fermée quand la voix s'arrête (jamais Louloup qui danse bouche fermée pendant qu'il parle).
 - Gros plans : liseré vert visible → alpha érodé de 2 px + suppression du vert sur le bord (sans toucher au jaune).
 - Personnage qui sort par le haut de son clip (saut, envol) : caler le haut du clip sur le haut de l'écran (sinon la tête disparaît au milieu du décor, « très bizarre »). Fait dans `chars.py` (super-héros).
+- **Louloup avec une lettre sur la tenue (« LL ») : jamais en miroir** (quiz, jeu, miniatures), sinon la lettre se lit à l'envers. `quiz_gfx.lou_rgba(..., mirror=False)` ; pendant le compte à rebours du quiz, `1_attente_coucou` au lieu de `2_montre` (non miroir, il montrerait le bord de l'écran).
 - Ne pas animer Louloup avec Wan 2.2 I2V (clé `extras`) : yeux et lunettes abîmés, refusé le 9 déc. Seulement ses 7 clips Wan Animate.
 
 ## Chanson seule (validée en V5)
@@ -125,3 +126,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-09 : Chanson seule v4 : liseré vert sur les gros plans de Louloup, tête de l'aigle (et d'autres) coupée dans le décor quand il saute, synchro labiale « horrible », musique et paroles « horribles » (gardées car déjà faites) → v5 : synchro comme Sous la mer, bord nettoyé, haut des clips calé sur le haut de l'écran.
 - 2026-12-10 : v5 « presque bien » mais synchro du début (premières phrases parlées) « catastrophique » → v6 : intro calée sur la voix isolée (5_chante, 97 % des images bouche = voix).
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
+- 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
