@@ -37,6 +37,6 @@ class Plan:
             p = it[k - 1]; al = (tt - t0) / (3 / 24)
             img = cv2.addWeighted(G.lou_frames(p[2])[int(p[3][-1][1])], 1 - al, img, al, 0)
         return img
-    def rgba(self, tt, h=640, mirror=True):
+    def rgba(self, tt, h=640, mirror=False):
         G._lc['__tmp'] = [self.frame(tt)]
         return G.lou_rgba('__tmp', 0, h, mirror)

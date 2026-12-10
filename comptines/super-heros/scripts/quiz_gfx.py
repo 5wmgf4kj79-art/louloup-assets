@@ -45,7 +45,7 @@ def lou_frames(clip):
             fr.append(f)
         _lc[clip]=fr
     return _lc[clip]
-def lou_rgba(clip,i,h=640,mirror=True):
+def lou_rgba(clip,i,h=640,mirror=False):   # pas de miroir : le « LL » de Louloup se lirait à l'envers
     f=lou_frames(clip)[i].astype(int); b,g,r=f[...,0],f[...,1],f[...,2]
     key=(g>150)&(g>r+60)&(g>b+60); spill=(g>r)&(g>b)&~key; f[...,1]=np.where(spill,np.maximum(r,b),g)
     a=cv2.GaussianBlur(np.where(key,0,255).astype(np.uint8),(3,3),0)

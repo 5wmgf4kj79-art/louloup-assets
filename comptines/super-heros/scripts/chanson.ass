@@ -11,9 +11,9 @@ Style: T,Fredoka Light,54,&H003FD2FF,&H003FD2FF,&H006B3A1B,&H00000000,-1,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:04.58,0:00:08.10,P,,0,0,0,,Allô, allô, ici Loulou !
+Dialogue: 0,0:00:04.58,0:00:08.10,P,,0,0,0,,Allô, allô, ici Louloup !
 Dialogue: 0,0:00:11.10,0:00:17.60,P,,0,0,0,,Armure rouge et or… 3, 2, 1… on s'envole !
-Dialogue: 0,0:00:20.24,0:00:23.49,P,,0,0,0,,Fonce, fonce avec Loulou,
+Dialogue: 0,0:00:20.24,0:00:23.49,P,,0,0,0,,Fonce, fonce avec Louloup,
 Dialogue: 0,0:00:23.49,0:00:27.52,P,,0,0,0,,Le super-héros gentil et tout doux !
 Dialogue: 0,0:00:27.52,0:00:30.91,P,,0,0,0,,Rouge et or, deux L sur le cœur,
 Dialogue: 0,0:00:30.91,0:00:35.60,P,,0,0,0,,Avec ses amis, il n'a jamais peur !
@@ -25,7 +25,7 @@ Dialogue: 0,0:01:06.61,0:01:13.42,P,,0,0,0,,L'éléphant en rouge est super fort
 Dialogue: 0,0:01:13.42,0:01:21.00,P,,0,0,0,,Pouaaa pouaaa pouaaa, le grand E du champion !
 Dialogue: 0,0:01:21.00,0:01:28.33,P,,0,0,0,,L'aigle en blanc et or est léger, il vole au-dessus des nuages,
 Dialogue: 0,0:01:28.33,0:01:34.60,P,,0,0,0,,Kiii kiii kiii, son grand A fait le voyage !
-Dialogue: 0,0:01:36.33,0:01:39.49,P,,0,0,0,,Fonce, fonce avec Loulou,
+Dialogue: 0,0:01:36.33,0:01:39.49,P,,0,0,0,,Fonce, fonce avec Louloup,
 Dialogue: 0,0:01:39.49,0:01:43.50,P,,0,0,0,,Le super-héros gentil et tout doux !
 Dialogue: 0,0:01:43.50,0:01:46.76,P,,0,0,0,,Rouge et or, deux L sur le cœur,
 Dialogue: 0,0:01:46.76,0:01:51.40,P,,0,0,0,,Avec ses amis, il n'a jamais peur !
@@ -39,8 +39,8 @@ Dialogue: 0,0:02:35.75,0:02:42.65,P,,0,0,0,,La souris masquée est minuscule, el
 Dialogue: 0,0:02:42.65,0:02:48.90,P,,0,0,0,,Couic couic couic, tout en noir, elle passe dans les trous !
 Dialogue: 0,0:02:50.13,0:02:53.89,P,,0,0,0,,Tout le monde compte : 5, 4, 3, 2, 1 !
 Dialogue: 0,0:02:53.89,0:02:57.41,P,,0,0,0,,Tout le monde vole, les bras en avant !
-Dialogue: 0,0:02:57.41,0:03:00.72,P,,0,0,0,,Tout le monde crie : super Loulou !
+Dialogue: 0,0:02:57.41,0:03:00.72,P,,0,0,0,,Tout le monde crie : super Louloup !
 Dialogue: 0,0:03:00.72,0:03:05.00,P,,0,0,0,,Et maintenant… on chante !
-Dialogue: 0,0:03:05.04,0:03:08.11,P,,0,0,0,,Fonce, fonce avec Loulou,
+Dialogue: 0,0:03:05.04,0:03:08.11,P,,0,0,0,,Fonce, fonce avec Louloup,
 Dialogue: 0,0:03:08.11,0:03:11.30,P,,0,0,0,,Le super-héros gentil et tout doux !
 Dialogue: 0,0:00:04.58,0:03:11.77,T,,0,0,0,,Les super-héros avec Louloup

@@ -40,27 +40,27 @@ O_ = CFG.MINI + '/'
 
 def chanson():
     im = rays(1280, 720, (20, 90, 170), (40, 130, 210)); hill(im, (240, 215, 160))
-    names = ['1_poisson_clown', '2_pieuvre', '3_baleine', '4_crabe', '5_tortue', '6_meduse', '7_etoile_de_mer', '8_dauphin']
+    names = ['1_guepard', '2_lion', '3_elephant', '4_aigle', '5_kangourou', '6_chat', '7_chien', '8_souris']
     pos = [(150, 240), (1130, 235), (250, 425), (1040, 430), (400, 200), (900, 195), (115, 600), (1170, 595)]
     for n, (x, y) in zip(names, pos): put(im, outline(fit(CUT[n], 210, 190), 6), x, y)
     put(im, outline(fit(lou('5_chante', 30), 520, 520), 8), 640, 400)
     T(im, (640, 60), 'Chante avec Louloup', 64, fill='white')
-    T(im, (640, 640), "Sous la mer !", 104)
+    T(im, (640, 640), "Les super-héros !", 104)
     im.convert('RGB').save(O_ + 'miniature_chanson.jpg', quality=92)
 
 def quiz():
     im = rays(1280, 720, (235, 120, 30), (250, 160, 50)); hill(im, (240, 200, 120))
-    put(im, outline(fit(lou('2_montre', 60, True), 480, 520), 8), 260, 430)
-    put(im, card('2_pieuvre', 300, 260), 700, 390); put(im, card('4_crabe', 300, 260), 1060, 390)
-    qmark(im, 880, 590, 170)
-    T(im, (760, 90), 'Chanson + Quiz !', 100)
-    T(im, (880, 210), "Sous la mer", 60, fill='white')
+    put(im, outline(fit(lou('2_montre', 60), 480, 520), 8), 1020, 430)   # Louloup à droite, il montre les cartes (pas de miroir : « LL » lisible)
+    put(im, card('2_lion', 300, 260), 220, 390); put(im, card('7_chien', 300, 260), 580, 390)
+    qmark(im, 400, 590, 170)
+    T(im, (520, 90), 'Chanson + Quiz !', 100)
+    T(im, (400, 210), "Les super-héros", 60, fill='white')
     im.convert('RGB').save(O_ + 'miniature_chanson_quiz.jpg', quality=92)
 
 def jeu():
     im = rays(1280, 720, (60, 30, 120), (90, 50, 160)); hill(im, (240, 215, 160))
     d = ImageDraw.Draw(im); d.ellipse((620, 140, 1100, 620), fill=(225, 238, 255))
-    s = fit(CUT['8_dauphin'], 330, 380); sh = Image.new('RGBA', s.size, (27, 36, 80, 255)); sh.putalpha(s.getchannel('A')); put(im, sh, 860, 380)
+    s = fit(CUT['4_aigle'], 330, 380); sh = Image.new('RGBA', s.size, (27, 36, 80, 255)); sh.putalpha(s.getchannel('A')); put(im, sh, 860, 380)
     put(im, outline(fit(lou('7_parle_ecoute', 90), 470, 520), 8), 270, 440)
     T(im, (640, 80), 'Qui se cache ?', 110)
     qmark(im, 1150, 200, 200)

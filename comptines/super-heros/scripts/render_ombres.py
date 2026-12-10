@@ -7,14 +7,14 @@ import audio_mix
 
 W, H, FPS = 1920, 1080, 24
 CD = 5
-ROUNDS = [('4_crabe', 'Le crabe !', (51.15, 52.90), (52.95, 55.15)),
-          ('3_baleine', 'La baleine !', (55.20, 56.70), (56.75, 59.35)),
-          ('1_poisson_clown', 'Le poisson-clown !', (59.45, 60.60), (60.65, 63.10)),
-          ('2_pieuvre', 'La pieuvre !', (63.20, 65.60), (65.65, 67.90)),
-          ('7_etoile_de_mer', "L'étoile de mer !", (67.95, 69.00), (69.05, 71.85)),
-          ('5_tortue', 'La tortue !', (71.90, 72.70), (72.75, 75.10)),
-          ('6_meduse', 'La méduse !', (75.15, 76.80), (76.85, 79.25)),
-          ('8_dauphin', 'Le dauphin !', (79.35, 81.45), (81.55, 83.48))]
+ROUNDS = [('6_chat', 'Le chat !', (59.75, 61.43), (61.70, 63.85)),
+          ('4_aigle', "L'aigle !", (64.11, 65.47), (65.76, 68.35)),
+          ('1_guepard', 'Le guépard !', (68.63, 69.66), (69.94, 72.25)),
+          ('8_souris', 'La souris !', (72.51, 74.72), (74.95, 76.94)),
+          ('2_lion', 'Le lion !', (77.22, 78.14), (78.42, 80.94)),
+          ('7_chien', 'Le chien !', (81.12, 81.76), (82.04, 84.31)),
+          ('3_elephant', "L'éléphant !", (84.63, 86.24), (86.49, 88.77)),
+          ('5_kangourou', 'Le kangourou !', (89.04, 91.03), (91.28, 93.79))]
 CUT = {n: Image.open(f'{CFG.CUT}/{n}.png') for n, *_ in ROUNDS}
 def fit(im, box):
     s = min(box / im.width, box / im.height); return im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
@@ -35,7 +35,7 @@ SPOT = spot()
 # ---------------- plan
 P = Plan(0.6)
 ev = []; ticks = []; dings = []
-P.talk('5_chante', 45.75, 48.65); P.talk('7_parle_ecoute', 48.70, 51.05)   # Coucou… Qui se cache ? / Regarde bien l'ombre…
+P.talk('5_chante', 54.15, 56.96); P.talk('7_parle_ecoute', 57.17, 59.42)   # Coucou… c'est l'heure du jeu Qui se cache ? / Regarde bien l'ombre…
 ev.append((0, P.t, 'intro', None))
 for i, (n, name, qv, av) in enumerate(ROUNDS):
     q0 = P.t
@@ -46,7 +46,7 @@ for i, (n, name, qv, av) in enumerate(ROUNDS):
     P.talk('5_chante', *av)
     ev += [(q0, c0, 'q', i), (c0, reveal, 'cd', i), (reveal, P.t, 'rep', i)]
 o0 = P.t
-P.talk('7_parle_ecoute', 83.50, 85.70); P.talk('5_chante', 85.72, 89.30)   # Bravo… / champion de la mer ! À très bientôt avec Loulou !
+P.talk('7_parle_ecoute', 93.95, 96.07); P.talk('5_chante', 96.18, 99.40)   # Bravo… / Tu es un vrai super-héros ! À très bientôt avec Loulou !
 ev.append((o0, P.t, 'outro', None))
 b0 = P.t; P.idle('4_applaudit_saute', 118 / 24); ev.append((b0, P.t, 'bravo', None))
 TOTAL = P.t + 0.4

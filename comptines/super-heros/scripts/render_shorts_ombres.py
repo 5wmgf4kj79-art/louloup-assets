@@ -21,7 +21,7 @@ SC = 0.9   # ombres un peu plus petites qu'en 16:9
 
 def build(pair):
     P = Plan(0.3); ev = []; ticks = []; dings = []
-    P.talk('7_parle_ecoute', 46.76, 48.65); P.talk('5_chante', 48.70, 51.05)   # C'est l'heure du jeu… / Regarde bien l'ombre…
+    P.talk('7_parle_ecoute', 55.22, 56.96); P.talk('5_chante', 57.17, 59.42)   # C'est l'heure du jeu… / Regarde bien l'ombre…
     ev.append((0, P.t, 'hook', None))
     for i in pair:
         n, name, qv, av = O.ROUNDS[i]
@@ -30,7 +30,7 @@ def build(pair):
         ticks += [c0 + s for s in range(CD)]; dings.append(rv)
         P.talk('5_chante', *av)
         ev += [(q0, c0, 'q', i), (c0, rv, 'cd', i), (rv, P.t, 'rep', i)]
-    e0 = P.t; P.talk('5_chante', 87.65, 89.30); ev.append((e0, P.t, 'end', None))   # À très bientôt avec Loulou !
+    e0 = P.t; P.talk('5_chante', 98.10, 99.40); ev.append((e0, P.t, 'end', None))   # À très bientôt avec Loulou !
     b0 = P.t; P.idle('4_applaudit_saute', 2.6, 2, 64); ev.append((b0, P.t, 'bravo', None))
     total = P.t
     ev = [(e[0], ev[k + 1][0] if k + 1 < len(ev) else total + 1, e[2], e[3]) for k, e in enumerate(ev)]
@@ -69,10 +69,10 @@ PAIRS = [(0, 1), (2, 3), (4, 5), (6, 7)]
 if __name__ == '__main__':
     k = int(sys.argv[1]); P, ev, ticks, dings, total = build(PAIRS[k])
     out = f'{CFG.WORK}/short_ombres_{k + 1}.mp4'
-    audio_mix.mix(f'/tmp/so{k}.wav', total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
+    audio_mix.mix(f'{CFG.WORK}/so{k}.wav', total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     fr = make_frame(P, ev)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-i', f'/tmp/so{k}.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+                           '-i', f'{CFG.WORK}/so{k}.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '192k', '-shortest', out], stdin=subprocess.PIPE)
     for n in range(int(total * FPS)): ff.stdin.write(fr(n / FPS).tobytes())
     ff.stdin.close(); ff.wait(); print(out, round(total, 1))

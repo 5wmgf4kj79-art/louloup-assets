@@ -5,35 +5,32 @@ import quiz_gfx as G
 import render_chanson as R
 
 FPS = 24; W, H = 1920, 1080; SR = 48000
-SONG_END = 108.55; XF = 1.0   # = CUT1 de render_chanson (début de la fin instrumentale)
+SONG_END = 200.50; XF = 1.0   # = CUT1 de render_chanson (début de la fin instrumentale)
 
 # ---------------- chanson (avec la phrase du quiz)
-P, C = 'S:7_parle_ecoute:30', 'S:5_chante:14'
-T2 = [e for e in R.T if e[0] < 99.59]
-T2 += [(99.59, 102.30, C), (102.30, 105.27, P), (105.27, SONG_END + XF, C)]
-for e, f in zip(T2[-3:], 'GLM'): R.FRAMING[e] = f
+# jusqu'à CUT0 : exactement la Chanson seule validée ; ensuite la phrase du quiz, bouche calée sur la voix isolée (voix 192,0 -> 200,1)
+TQ = [(R.CUT0, 195.00, ('S', '5_chante', 9, None, 1.0)),     # « Maintenant, petit malin, »
+      (195.00, 197.00, ('S', '5_chante', 14, None, 1.0)),    # « Réponds aux questions… »
+      (197.00, SONG_END + XF + 0.1, ('S', '5_chante', 15, None, 1.0))]   # « … de Loulou, à la fin ! » : bouche fermée à 200,1
+for e, f in zip(TQ, 'MGL'): R.FRAMING[e] = f
+T2 = [e for e in R.T if e[0] < R.CUT0] + TQ
 def song_frame(t):
-    for a, b, k in T2:
-        if a <= t < b: break
-    lt = t - a
-    if k == 'titre': s, y = R.bounce(lt); return R.title_img(s, y)
-    if k.startswith('C:'): return R.char_frame(k[2:], lt)
-    if k.startswith('S:'):
-        _, clip, st = k.split(':'); dur = b - a
-        st = max(0, min(int(st), 120 - int(dur * 24)))
-        return R.cam(R.lou_frame_idx(clip, min(120, st + int(lt * 24)), False), (a, b, k), lt)
-    return R.cam(R.lou_frame(k[2:], lt), (a, b, k), lt)
+    if t < R.CUT0: return R.render(t)
+    for e in TQ:
+        if e[0] <= t < e[1]: break
+    a, b, k = e; lt = t - a
+    return R.cam(R.lou_frame_idx(k[1], min(120, k[2] + int(lt * 24 * k[4])), False), e, lt)
 
 # ---------------- quiz
 QS = [  # question, choix, mode, centre, bonne (index), voix question, voix réponse  (la bonne réponse alterne gauche / droite)
- ('Comment est le poisson-clown ?', ['joyeux', 'endormi'], 'mot', '1_poisson_clown', 0, (8.20, 9.75), (9.85, 11.75)),
- ('Qui fait « Sploutch sploutch » ?', ['4_crabe', '2_pieuvre'], 'img', None, 1, (11.85, 13.70), (13.80, 16.40)),
- ('Que fait la baleine ?', ['elle chante', 'elle marche de côté'], 'mot', '3_baleine', 0, (16.50, 17.62), (17.72, 19.50)),
- ('Qui fait « Clic clac clic » ?', ['5_tortue', '4_crabe'], 'img', None, 1, (19.60, 21.55), (21.66, 23.35)),
- ('Comment est la tortue ?', ['tranquille', 'pressée'], 'mot', '5_tortue', 0, (23.45, 24.65), (24.75, 26.75)),
- ('Que fait la méduse ?', ['elle saute', 'elle danse'], 'mot', '6_meduse', 1, (26.85, 28.00), (28.10, 30.25)),
- ("Comment est l'étoile de mer ?", ['câline', 'géante'], 'mot', '7_etoile_de_mer', 0, (30.40, 31.85), (31.95, 33.90)),
- ('Qui fait « Hi hi hi » ?', ['3_baleine', '8_dauphin'], 'img', None, 1, (33.95, 36.80), (36.85, 38.65)),
+ ('Comment est le guépard ?', ['rapide', 'minuscule'], 'mot', '1_guepard', 0, (10.80, 12.20), (12.40, 14.98)),
+ ('Qui fait « Roaaar » ?', ['5_kangourou', '2_lion'], 'img', None, 1, (15.28, 17.00), (17.20, 19.48)),
+ ("Que fait l'éléphant ?", ['il soulève un camion', 'il vole'], 'mot', '3_elephant', 0, (19.80, 20.85), (21.10, 24.08)),
+ ('Qui fait « Kiii kiii » ?', ['7_chien', '4_aigle'], 'img', None, 1, (24.35, 26.08), (26.30, 28.38)),
+ ('Comment est le chat ?', ['fidèle', 'agile'], 'mot', '6_chat', 1, (28.68, 29.60), (29.92, 32.38)),
+ ('Que fait le kangourou ?', ['il saute', 'il nage'], 'mot', '5_kangourou', 0, (32.68, 33.82), (34.12, 36.95)),
+ ('Comment est la souris ?', ['géante', 'minuscule'], 'mot', '8_souris', 1, (37.24, 38.24), (38.50, 41.38)),
+ ('Qui fait « Ouaf ouaf » ?', ['7_chien', '6_chat'], 'img', None, 0, (41.62, 44.52), (44.80, 47.06)),
 ]
 CD = 7
 ev = []      # (début, fin, type, données)
@@ -46,8 +43,8 @@ def speak(t0, a, b):
     st = max(0, min(30, int(120 - d * 24)))
     lou.append((t0, t0 + d, '7_parle_ecoute', st, 1.0)); return t0 + d
 # intro
-t = speak(t, 0.0, 4.72); t = speak(t, 4.72, 8.60)
-QUIZTXT = XF + 5.70
+t = speak(t, 0.0, 6.35); t = speak(t, 6.55, 10.50)
+QUIZTXT = XF + 6.35 + (7.66 - 6.55)
 ev.append((0, t + 0.5, 'intro', None))
 for i, (q, ch, mode, cen, good, qv, av) in enumerate(QS):
     t += 0.5
@@ -61,7 +58,7 @@ for i, (q, ch, mode, cen, good, qv, av) in enumerate(QS):
     ev.append((q0, c0, 'q', i)); ev.append((c0, r0, 'cd', i)); ev.append((r0, t + 0.6, 'rep', i))
     t += 0.6
 o0 = t
-t = speak(t, 43.26, 45.90); t = speak(t, 45.90, 49.92)
+t = speak(t, 47.30, 49.80); t = speak(t, 50.03, 53.80)
 ev.append((o0, t, 'outro', None))
 lou.append((t, t + 5.0, '4_applaudit_saute', 0, 1.0))
 ev.append((t, t + 5.0, 'bravo', None))

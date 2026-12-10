@@ -32,10 +32,11 @@ def idle(clip, dur, f_from=F0, f_to=F1):
 
 ev = []; ticks = []; dings = []
 # intro
-talk('5_chante', 0.0, 4.15)                     # Coucou… Tu as bien chanté avec moi sous la mer ?
-s2, e2 = talk('7_parle_ecoute', 4.20, 6.40)     # Alors maintenant, c'est l'heure du quiz !
-QUIZTXT = s2 + (5.30 - 4.20)
-talk('5_chante', 6.45, 8.10)                    # Ouvre grand tes oreilles !
+talk('5_chante', 0.0, 3.85)                     # Coucou les amis ! C'est moi Loulou, le super-héros rouge et or !
+talk('5_chante', 3.95, 6.35)                    # Tu as bien chanté avec moi et mes amis super-héros ?
+s2, e2 = talk('7_parle_ecoute', 6.55, 8.88)     # Alors maintenant, c'est l'heure du quiz !
+QUIZTXT = s2 + (7.66 - 6.55)
+talk('5_chante', 9.00, 10.50)                   # Ouvre grand tes oreilles !
 ev.append((0, t, 'intro', None))
 for i, (q, ch, mode, cen, good, qv, av) in enumerate(Q.QS):
     q0 = t
@@ -45,7 +46,7 @@ for i, (q, ch, mode, cen, good, qv, av) in enumerate(Q.QS):
     avail = reveal - t                      # temps entre la fin du clip question et le « ding »
     lead = 70 / 24                          # réfléchit : images 2→70 (le pouce se lève au ding)
     if avail - lead >= 120 / (24 * 1.6):
-        idle('2_montre', avail - lead)
+        idle('1_attente_coucou', avail - lead)   # (2_montre non miroir montrerait le bord de l'écran)
         idle('3_reflechit_pouce', lead, F0, 70)
     else:
         idle('3_reflechit_pouce', avail, F0, 70)
@@ -55,8 +56,8 @@ for i, (q, ch, mode, cen, good, qv, av) in enumerate(Q.QS):
     talk('5_chante', *av)
     ev += [(q0, c0, 'q', i), (c0, reveal, 'cd', i), (reveal, t, 'rep', i)]
 o0 = t
-talk('7_parle_ecoute', 38.70, 41.45)            # Bravo ! Tu as répondu à toutes les questions !
-talk('5_chante', 41.50, 45.65)                  # La semaine prochaine, on prépare Noël… À très bientôt !
+talk('7_parle_ecoute', 47.30, 49.80)            # Bravo ! Tu as répondu à toutes les questions !
+talk('5_chante', 50.03, 53.80)                  # La semaine prochaine, on prépare Noël avec Loulou ! À très bientôt !
 ev.append((o0, t, 'outro', None))
 b0 = t
 idle('4_applaudit_saute', 120 / 24)

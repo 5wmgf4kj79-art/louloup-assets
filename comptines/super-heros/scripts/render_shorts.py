@@ -13,7 +13,7 @@ d0 = d0.resize((int(d0.width * H / d0.height), H), Image.LANCZOS)
 x0 = (d0.width - W) // 2 + 150
 BG = d0.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(6))
 BG = Image.blend(BG, Image.new('RGB', BG.size, (10, 20, 60)), 0.3).convert('RGBA')
-QV = {i: q[5] for i, q in enumerate(QS)}; QV[7] = (35.18, 36.80)   # sans « Et la dernière question »
+QV = {i: q[5] for i, q in enumerate(QS)}; QV[7] = (43.12, 44.52)   # sans « Et la dernière question »
 
 def wrap(s, maxw, size):
     """Coupe la question en lignes équilibrées ; « ? » et « » » restent collés au mot."""
@@ -26,7 +26,7 @@ def wrap(s, maxw, size):
 
 def build(pair):
     P = Plan(0.3); ev = []; ticks = []; dings = []
-    P.talk('7_parle_ecoute', 5.10, 8.10)   # C'est l'heure du quiz ! Ouvre grand tes oreilles !
+    P.talk('7_parle_ecoute', 7.62, 10.50)   # C'est l'heure du quiz ! Ouvre grand tes oreilles !
     ev.append((0, P.t, 'hook', None))
     for i in pair:
         q0 = P.t; vs, ve = P.talk('7_parle_ecoute', *QV[i])
@@ -34,7 +34,7 @@ def build(pair):
         ticks += [c0 + s for s in range(CD)]; dings.append(rv)
         P.talk('5_chante', *QS[i][6])
         ev += [(q0, c0, 'q', i), (c0, rv, 'cd', i), (rv, P.t, 'rep', i)]
-    e0 = P.t; P.talk('5_chante', 44.55, 45.65); ev.append((e0, P.t, 'end', None))   # À très bientôt !
+    e0 = P.t; P.talk('5_chante', 52.98, 53.80); ev.append((e0, P.t, 'end', None))   # À très bientôt !
     b0 = P.t; P.idle('4_applaudit_saute', 2.6, 2, 64); ev.append((b0, P.t, 'bravo', None))
     total = P.t
     ev = [(e[0], ev[k + 1][0] if k + 1 < len(ev) else total + 1, e[2], e[3]) for k, e in enumerate(ev)]
@@ -88,10 +88,10 @@ PAIRS = [(0, 1), (2, 3), (4, 5), (6, 7)]
 if __name__ == '__main__':
     k = int(sys.argv[1]); P, ev, ticks, dings, total = build(PAIRS[k])
     out = f'{CFG.WORK}/short_quiz_{k + 1}.mp4'
-    audio_mix.mix(f'/tmp/sh{k}.wav', total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
+    audio_mix.mix(f'{CFG.WORK}/sh{k}.wav', total, P.voice, ticks, dings, fade_in=0.3, fade_out=1.0)
     fr = make_frame(P, ev)
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-i', f'/tmp/sh{k}.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+                           '-i', f'{CFG.WORK}/sh{k}.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '192k', '-shortest', out], stdin=subprocess.PIPE)
     for n in range(int(total * FPS)): ff.stdin.write(fr(n / FPS).tobytes())
     ff.stdin.close(); ff.wait(); print(out, round(total, 1))
