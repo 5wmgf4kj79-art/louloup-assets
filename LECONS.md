@@ -124,3 +124,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-09 : **refusé** : retouche des clignements de Louloup (« ultra bizarre, tu ajoutes des nouveautés que je n'ai pas demandées »). Règle : faire comme Sous la mer, ne rien inventer, ne changer que ce qu'Ivan demande.
 - 2026-12-09 : Chanson seule v4 : liseré vert sur les gros plans de Louloup, tête de l'aigle (et d'autres) coupée dans le décor quand il saute, synchro labiale « horrible », musique et paroles « horribles » (gardées car déjà faites) → v5 : synchro comme Sous la mer, bord nettoyé, haut des clips calé sur le haut de l'écran.
 - 2026-12-10 : v5 « presque bien » mais synchro du début (premières phrases parlées) « catastrophique » → v6 : intro calée sur la voix isolée (5_chante, 97 % des images bouche = voix).
+- 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
