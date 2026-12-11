@@ -135,3 +135,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
 - 2026-12-11 : Ivan rappelle que les mouvements viennent de ses 7 clips Kling fond vert réutilisés chaque semaine (je l'avais oublié). Il veut un rendu le plus proche possible de Kling, gratuit.
 - 2026-12-11 : intro super-héros refaite (v7→v9) : gestes variés + Louloup net + synchro calée = « c'est mieux ». Refusés : titre qui glisse/gonfle, 4 animaux en 4 s.
+- 2026-12-11 : intro v9 validée (« C'est parfait, on garde ça. C'est nickel. »). Style appliqué à toute la Chanson seule super-héros.
