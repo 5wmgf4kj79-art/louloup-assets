@@ -44,6 +44,11 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - La phrase qui annonce le quiz est retirée : fondu 0,25 s vers la fin instrumentale, défilé des 8 personnages (1,2 s chacun), Louloup applaudit + titre.
 - Paroles : sous-titres ASS brûlés, Fredoka 78, blanc, contour #1B3A6B 7 px, en bas. Petit titre jaune #FFD23F en haut à droite.
 - Script : `outils/montage/render_chanson.py`.
+- **Nouveau style (11 déc., « c'est mieux »)** : Louloup chante peu (seulement quelques phrases clés). Le reste du temps, il fait les gestes de ses 7 clips assortis aux paroles et à la musique : coucou, danse, montre, applaudit en rythme, pouce levé. Coupes sur les temps de la musique.
+- **Animaux en plans courts : 2 maximum par passage, environ 1 mesure (≈ 1,9 s) chacun.** 4 animaux en 4 s = « trop de cuts ».
+- **Titre du début : centré et immobile** après un petit rebond d'entrée de 0,45 s. Ne jamais le faire glisser ni gonfler en continu (bug refusé plusieurs fois).
+- **Louloup net** : agrandir ses clips ×4 (Real-ESRGAN anime, `outils/montage/esrgan_up.py` + `louloup_hd.py`, environ 3 min par clip sur CPU) et détourer sur l'image agrandie. Sinon il est flou à côté des animaux.
+- **Synchro d'une phrase chantée** : bouche fermée avant la voix, se ferme quand la voix s'arrête. Clip `5_chante` toujours vers l'avant, avance de 1 ou 2 images, calée sur la voix isolée (`comptines/super-heros/scripts/dtw.py`).
 
 ## Chanson + quiz (validée en V2)
 - La chanson (avec la phrase du quiz), fondu 1 s vers le quiz. Louloup ne parle qu'après.
@@ -129,3 +134,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
 - 2026-12-11 : Ivan rappelle que les mouvements viennent de ses 7 clips Kling fond vert réutilisés chaque semaine (je l'avais oublié). Il veut un rendu le plus proche possible de Kling, gratuit.
+- 2026-12-11 : intro super-héros refaite (v7→v9) : gestes variés + Louloup net + synchro calée = « c'est mieux ». Refusés : titre qui glisse/gonfle, 4 animaux en 4 s.
