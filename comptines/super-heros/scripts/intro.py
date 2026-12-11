@@ -25,16 +25,34 @@ INTRO = [(0, 4.18, 'titre', None),
   (4.18, 8.50, F('1_attente_coucou', 10), 'L'),      # « Allô, allô, ici Loulou ! » : il fait coucou
   (8.50, 11.26, F('6_danse_marche', 2), 'M'),        # musique : il danse
   (11.26, 13.56, F('2_montre', 25), 'L'),            # « Armure rouge et or… » : il montre
-  (13.56, 14.49, 'C:4_aigle', None), (14.49, 15.39, 'C:7_chien', None),
-  (15.39, 16.32, 'C:5_kangourou', None), (16.32, 17.23, 'C:1_guepard', None),   # « 3, 2, 1… »
+  (13.56, 15.39, 'C:4_aigle', None), (15.39, 17.23, 'C:1_guepard', None),      # « 3, 2, 1… » : 2 animaux, une mesure chacun
   (17.23, 19.99, F('4_applaudit_saute', 52), 'L'),   # « … on s'envole ! » : il tape des mains puis saute
   (19.99, 23.64, 'FONCE', 'M'),        # « Fonce, fonce avec Loulou » : seul plan chanté (bouche 14->89 = voix 20,24->23,5)
   (23.64, 27.72, F('6_danse_marche', 20), 'L'),      # « Le super-héros gentil et tout doux »
   (27.72, 30.91, F('3_reflechit_pouce', 30), 'G'),   # « Rouge et or, deux L sur le cœur » : pouce levé
-  (30.91, 32.28, 'C:2_lion', None), (32.28, 33.65, 'C:3_elephant', None),
-  (33.65, 34.55, 'C:6_chat', None), (34.55, 35.46, 'C:8_souris', None),        # « Avec ses amis… »
+  (30.91, 33.20, 'C:2_lion', None), (33.20, 35.46, 'C:3_elephant', None),     # « Avec ses amis… » : 2 animaux
   (35.46, 38.27, F('4_applaudit_saute', 4), 'M')]     # musique : il tape des mains en rythme
 END = 40.27
+# Titre : centré, arrive avec un petit rebond (0,45 s) puis reste immobile (plus de glissement ni de gonflement)
+from PIL import Image, ImageDraw
+def title_img(scale, y_off=0, base=None):
+    im = R.blur.copy().convert('RGBA')
+    layer = Image.new('RGBA', (R.W, R.H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    lines = ["Les super-héros", "avec Louloup"]; gap = 170
+    y = (R.H - gap - 130) // 2
+    for ln in lines:
+        bb = d.textbbox((0, 0), ln, font=R.font_big, stroke_width=10)
+        d.text(((R.W - (bb[2] - bb[0])) // 2, y), ln, font=R.font_big, fill='#FFD23F', stroke_width=10, stroke_fill='#1B3A6B'); y += gap
+    if scale != 1.0:
+        lw, lh = int(R.W * scale), int(R.H * scale); layer = layer.resize((lw, lh), Image.LANCZOS)
+        im.alpha_composite(layer, ((R.W - lw) // 2, (R.H - lh) // 2))
+    else: im.alpha_composite(layer)
+    return R.cv2.cvtColor(np.array(im.convert('RGB')), R.cv2.COLOR_RGB2BGR)
+def bounce(t):
+    if t >= 0.45: return 1.0, 0
+    x = t / 0.45; c = 1.70158
+    return 0.6 + 0.4 * (1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2), 0
+R.title_img = title_img; R.bounce = bounce
 R.T = [e[:3] for e in INTRO] + [e for e in R.T if e[0] >= 38.27]
 R.FRAMING = {e[:3]: e[3] for e in INTRO if e[3]}
 R.FRAMING[(19.99, 23.64, 'FONCE')] = 'M'
