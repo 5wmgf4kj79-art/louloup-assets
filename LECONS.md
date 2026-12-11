@@ -20,6 +20,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Décors (1er déc.) : jusqu'à 3 décors (chanson, quiz, ombres). S'il n'en envoie qu'un, l'utiliser partout. Ivan laisse l'agent faire les adaptations (flou, recadrage).
 
 ## Clips de Louloup (habillage Kaggle, 7 clips)
+- **Origine : 7 clips maîtres Kling d'Ivan** (Louloup sans tenue, fond vert, 1920×1080, 121 images à 24 i/s), dans `notebooks/maitres/`, **réutilisés chaque semaine**. Kaggle (Wan Animate 2) ne fait qu'habiller Louloup avec la tenue de la semaine en suivant ces mouvements. Ne jamais proposer à Ivan de refaire des clips Kling chaque semaine.
 - Clips : `1_attente_coucou`, `2_montre`, `3_reflechit_pouce`, `4_applaudit_saute`, `5_chante`, `6_danse_marche`, `7_parle_ecoute`. 640×368, fond vert, 121 images à 24 i/s.
 - Tous commencent ET finissent sur la même pose neutre → enchaîner des clips **entiers** = aucune coupe visible. Utiliser les images 2 à 118 (l'image 0 est plus claire). Fondu de 3 images au raccord.
 - **Toujours jouer vers l'avant.** Jamais d'aller-retour, jamais de changement de sens ou de vitesse brusque. Vitesse entre 0,75× et 1,7×, fondu entre images voisines pour les positions non entières.
@@ -127,3 +128,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-10 : v5 « presque bien » mais synchro du début (premières phrases parlées) « catastrophique » → v6 : intro calée sur la voix isolée (5_chante, 97 % des images bouche = voix).
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
+- 2026-12-11 : Ivan rappelle que les mouvements viennent de ses 7 clips Kling fond vert réutilisés chaque semaine (je l'avais oublié). Il veut un rendu le plus proche possible de Kling, gratuit.
