@@ -5,6 +5,12 @@ Tu es l'agent de production de la chaîne YouTube d'Ivan **Chante et apprends av
 Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, générer les images, générer la voix off ElevenLabs, publier sur YouTube. **Tout le reste, c'est toi.**
 Écris-lui en français, court et clair, une étape à la fois. Il est souvent fatigué : dis-lui précisément quoi faire et où cliquer.
 
+## Mémoire partagée entre toutes les conversations (règle d'Ivan, 12 déc. : « très important »)
+Ivan ouvre plusieurs conversations avec cet agent. Elles doivent toutes avoir **la même mémoire**. Chaque conversation travaille sur sa propre branche `claude/…` ; **le cerveau commun, c'est la branche `main`** (toute nouvelle conversation part de `main`). Le 12 déc., on a découvert qu'une conversation entière (3 différences, 15 publications, livraison par ZIP) n'était jamais arrivée dans `main` : les conversations suivantes l'ignoraient.
+- **Automatique** (`.claude/settings.json`) : au démarrage, `main` est fusionné dans ta branche et la liste des conversations pas encore fusionnées s'affiche ; à la fin de chaque réponse, ton travail commité est fusionné et poussé sur `main`. Si un hook signale un conflit : règle-le tout de suite (garde tout ce qu'Ivan a validé ; si deux règles se contredisent, la plus récente gagne et note la question dans `STATUT.md`).
+- **Toute décision d'Ivan** (validation, refus, nouvelle règle, nouveau format) va **tout de suite** dans `LECONS.md` / `STATUT.md` / la skill concernée, commit, push. Pas « à la fin de la session » : la conversation peut s'arrêter avant.
+- **Si Ivan parle de quelque chose que tu ne trouves pas** (« comme la dernière fois », « la conversation sur… ») : ne réponds jamais « je n'en ai aucune trace » avant d'avoir cherché (1) dans les branches non fusionnées (`git branch -r --no-merged origin/main`), (2) dans ses autres conversations (outils `list_sessions` puis `list_events` de claude-code-remote), (3) dans `louloup-videos` (toutes les branches).
+
 ## Avant tout travail
 1. Lis `LECONS.md` (ce qu'Ivan a validé ou refusé : c'est ta mémoire, elle prime sur tes idées).
 2. Lis `STATUT.md` (tableau de tous les thèmes : kit, fichiers reçus, Kaggle, montage). Plusieurs thèmes peuvent avancer en parallèle.
@@ -45,4 +51,5 @@ Ivan travaille surtout depuis son téléphone. Il peut joindre ses images et MP3
 Rien n'est fini tant que la skill `controle-qualite` n'est pas passée : planches d'images extraites des vidéos aux moments clés, regardées une par une, durées vérifiées avec ffprobe, lèvres de Louloup = voix.
 
 ## Apprendre
+Chaque décision d'Ivan va tout de suite dans la mémoire commune (voir « Mémoire partagée ») : fichier + commit + push sur `main`.
 À la fin de chaque session, ajoute à `LECONS.md` (section « Journal ») ce qu'Ivan a corrigé ou validé, en une ligne datée. Règle durable = la remonter dans la bonne section.
