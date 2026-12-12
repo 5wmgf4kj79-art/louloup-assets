@@ -137,20 +137,20 @@ def ill(kind, n, w=420, h=380):
 # Règles du 12 déc. : 3 images, jamais de cri ni de question sur la chanson, la bonne réponse change de place.
 # Temps de voix (None) à remplir avec la transcription mot à mot de voix_off_quiz.mp3 dès qu'Ivan l'envoie.
 BLEU_C, ROUGE_C, VERT_C, JAUNE_C = '#2F7FD8', '#E8413C', '#3CC85A', '#FFD23F'
-QUIZ = [
-    ("De quelle couleur est le costume de l'éléphant ?", [('couleur:' + BLEU_C, None), ('couleur:' + ROUGE_C, None), ('couleur:' + VERT_C, None)], 1, None, None, False, ('perso', '3_elephant')),
-    ('Où est le guépard ?', [('perso', '1_guepard'), ('perso', '8_souris'), ('perso', '2_lion')], 0, None, None, False, None),
-    ("Combien d'aigles ?", [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 2, None, None, False, ('groupe', '4_aigle', 3, None)),
-    ('Où est la souris ?', [('perso', '6_chat'), ('perso', '8_souris'), ('perso', '7_chien')], 1, None, None, False, None),
-    ('De quelle couleur est le costume du kangourou ?', [('couleur:' + BLEU_C, None), ('couleur:' + JAUNE_C, None), ('couleur:' + ROUGE_C, None)], 0, None, None, False, ('perso', '5_kangourou')),
-    ('Combien de chats ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 1, None, None, False, ('groupe', '6_chat', 2, None)),
-    ('Où est le lion ?', [('perso', '3_elephant'), ('perso', '4_aigle'), ('perso', '2_lion')], 2, None, None, False, None),
-    ('Combien de chiens ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 0, None, None, False, ('groupe', '7_chien', 1, None)),
+QUIZ = [   # temps mesurés le 12 déc. sur voix_off_quiz.mp3 (énergie -38 dB + transcription mot à mot)
+    ("De quelle couleur est le costume de l'éléphant ?", [('couleur:' + BLEU_C, None), ('couleur:' + ROUGE_C, None), ('couleur:' + VERT_C, None)], 1, (7.89, 10.12), (10.37, 11.78), False, ('perso', '3_elephant')),
+    ('Où est le guépard ?', [('perso', '1_guepard'), ('perso', '8_souris'), ('perso', '2_lion')], 0, (12.02, 12.97), (13.20, 15.41), False, None),
+    ("Combien d'aigles ?", [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 2, (15.68, 16.58), (16.80, 20.06), False, ('groupe', '4_aigle', 3, [16.84, 17.24, 17.80])),
+    ('Où est la souris ?', [('perso', '6_chat'), ('perso', '8_souris'), ('perso', '7_chien')], 1, (20.31, 21.12), (21.36, 23.76), False, None),
+    ('De quelle couleur est le costume du kangourou ?', [('couleur:' + BLEU_C, None), ('couleur:' + JAUNE_C, None), ('couleur:' + ROUGE_C, None)], 0, (24.05, 26.30), (26.56, 27.90), False, ('perso', '5_kangourou')),
+    ('Combien de chats ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 1, (28.14, 28.99), (29.25, 31.81), False, ('groupe', '6_chat', 2, [29.20, 29.70])),
+    ('Où est le lion ?', [('perso', '3_elephant'), ('perso', '4_aigle'), ('perso', '2_lion')], 2, (32.09, 32.85), (33.07, 35.09), False, None),
+    ('Combien de chiens ?', [('chiffre:1', None), ('chiffre:2', None), ('chiffre:3', None)], 0, (35.34, 36.22), (36.48, 38.67), False, ('groupe', '7_chien', 1, [36.48])),
 ]
-QUIZ_HOOK = None    # « C'est l'heure du quiz ! Ouvre grand tes yeux ! » (temps à mesurer)
-QUIZ_FIN = None     # « À très bientôt ! »
-QUIZ_INTRO = None   # vidéo J3 : [('5_chante', a, b), ('7_parle_ecoute', a, b), ('5_chante', a, b)] (dernier = « C'est l'heure du quiz ! Ouvre grand tes yeux ! »)
-QUIZ_OUTRO = None   # vidéo J3 : Bravo… / La semaine prochaine… / À très bientôt !
+QUIZ_HOOK = [('7_parle_ecoute', 4.96, 7.68)]    # « C'est l'heure du quiz ! Ouvre grand tes yeux ! »
+QUIZ_FIN = [('5_chante', 43.93, 44.81)]         # « À très bientôt ! »
+QUIZ_INTRO = [('5_chante', 0.04, 2.18), ('7_parle_ecoute', 2.37, 4.80), ('5_chante', 4.96, 7.68)]    # vidéo J3 : Coucou… / Tu as bien chanté… ? / C'est l'heure du quiz ! Ouvre grand tes yeux !
+QUIZ_OUTRO = [('5_chante', 38.86, 40.84), ('7_parle_ecoute', 40.97, 43.73), ('5_chante', 43.93, 44.81)]   # Bravo ! Tu es un champion ! / La semaine prochaine… Noël / À très bientôt !
 VOIX_QUIZ = os.path.join(CFG.WORK, 'vo_quiz.mp3')
 # ---------------- OMBRES (super-héros, voix_off.mp3) : perso, nom, 3 choix (ordre à l'écran), voix question, voix réponse,
 # [voix question pour le Short si différente : un Short se comprend seul, jamais « la dernière »]. Cris coupés (règle du 12 déc.).
