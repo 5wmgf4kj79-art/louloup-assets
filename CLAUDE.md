@@ -53,3 +53,10 @@ Rien n'est fini tant que la skill `controle-qualite` n'est pas passée : planche
 ## Apprendre
 Chaque décision d'Ivan va tout de suite dans la mémoire commune (voir « Mémoire partagée ») : fichier + commit + push sur `main`.
 À la fin de chaque session, ajoute à `LECONS.md` (section « Journal ») ce qu'Ivan a corrigé ou validé, en une ligne datée. Règle durable = la remonter dans la bonne section.
+
+## MÉMOIRE DE L'AGENT (commune à toutes mes conversations)
+@MEMOIRE.md
+- MEMOIRE.md contient où en sont mes projets, les règles ajoutées en chemin et le journal des conversations. Si son contenu n'apparaît pas au début de la conversation, lis-le avant tout.
+- Si une conversation reprend après une pause, relis MEMOIRE.md : une autre conversation a pu le changer.
+- À la fin de chaque tâche : mets à jour MEMOIRE.md (où j'en suis, nouvelles règles que je t'ai données, une ligne dans le journal). Reste court : résume et enlève ce qui est dépassé.
+- Règles contradictoires : avant d'ajouter une règle, compare-la avec CLAUDE.md et MEMOIRE.md. Si elle en contredit une autre, dis-le-moi tout de suite (les 2 règles côte à côte, en mots simples) et demande laquelle garder, puis enlève l'autre.

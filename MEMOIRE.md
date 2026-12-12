@@ -1,0 +1,42 @@
+# Mémoire de l'agent Louloup (commune à toutes les conversations)
+
+Résumé court. Le détail est dans `STATUT.md` (tableau des thèmes) et `LECONS.md` (tout ce qu'Ivan a validé ou refusé).
+Mise à jour : 12 déc. 2026.
+
+## 1. OÙ J'EN SUIS
+- **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
+- **Super-héros** : 11 vidéos + miniatures + textes livrés le 10 déc., relivrés le 11 déc. (nouveau style, Louloup net, « Parfait »). **En cours (autre conversation, 12 déc.)** : les 2 vidéos « 3 différences » (n° 4 et 5) + 2 Shorts 3 différences, puis dossier `2_videos_pretes` numéroté 01 → 15 + ZIP. Publication du jeu. 17 au mer. 23 déc.
+- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. Avant la voix off : trancher le nœud n° 1 (quiz).
+- **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. À faire avant de les donner : paroles plus imaginatives, quiz à réécrire.
+- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 en cours (super-héros). 2 longues + 2 Shorts par semaine.
+- **Chaîne** : logo et bannière terminés (5 déc.).
+- Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; Noël doit être déposé avant sam. 19 déc. 13 h.
+
+## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
+- 4 déc. : produire dès que tout est là et validé, sans attendre le samedi.
+- 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
+- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; 3 différences le J1 et le J3, 2 Shorts 3 différences le J5.
+- 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
+- 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
+- 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.
+- 6 déc. : paroles imaginatives, jamais de description des vêtements ; style musical moderne, jamais « comptine ».
+- 9 déc. : ne rien inventer ni retoucher qu'Ivan n'a pas demandé (ex. clignements des yeux).
+- 9 déc. : 2 actions par personnage dans la chanson.
+- 11 déc. : nouveau style de chanson (Louloup chante peu, gestes de ses 7 clips) ; Louloup net (agrandi ×4) ; 2 animaux max par passage.
+- 12 déc. : plus jamais « 3, 2, 1 » au début d'une chanson ; plus de cris d'animaux (paroles, quiz, jeu).
+- 12 déc. : vitesse des clips changée seulement si ça ne se voit pas ; toute la chanson calée sur la voix isolée.
+- 12 déc. : versions validées = inspiration, jamais modèle à copier.
+- 12 déc. : résumés toujours dans un bloc copiable.
+- 12 déc. : livrer dans `louloup-videos` toujours sur `main`.
+- 12 déc. : une seule mémoire pour toutes les conversations (branche `main`, ce fichier).
+
+## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 12 déc. : création de cette mémoire (MEMOIRE.md branché dans CLAUDE.md), recherche des règles qui se contredisent.
+- 12 déc. : 2 conversations sur le PC d'Ivan cherchaient « Trouve les 3 différences » : rien trouvé sur le PC (tout est dans GitHub).
+- 12 déc. : résumés toujours copiables ; copie sur le PC d'Ivan via une session lancée sur son PC.
+- 9 → 12 déc. : super-héros (chanson v1 → v9, livré le 10 et le 11 déc.), règles démêlées le 12 déc., mémoire partagée automatique (hooks).
+- 5 → 12 déc. (« Prochaines étapes Loulou sous la mer ») : Sous la mer livrée, super-héros, 3 différences vidéos 4-5 en cours.
+- 2 → 5 déc. (« Jeu des 3 différences vidéos ») : 3 différences 1-3, Sous la mer J1 V10, 15 publications, ZIP, logo et bannière.
+- 1er déc. : temps de la chanson dans config.py ; liste des skills ; point sur les comptines ; répétition générale ferme / jungle / espace (29 nov. → 1er déc.).
+
+À vérifier : rien pour l'instant (voir « Questions pour Ivan » dans STATUT.md).

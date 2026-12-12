@@ -21,7 +21,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
 ## Questions pour Ivan
 - **Règles qui se contredisent entre conversations (découvert le 12 déc. en regroupant la mémoire)** :
   1. Quiz : réponses en **3 images**, jamais de mot à lire (Ivan, 2-4 déc., Sous la mer) **ou** 2 choix avec des mots (« Comment est le guépard ? rapide / minuscule », super-héros, validé « Parfait » le 11 déc.) ? À trancher avant la voix off de Noël.
-  2. Cris des animaux : utilisés dans le quiz et les ombres (2-5 déc.) **ou** plus de cris (règle du 12 déc.) ? Les kits gardent la règle du 12 déc. en attendant.
+  2. ~~Cris des animaux~~ : **tranché par Ivan le 12 déc. : plus de cris** (paroles, quiz, jeu).
   3. Jeu « Qui se cache ? » : ombre + 3 choix en images (Sous la mer, 4 déc.) **ou** une ombre seule qui se colore (super-héros) ?
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
