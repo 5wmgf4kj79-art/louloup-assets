@@ -8,9 +8,9 @@ Mise à jour : 12 déc. 2026.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
 - **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. Reste : avis d'Ivan.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
-- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (super-héros, monde super-héros ajouté). 2 longues + 2 Shorts par semaine.
+- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (monde super-héros) ; 6 et 7 finies le 12 déc. au soir (monde Noël). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
-- Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; Noël doit être déposé avant sam. 19 déc. 13 h.
+- Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; prochain thème à recevoir : orchestre (kit à réécrire avant).
 
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
