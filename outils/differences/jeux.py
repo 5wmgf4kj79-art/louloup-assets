@@ -25,6 +25,9 @@ MONDES = {
     'dans-la-jungle': dict(decors=['decor_jungle.png'], flottant=False, sol=(640, 880), volants=['perroquet', 'singe'], ymin=60, ymax=880),
     'a-la-ferme': dict(decors=['decor_ferme.png'], flottant=False, sol=(560, 885), volants=[], ymin=60, ymax=885, k=0.8),
     'espace': dict(decors=['decor_espace.png'], flottant=True, ymin=60, ymax=760, pas_retourne=['soucoupe', 'saturne']),
+    # super-héros (12 déc.) : toit de la ville la nuit ; jamais retourné (la lettre sur le costume serait à l'envers)
+    'super-heros': dict(decors=['decor_chanson.png'], flottant=False, sol=(665, 885), volants=['aigle'], ymin=60, ymax=885, k=0.9,
+                        pas_retourne=['aigle', 'chat', 'chien', 'elephant', 'guepard', 'kangourou', 'lion', 'souris']),
 }
 FAMILLE = {'cache': 'presence', 'ajout': 'presence', 'couleur': 'couleur', 'grand': 'taille', 'petit': 'taille', 'retourne': 'retourne'}
 MIN_DIST = 470          # distance mini entre 2 différences (centres, px de la scène 1600x900)

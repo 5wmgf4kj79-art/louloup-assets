@@ -66,5 +66,11 @@ def jungle():
     pl = Image.open(D + 'planche_singe_perroquet_serpent_tigre.webp').convert('RGB')
     rembg_cut(pl.crop((962, 0, 1920, 538))).save(d + 'perso_perroquet.png')
 
+def super_heros():
+    d = out('super-heros'); D = R + 'super-heros/depot/'
+    for n in ['1_guepard', '2_lion', '3_elephant', '4_aigle', '5_kangourou', '6_chat', '7_chien', '8_souris']:
+        clean_alpha(cut_green(D + n + '.png')).save(d + 'perso_' + n[2:] + '.png')
+    shutil.copy(D + 'decor_chanson.png', d + 'decor_chanson.png')
+
 if __name__ == '__main__':
     for f in sys.argv[1:]: globals()[f]()
