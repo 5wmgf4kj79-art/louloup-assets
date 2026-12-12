@@ -6,7 +6,7 @@ Mise à jour : 12 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles** (demande d'Ivan) : 10 vidéos sur 15 prêtes dans `louloup-videos/super-heros/2_videos_pretes/` (chanson avec titre en fondu, jeu + 4 Shorts ombres = ombre + 3 choix sans cris, 3 différences 04/05 + 2 Shorts). **Attend `voix_off_quiz.mp3` d'Ivan** (2e voix courte) pour J3 + 4 Shorts quiz (tout est prêt, `comptines/super-heros/montage/`), puis ZIP. Publication du jeu. 17 au mer. 23 déc.
-- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. **Kit refait entièrement le 12 déc.** (nouvelles règles) : en attente de l'avis d'Ivan avant qu'il lance Suno.
+- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. **Kit refait entièrement le 12 déc.** (nouvelles règles) : 12 déc. : textes envoyés à Ivan, il génère (Suno, images, voix off).
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (super-héros, monde super-héros ajouté). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
