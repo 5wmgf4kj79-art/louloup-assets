@@ -46,7 +46,7 @@
    1
   ],
   [
-   "Que fait le sapin ?",
+   "Où est le sapin ?",
    [
     "il s'illumine",
     "il tremble"
@@ -104,6 +104,28 @@
    "img",
    null,
    0
+  ],
+  [
+   "Où est le lutin ?",
+   [
+    "6_grelot",
+    "5_lutin",
+    "2_bonhomme_de_neige"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Combien de cadeaux ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "3_cadeau",
+   1
   ]
  ],
  "ombres_ordre": [

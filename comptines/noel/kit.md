@@ -146,6 +146,8 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 ## 3. Voix off ElevenLabs (un seul texte, une seule génération)
 
 ```
+⚠️ **Format du quiz à confirmer avec Ivan avant de générer la voix off** : règle du 2-4 déc. (réponses en 3 images, jamais de mot à lire, « Ouvre grand tes yeux ») contre règles du 6-12 déc. (2 choix, mots, « plus de cris »). Voir `STATUT.md`, questions.
+
 [excited] Coucou les amis ! C'est moi Loulou, le petit sorcier de Noël !
 [cheerful] Tu as bien chanté avec moi pour le Noël magique ?
 [excited] Alors maintenant…
@@ -161,8 +163,8 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [curious] Que fait le sapin ?
 [happy] Il s'illumine tout seul ! Super !
 
-[curious] Qui fait « Tchic tchic » ?
-[happy] Le cadeau, bien joué !
+[curious] Combien de grelots ?
+[happy] Un, deux, trois ! Trois grelots ! Bien joué !
 
 [curious] Comment est le chaudron ?
 [happy] Il est bouillonnant ! Génial !
@@ -177,7 +179,7 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [curious] Qui fait « Frrrt frrrt » ?
 [happy] Le livre magique ! Bien joué !
 
-[excited] Bravo ! Tu as répondu à toutes les questions !
+[excited] Bravo ! Tu es un champion !
 [cheerful] La semaine prochaine, on fait de la musique avec Loulou !
 [warm] À très bientôt !
 

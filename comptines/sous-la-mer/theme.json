@@ -25,6 +25,107 @@
  },
  "quiz": [
   [
+   "De quelle couleur est la pieuvre ?",
+   [
+    "#FFD23F",
+    "#9B59D0",
+    "#3CC85A"
+   ],
+   "couleur",
+   "2_pieuvre",
+   1
+  ],
+  [
+   "Qui fait « Clic clac clic » ?",
+   [
+    "5_tortue",
+    "6_meduse",
+    "4_crabe"
+   ],
+   "img",
+   null,
+   2
+  ],
+  [
+   "Où est la baleine ?",
+   [
+    "3_baleine",
+    "8_dauphin",
+    "1_poisson_clown"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Combien de poissons-clowns ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "1_poisson_clown",
+   2
+  ],
+  [
+   "De quelle couleur est le crabe ?",
+   [
+    "#2F7FD8",
+    "#3CC85A",
+    "#E8413C"
+   ],
+   "couleur",
+   "4_crabe",
+   2
+  ],
+  [
+   "Qui fait « Hi hi hi » ?",
+   [
+    "7_etoile_de_mer",
+    "8_dauphin",
+    "3_baleine"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Où est la tortue ?",
+   [
+    "2_pieuvre",
+    "4_crabe",
+    "5_tortue"
+   ],
+   "img",
+   null,
+   2
+  ],
+  [
+   "Combien d'étoiles de mer ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "7_etoile_de_mer",
+   1
+  ]
+ ],
+ "ombres_ordre": [
+  "4_crabe",
+  "3_baleine",
+  "1_poisson_clown",
+  "2_pieuvre",
+  "7_etoile_de_mer",
+  "5_tortue",
+  "6_meduse",
+  "8_dauphin"
+ ],
+ "tenue_en": "a blue and yellow scuba diving wetsuit, a diving mask pushed up on his forehead, a small yellow oxygen tank on his back, blue flippers and black glasses",
+ "quiz_ancien": [
+  [
    "Comment est le poisson-clown ?",
    [
     "joyeux",
@@ -105,15 +206,5 @@
    0
   ]
  ],
- "ombres_ordre": [
-  "4_crabe",
-  "3_baleine",
-  "1_poisson_clown",
-  "2_pieuvre",
-  "7_etoile_de_mer",
-  "5_tortue",
-  "6_meduse",
-  "8_dauphin"
- ],
- "tenue_en": "a blue and yellow scuba diving wetsuit, a diving mask pushed up on his forehead, a small yellow oxygen tank on his back, blue flippers and black glasses"
+ "quiz_format": "question, choix (couleurs hex | personnages | nombres), type couleur|img|combien, personnage montré, index bonne réponse. Toujours 3 choix en IMAGES."
 }

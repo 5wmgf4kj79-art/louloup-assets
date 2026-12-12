@@ -1,5 +1,7 @@
 # Kit — La maison qui fait du bruit avec Louloup 🏠
 
+> ⚠️ **Format du quiz à confirmer avec Ivan avant de générer la voix off** : règle du 2-4 déc. (réponses en 3 images, jamais de mot à lire, « Ouvre grand tes yeux ») contre règles du 6-12 déc. (2 choix, mots, « plus de cris »). Voir `STATUT.md`, questions.
+
 Production : samedi 16 janvier. Publication : du jeudi 21 au mercredi 27 janvier.
 
 ## Tes tâches (dans l'ordre, quand tu veux)

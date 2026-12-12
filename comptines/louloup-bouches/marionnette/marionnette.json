@@ -1,0 +1,75 @@
+{
+ "nez": [
+  939.962358151121,
+  635.0
+ ],
+ "zone": [
+  679,
+  745,
+  1199,
+  995
+ ],
+ "X_ferme": {
+  "image_kling": 0,
+  "decalage": [
+   0.0,
+   0.0
+  ]
+ },
+ "E_dents": {
+  "image_kling": 182,
+  "decalage": [
+   -4.507781261087075,
+   44.0
+  ]
+ },
+ "A_petit": {
+  "image_kling": 176,
+  "decalage": [
+   -4.855409290739544,
+   58.0
+  ]
+ },
+ "O_petit": {
+  "image_kling": 195,
+  "decalage": [
+   -4.000327726776959,
+   64.0
+  ]
+ },
+ "O_moyen": {
+  "image_kling": 157,
+  "decalage": [
+   -5.262815905309935,
+   51.0
+  ]
+ },
+ "A_moyen": {
+  "image_kling": 43,
+  "decalage": [
+   -3.593505703855044,
+   32.0
+  ]
+ },
+ "A_grand": {
+  "image_kling": 35,
+  "decalage": [
+   1.8256714875307125,
+   75.0
+  ]
+ },
+ "O_grand": {
+  "image_kling": 189,
+  "decalage": [
+   -0.9847529599901463,
+   72.0
+  ]
+ },
+ "clignement": {
+  "image_kling": 16,
+  "decalage": [
+   0,
+   16
+  ]
+ }
+}
