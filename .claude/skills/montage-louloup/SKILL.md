@@ -5,11 +5,11 @@ description: Le samedi, monter les 3 vidéos longues (Chanson seule, Chanson + q
 
 # Montage de la semaine
 
-**Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` ont été validés sur l'espace : tu les **adaptes** au thème (constantes marquées ci-dessous), tu ne changes pas leur logique sans raison. Prends ton temps : tu as la journée.
+**Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` sont tes outils : tu les réutilises et tu les adaptes. **Les versions finales validées (espace, Sous la mer, super-héros v6) sont une inspiration, pas un modèle à copier** (règle d'Ivan du 12 déc.) : chaque chanson est différente, construis le montage à partir de la nouvelle chanson. Prends ton temps : tu as la journée.
 
 ## 0. Préparer la machine (≈5 min)
 ```bash
-pip install --break-system-packages faster-whisper "rembg[cpu]" opencv-python-headless pillow numpy scipy fonttools brotli
+pip install --break-system-packages faster-whisper "rembg[cpu]" opencv-python-headless pillow numpy scipy fonttools brotli demucs
 mkdir -p ~/.fonts ~/.u2net && cd /tmp && npm pack @fontsource/fredoka && tar xzf fontsource-fredoka-*.tgz
 python3 -c "from fontTools.ttLib import TTFont; f=TTFont('package/files/fredoka-latin-700-normal.woff2'); f.flavor=None; f.save('$HOME/.fonts/Fredoka-Bold.ttf')" && fc-cache -f
 # (seulement si personnages sur fond chargé) curl -sL -o ~/.u2net/isnet-anime.onnx https://huggingface.co/tomjackson2023/rembg/resolve/main/isnet-anime.onnx
@@ -27,12 +27,14 @@ Récupérer les animations : `gh`/`curl` sur la release `res-<theme>_anim-…` d
 Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond vert** (magenta si le personnage est vert). Donc :
 - Couplets de la chanson : incruster l'animation du personnage (chroma vert ou magenta, même méthode que Louloup) **sur le décor de la chanson** (légèrement flouté), personnage centré et grand — au lieu de l'animation plein écran de l'espace. Faire une maquette d'une image et l'envoyer à Ivan la première fois.
 - Cartes du quiz, ombres, miniatures : détourage par chroma (propre), plus besoin de rembg.
-- **Fait et validé en maquette pour Sous la mer (5 déc.)** : `outils/montage/chroma.py` (détourage doux vert/magenta, `python chroma.py entree.png cut/<n>.png`) et `outils/montage/chars.py` (personnage animé incrusté, centré, décor flouté, zoom lent). Scripts complets adaptés de la semaine : `comptines/sous-la-mer/scripts/` (+ `env.sh`) = **la nouvelle référence** (fond vert, un décor par vidéo via `LOULOUP_DECOR` / `LOULOUP_DECOR_FOND`, musique de fond via `LOULOUP_BED0/1`).
+- **Fait et validé en maquette pour Sous la mer (5 déc.)** : `outils/montage/chroma.py` (détourage doux vert/magenta, `python chroma.py entree.png cut/<n>.png`) et `outils/montage/chars.py` (personnage animé incrusté, centré, décor flouté, zoom lent). Scripts complets adaptés de la semaine : `comptines/sous-la-mer/scripts/` (+ `env.sh`) = outils fond vert (un décor par vidéo via `LOULOUP_DECOR` / `LOULOUP_DECOR_FOND`, musique de fond via `LOULOUP_BED0/1`). Dernière Chanson seule validée : `comptines/super-heros/scripts/` (v6, intro calée sur la voix isolée) : s'en inspirer.
+- **2 actions par personnage** : la release Kaggle contient aussi `<n>_<nom>_b.mp4` (clé `extras`). Pendant son couplet, enchaîner action 1 (1re ligne) puis action 2 (la surprise de la 2e ligne), sans coupure, même cadrage.
 - Phrase du quiz retirée : choisir CUT1 − CUT0 = un nombre entier de mesures (tempo par autocorrélation) pour garder le rythme. Fin instrumentale longue : défilé + applaudit (clip joué une fois) puis fondu de la musique.
 
 ## 2. Comprendre l'audio (le plus important pour la synchro)
-- `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json`.
-- Sur la chanson, repère : intro parlée, refrains, chaque couplet (début/fin par personnage), pont, refrain final, **phrase du quiz** (« Maintenant, petit malin… »), début de l'**instrumental final** (vérifier avec `ffmpeg -af volumedetect` qu'il n'y a plus de voix).
+- **Isoler la voix de la chanson** : `python -m demucs --two-stems=vocals -n htdemucs -o sep chanson.mp3` → `sep/htdemucs/chanson/vocals.wav`. Repérer quand la voix est présente (énergie de `vocals.wav`) : c'est la référence pour la bouche de Louloup dans toute la chanson (règle d'or de la bouche, `LECONS.md`).
+- `python transcrire.py chanson.mp3 ch.json` puis `python transcrire.py vo_a.mp3 vo.json` (pour le texte et le début des phrases ; si Ivan a déposé le .m4a de Suno, `paroles_suno.srt` donne des débuts de ligne fiables).
+- Sur la chanson, repère : intro parlée, refrains, chaque couplet (début/fin par personnage), pont, refrain final, **phrase du quiz** (« Maintenant, petit malin… »), début de l'**instrumental final** (vérifier sur `vocals.wav` qu'il n'y a plus de voix).
 - Sur la voix off : début/fin de chaque phrase (intro quiz, 8 questions, 8 réponses, fin, intro du jeu, 8 ombres question/réponse, fin du jeu). Coupe aux silences, jamais au milieu d'un mot. Whisper déforme les mots (« Rompch » pour « Ron pchhh ») : c'est normal, seuls les temps comptent.
 - Note tout dans `comptines/<theme>/montage.md` (tableau des temps) : c'est ta source pour toutes les vidéos.
 

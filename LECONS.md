@@ -7,11 +7,14 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Mouvements de Louloup **fluides**. Il déteste : les allers-retours (« robotique »), les saccades, les images figées, la synchro syllabe par syllabe, les coupes trop nombreuses, les coupes visibles sur Louloup.
 - Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
 - Maquette avant tout nouvel écran.
+- **S'inspirer, ne pas copier** (12 déc.) : les versions finales validées (espace, Sous la mer, super-héros v6) servent d'inspiration. Chaque chanson est différente : le montage suit la nouvelle chanson. Ne pas ajouter pour autant d'effets nouveaux qu'Ivan n'a pas demandés (ex. retouche des clignements).
 
 ## Suno
-- **Paroles : imagination et magie, jamais de description des vêtements/couleurs** (refusé le 6 déc.). Chaque 2e ligne = une petite surprise drôle ou magique.
+- **Paroles : imagination et magie, jamais de description des vêtements/couleurs** (refusé le 6 déc.). Chaque personnage = 2 lignes : adjectif + action, puis une petite surprise drôle ou magique.
+- **Plus de cris d'animaux ni d'onomatopées dans les paroles** (règle d'Ivan du 12 déc.) : chantés par une voix humaine, c'est « très mal fait ». Trouver d'autres paroles (la surprise drôle ou magique). Pareil dans la voix off du quiz et du jeu.
+- **Jamais de « 3, 2, 1 » pour commencer une chanson** (règle d'Ivan du 12 déc., « c'est nul ») : l'intro démarre autrement.
 - **Style musical moderne, jamais « comptine »** : on modernise (espace = électro). Un genre actuel différent chaque semaine (pop-rock 2000, électro-pop, disco-funk, house…). Ne pas écrire « children's song », ukulélé, glockenspiel.
-- **Super-héros (9 déc.) : musique « horrible » et paroles « très mauvaises »** (style « 80s synthwave superhero anthem », paroles qui listent les costumes, les lettres et des onomatopées « zoum zoum zoum / boing boing boing », intro parlée « Allô, allô… 3, 2, 1 »). **Plus jamais ce genre de paroles ni ce style.** Prendre modèle sur Sous la mer (validée).
+- **Super-héros (9 déc.) : musique « horrible » et paroles « très mauvaises »** (style « 80s synthwave superhero anthem », paroles qui listent les costumes, les lettres et des onomatopées « zoum zoum zoum / boing boing boing », intro parlée « Allô, allô… 3, 2, 1 »). **Plus jamais ce genre de paroles ni ce style.** S'inspirer de Sous la mer (validée), sans la copier.
 - **Toujours la persona Suno « Voix de Louloup »** (la voix des premières comptines). Le kit doit le rappeler en gros avant de générer, sinon la voix change et Ivan gaspille ses crédits.
 
 ## Les images d'Ivan
@@ -22,12 +25,14 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Clips de Louloup (habillage Kaggle, 7 clips)
 - Clips : `1_attente_coucou`, `2_montre`, `3_reflechit_pouce`, `4_applaudit_saute`, `5_chante`, `6_danse_marche`, `7_parle_ecoute`. 640×368, fond vert, 121 images à 24 i/s.
 - Tous commencent ET finissent sur la même pose neutre → enchaîner des clips **entiers** = aucune coupe visible. Utiliser les images 2 à 118 (l'image 0 est plus claire). Fondu de 3 images au raccord.
-- **Toujours jouer vers l'avant.** Jamais d'aller-retour, jamais de changement de sens ou de vitesse brusque. Vitesse entre 0,75× et 1,7×, fondu entre images voisines pour les positions non entières.
-- Bouche qui bouge : `5_chante` images 14→90, `7_parle_ecoute` 33→90 (fermée vers 50→66). Les autres clips ont la bouche fermée ou figée.
+- **Toujours jouer vers l'avant.** Jamais d'aller-retour, jamais de changement de sens.
+- **Vitesse (règle ultime d'Ivan, 12 déc.)** : accélérer ou ralentir un clip est autorisé seulement si c'est bien fait et que ça ne se voit pas (changements progressifs, entre 0,75× et 1,7×). Vérifier sur une planche image par image ; si ça se voit (comme la « synchro horrible » du 9 déc.), revenir à la vitesse normale.
+- Bouche qui bouge : `5_chante` images 14→89, sans arrêt. `7_parle_ecoute` images 33→50 et 61→86 (bouche fermée 50→61 et après 86). Les autres clips ont la bouche fermée ou figée.
+- **Règle d'or de la bouche** : la bouche bouge pendant toute la voix et seulement quand on l'entend (vérifié sur la voix isolée). Donc `5_chante` par défaut pour chanter et parler ; `7_parle_ecoute` seulement si la phrase tient dans 33→50 (≈ 0,7 s) ou si une pause de la voix tombe pendant sa fermeture 50→61.
 - Rendre en **24 i/s** (en 30 i/s, images doublées = saccades).
 - Détourage vert : `key=(g>150)&(g>r+60)&(g>b+60)`, + suppression du débordement vert. Code dans `outils/montage/quiz_gfx.py`.
 - **Ne jamais retoucher les clignements des yeux de Louloup** : la correction du 9 déc. (yeux d'une image voisine) a été jugée « ultra bizarre ». Garder ses 7 clips tels quels.
-- **Synchro labiale = méthode Sous la mer** : clip joué à vitesse normale (24 i/s), images entières, sans fondu ni vitesse variable (la vitesse auto + fondu du 9 déc. = « synchro horrible »).
+- **Synchro labiale** : clip à vitesse normale (24 i/s), images entières, par défaut. Vitesse variable seulement selon la règle ultime ci-dessus (la vitesse auto + fondu du 9 déc. se voyait = « synchro horrible »).
 - **Passages parlés (intro)** : `7_parle_ecoute` ferme la bouche 2 fois au milieu (images 50→61 et après 86) → synchro « catastrophique » sur une phrase continue. Pour une phrase parlée continue : `5_chante` (bouche qui bouge sans arrêt 14→89), calé sur la **voix isolée** (demucs `--two-stems=vocals`) : bouche ouverte = voix présente, bouche fermée quand la voix s'arrête (jamais Louloup qui danse bouche fermée pendant qu'il parle).
 - Gros plans : liseré vert visible → alpha érodé de 2 px + suppression du vert sur le bord (sans toucher au jaune).
 - Personnage qui sort par le haut de son clip (saut, envol) : caler le haut du clip sur le haut de l'écran (sinon la tête disparaît au milieu du décor, « très bizarre »). Fait dans `chars.py` (super-héros).
@@ -37,10 +42,11 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Chanson seule (validée en V5)
 - Carton titre (décor flou + titre jaune qui rebondit) jusqu'à la 1re parole.
 - Louloup sur le décor (échelle 0,82 du cadre 640×368 → 1574×905, centré, remonté de 130 px).
-- Une coupe à chaque phrase chantée, en alternant `5_chante` (départ image 14) et `7_parle_ecoute` (départ 30) : chaque plan démarre bouche qui bouge.
-- **Toute la chanson calée sur la voix isolée** (règle d'Ivan du 12 déc.) : `demucs --two-stems=vocals` sur chanson.mp3, puis repérer quand la voix est présente. Quand Louloup est à l'écran : dès que la voix démarre, il a déjà la bouche qui bouge et regarde la caméra (jamais bouche fermée pendant qu'il chante) ; quand la voix s'arrête (musique seule), bouche fermée, il danse ou se balance. Vérifier sur la voix isolée que la bouche bouge pendant toute la phrase : si `7_parle_ecoute` ferme la bouche pendant la voix (images 50→61), prendre `5_chante`. Méthode Sous la mer inchangée (vitesse normale, images entières, toujours vers l'avant). Contrôle qualité : % d'images où bouche qui bouge = voix présente.
+- Une coupe à chaque phrase chantée, chaque plan démarre bouche qui bouge : `5_chante` (départ image 14) ; `7_parle_ecoute` (départ 33) seulement selon la règle d'or de la bouche.
+- **Toute la chanson calée sur la voix isolée** (règle d'Ivan du 12 déc.) : `demucs --two-stems=vocals` sur chanson.mp3, puis repérer quand la voix est présente. Quand Louloup est à l'écran : dès que la voix démarre, il a déjà la bouche qui bouge et regarde la caméra (jamais bouche fermée pendant qu'il chante) ; quand la voix s'arrête (musique seule), bouche fermée, il danse ou se balance. Vérifier sur la voix isolée que la bouche bouge pendant toute la phrase (règle d'or de la bouche). Contrôle qualité : % d'images où bouche qui bouge = voix présente.
 - **Changement de plan à chaque coupe** : large (1,0), moyen (×1,3 centré sur le corps), gros plan (×1,8 sur la tête, rare : ~3 fois). Jamais 2 fois le même cadrage de suite. Zoom lent +5 % pendant chaque plan.
-- Couplets : chaque personnage en plein écran (animation Kaggle en boucle parfaite). Pont : alternance rapide.
+- Couplets : chaque personnage incrusté sur le décor de la chanson (fond vert, `chars.py`, depuis Sous la mer). Pont : alternance rapide.
+- **2 actions par personnage** (règle d'Ivan, 9 et 12 déc.) : moins répétitif. Action 1 = sa 1re ligne, action 2 = la surprise de sa 2e ligne. Enchaînées sans coupure (même image au début et à la fin), même cadrage. Prévoir dès le kit (`extras` de theme.json).
 - La phrase qui annonce le quiz est retirée : fondu 0,25 s vers la fin instrumentale, défilé des 8 personnages (1,2 s chacun), Louloup applaudit + titre.
 - Paroles : sous-titres ASS brûlés, Fredoka 78, blanc, contour #1B3A6B 7 px, en bas. Petit titre jaune #FFD23F en haut à droite.
 - Script : `outils/montage/render_chanson.py`.
@@ -48,8 +54,8 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 ## Chanson + quiz (validée en V2)
 - La chanson (avec la phrase du quiz), fondu 1 s vers le quiz. Louloup ne parle qu'après.
 - Écran : décor flouté et assombri, question jaune en haut, Louloup **en miroir** en bas à gauche (tourné vers les réponses), cartes images ou cartes mots blanches, rond blanc du compte à rebours (chiffre rouge). Réponse : bonne en vert avec coche, mauvaise assombrie.
-- 8 questions qui alternent adjectif / cri / action ; 2 choix ; la bonne réponse change de côté.
-- **Synchro labiale par clip** : pour chaque phrase de voix off, la zone où la bouche bouge dure exactement la phrase (vitesse ajustée), la voix démarre pile au début de la zone. La timeline s'adapte aux clips, pas l'inverse.
+- 8 questions qui alternent adjectif / action / surprise (plus de cri depuis le 12 déc.) ; 2 choix ; la bonne réponse change de côté.
+- **Synchro labiale par clip** : pour chaque phrase de voix off, la zone où la bouche bouge dure exactement la phrase (vitesse ajustée, sans que ça se voie : règle ultime), la voix démarre pile au début de la zone. Règle d'or de la bouche : si la question ne tient pas dans la zone sans fermeture de `7_parle_ecoute`, prendre `5_chante`. La timeline s'adapte aux clips, pas l'inverse.
 - Question = `7_parle_ecoute` (main à l'oreille) → compte à rebours **7 s** (tic chaque seconde) : `2_montre` puis `3_reflechit_pouce` 2→70 pour que **le pouce se lève pile au ding** → 70→118 → réponse avec `5_chante`.
 - Fin : « Bravo… » + annonce du thème suivant (chante + parle), puis `4_applaudit_saute` + « Bravo ! À bientôt ! ».
 - Musique de fond : fin instrumentale de la chanson en boucle à 0,22.
@@ -129,3 +135,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
 - 2026-12-12 : Ivan : les images de Louloup ne collent pas toujours à la musique (bouche fermée quand il commence à chanter). Nouvelle règle : toute la Chanson seule (pas seulement l'intro) calée sur la voix isolée (demucs). À appliquer dès la prochaine comptine.
+- 2026-12-12 : nœuds des règles démêlés avec Ivan : plus de « 3, 2, 1 » au début des chansons ; plus de cris d'animaux (paroles, quiz, jeu) → surprise drôle ou magique ; 2 actions par personnage = règle ; vitesse variable autorisée seulement si ça ne se voit pas (règle ultime) ; `5_chante` par défaut (règle d'or de la bouche) ; versions validées = inspiration, pas copie.

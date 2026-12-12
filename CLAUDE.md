@@ -19,8 +19,8 @@ Ivan ne code pas. Il fait seulement 4 choses : choisir la chanson Suno, génére
 ## Où sont les choses
 - `comptines/<theme>/depot/` : fichiers déposés par Ivan (voir la liste dans la skill `kit-semaine`).
 - `comptines/<theme>/` : tout ce que tu produis pour ce thème (transcriptions, détourages, animations).
-- `comptines/espace/` : **la comptine de référence complète** (paroles, voix off, transcriptions, personnages détourés). Copie sa logique.
-- `outils/montage/` : scripts de montage **validés** (espace). Tu les adaptes au thème, tu ne les réécris pas.
+- **Versions finales validées = inspiration, jamais modèle à copier** (règle d'Ivan du 12 déc.) : `comptines/espace/`, `comptines/sous-la-mer/` (paroles et musique), `comptines/super-heros/` (montage de la Chanson seule v6, « parfait »). Chaque chanson et chaque parole sont différentes : construis le montage à partir de la nouvelle chanson (son rythme, ses phrases, ses personnages), en t'inspirant de ce qui a été validé.
+- `outils/montage/` : outils de montage validés. Tu les réutilises et tu les adaptes à la chanson de la semaine.
 - `notebooks/` + `.github/workflows/` : robot Kaggle (GPU gratuit) piloté par des fichiers `runs/*.json`.
 - `THEMES.md` : thèmes à venir (garder 2 semaines d'avance).
 - Dépôt privé `5wmgf4kj79-art/louloup-videos` : vidéos finies (jamais publiques).
