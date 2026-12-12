@@ -99,7 +99,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Script : `outils/differences/`.
 
 ## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 12 déc. ; remplace l'ordre du 5 déc.)
-Ivan (12 déc.) : « J'aime pas » l'ancien ordre (des jours avec 2 vidéos longues et pas de Short, d'autres avec des Shorts et pas de longue). Il a choisi lui-même : une vidéo longue presque chaque jour, J3 = 2 Shorts, **J7 = 3 Shorts**. Puis il a inversé J2 et J7, puis J4 et J7, puis J6 et J7 : **Chanson + quiz le J4**, **jeu « Qui se cache ? » le J6**, **3 Shorts le J7**, **3 différences J2 et J5**, chacune avec son Short 3 différences.
+Ivan (12 déc.) : « J'aime pas » l'ancien ordre (des jours avec 2 vidéos longues et pas de Short, d'autres avec des Shorts et pas de longue). Il a d'abord dit « toujours 1 longue + 2 Shorts » (impossible : 15 publications = 5 jours), puis il a composé lui-même l'ordre ci-dessous (3 inversions de jours) : **une vidéo longue chaque jour sauf J3 et J7 (Shorts seuls)**, 3 différences J2 et J5, Chanson + quiz J4, « Qui se cache ? » J6. **C'est l'ordre final : il remplace le « 1 longue + 2 Shorts chaque jour ».**
 | N° | Jour | Vidéo | Nom du fichier |
 |---|---|---|---|
 | 01-02 | J1 jeudi | Chanson seule + Short quiz 1 | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
@@ -109,7 +109,7 @@ Ivan (12 déc.) : « J'aime pas » l'ancien ordre (des jours avec 2 vidéos long
 | 09-10 | J5 lundi | 3 différences n° 2 + Short 3 différences 2 | `09_J5_3_differences_2.mp4`, `10_J5_Short_differences_2.mp4` |
 | 11-12 | J6 mardi | Jeu « Qui se cache ? » + Short quiz 3 | `11_J6_Jeu_Qui_se_cache.mp4`, `12_J6_Short_quiz_3.mp4` |
 | 13-15 | J7 mercredi | Short ombres 3 + Short quiz 4 + Short ombres 4 | `13_J7_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` |
-Les 2 Shorts (ou 3) d'un même jour n'ont jamais le même animal ni la même couleur de miniature : répartir les Shorts en conséquence (super-héros : J3 quiz kangourou-chat + ombres guépard-souris ; J4 ombres lion-chien ; J6 quiz aigle-souris ; J7 ombres chat-aigle + quiz lion-chien + ombres éléphant-kangourou).
+Les 2 Shorts (ou 3) d'un même jour n'ont jamais la même couleur de miniature (Ivan, 1er déc.) ni le même animal (ajouté par l'agent le 12 déc., dit à Ivan) : répartir les Shorts en conséquence (super-héros : J3 quiz kangourou-chat + ombres guépard-souris ; J4 ombres lion-chien ; J6 quiz aigle-souris ; J7 ombres chat-aigle + quiz lion-chien + ombres éléphant-kangourou).
 Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 **Fichiers livrés numérotés dans l'ordre de publication** (Ivan, 5 déc. : « je veux tout dans l'ordre ») : noms du tableau ci-dessus dans `louloup-videos/<theme>/2_videos_pretes/` ; miniature = même nom en `.jpg` ; `TEXTES_YOUTUBE` dans le même ordre, chaque section titrée avec le nom du fichier.
 **ZIP pour le PC (Ivan, 12 déc. ; remplace « un seul ZIP » du 5 déc.)** : **2 ZIP séparés : un avec les 5 vidéos longues, un avec les 10 Shorts**, chacun dans l'ordre avec les dates dans le nom (`01_jeudi_17_dec_Chanson_seule.mp4`, `01_jeudi_17_dec_Short_quiz_elephant_guepard.mp4`…) + miniatures du même nom + son `00_TEXTES_YOUTUBE.txt`. Script : `outils/livraison/zip_longues_shorts.py`. 400 Mio maximum par ZIP.

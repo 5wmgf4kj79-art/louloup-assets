@@ -33,7 +33,7 @@ Ivan ouvre plusieurs conversations avec cet agent. Elles doivent toutes avoir **
 - `notebooks/` + `.github/workflows/` : robot Kaggle (GPU gratuit) piloté par des fichiers `runs/*.json`.
 - `THEMES.md` : thèmes à venir (garder 2 semaines d'avance).
 - Dépôt privé `5wmgf4kj79-art/louloup-videos` : vidéos finies (jamais publiques).
-- PC d'Ivan : `Bureau/Chante avec Louloup/Louloup <thème>/` (ex. `Louloup sous la mer`). La session cloud n'y a pas accès : envoyer un ZIP à extraire (skill `livraison`).
+- PC d'Ivan : `Bureau/Chante avec Louloup/Louloup <thème>/` (ex. `Louloup sous la mer`). La session cloud n'y a pas accès : envoyer **2 ZIP à extraire, un pour les 5 vidéos longues, un pour les 10 Shorts**, dans l'ordre avec les dates dans les noms (skill `livraison`).
 
 ## Quand Ivan t'envoie ses fichiers dans la conversation
 Ivan travaille surtout depuis son téléphone. Il peut joindre ses images et MP3 directement dans la conversation au lieu de les déposer sur GitHub. Dans ce cas : regarde chaque fichier, reconnais de quoi il s'agit (Louloup en tenue, décor, quel personnage, chanson, voix off), renomme-le avec le nom exact attendu (`theme.json` / kit), dépose-le dans `comptines/<theme>/depot/`, commit + push, mets à jour `STATUT.md`, et réponds-lui en une ligne : ce que tu as reçu et ce qui manque encore. Si Louloup + les 8 personnages sont complets, lance aussi les animations (skill `kaggle-animation`).

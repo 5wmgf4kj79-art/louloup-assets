@@ -37,6 +37,7 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **nouvel ordre de publication** (remplace celui du 5 déc.) : J1 Chanson seule + 1 Short ; J2 3 diff. 1 + Short diff. ; J3 2 Shorts ; J4 Chanson + quiz + 1 Short ; J5 3 diff. 2 + Short diff. ; J6 Qui se cache ? + 1 Short ; J7 3 Shorts (tableau dans la skill `miniatures-textes`).
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 12 déc. (après-midi) : nouvel ordre de publication composé par Ivan (longue chaque jour sauf J3/J7) ; livraison en 2 ZIP longues / Shorts avec dates ; super-héros renuméroté et renvoyé ; Noël : 12/12 + décor des ombres, animations Kaggle en cours.
 - 12 déc. : super-héros refait aux règles officielles et livré (15/15, 2 ZIP, 2e voix courte pour le quiz) ; 3 différences 04/05 finies ; textes du kit Noël envoyés à Ivan ; louloup-videos : branche oubliée fusionnée dans main.
 - 12 déc. : création de cette mémoire ; 4 nœuds tranchés par Ivan (quiz 3 images, ombre + 3 choix, titre en fondu, montage dès que tout est là), règles perdantes enlevées partout.
 - 12 déc. : 2 conversations sur le PC d'Ivan cherchaient « Trouve les 3 différences » : rien trouvé sur le PC (tout est dans GitHub).

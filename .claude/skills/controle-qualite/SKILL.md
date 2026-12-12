@@ -21,7 +21,7 @@ Ivan a dit : « ne bâcle pas ». Il vérifie à la fin, mais il ne doit trouver
    **Raccords de Louloup** : planche toutes les 1/24 s autour de 3 raccords de clips → pas de saut visible.
 5. **Audio** : pas de coupure au milieu d'un mot, la voix off commence après le fondu, tics et ding présents, musique de fond pas trop forte (≈ 0,22), pas de voix dans le fond musical.
 6. **Sous-titres** : paroles exactes (« Louloup » avec p), ne débordent pas, synchronisées.
-7. **Miniatures** : planche des 11 ; rien ne chevauche, textes lisibles, couleurs différentes le même jour.
+7. **Miniatures** : planche des 15 ; rien ne chevauche, textes lisibles, couleurs différentes le même jour.
 8. **Textes** : 15 entrées dans l'ordre 01→15 (J1→J7, ordre de la skill `miniatures-textes`), chapitres = vrais temps, pas d'appel à commenter.
 
 **Mémoire** : ne jamais lancer plus de 2 rendus HD à la fois pendant les corrections.
