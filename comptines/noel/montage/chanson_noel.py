@@ -19,6 +19,7 @@ SONG_END, XF = 151.97, 1.0           # J4 : fin de « … à la fin ! », fondu 
 OUTRO = 16.0
 DUR = CUT0 + OUTRO if MODE != 'j4' else SONG_END + XF + 0.5
 R.CUT0 = CUT0; R.DUR = DUR
+R.CAD['M'] = (1.25, 960, 430)   # plan moyen : le chapeau pointu de Louloup reste dans l'image
 
 # ---------------- Louloup net (clips x4 détourés), chargés à la demande, 2 clips max en mémoire
 HD = os.environ['LOULOUP_HD']; _hd = {}
@@ -102,12 +103,13 @@ else:              # fin instrumentale : 4 amis (2,4 s chacun, 1re action) puis 
 T = [e[:3] for e in P]; R.T = T; R.FRAMING = {e[:3]: e[3] for e in P if e[3]}
 SEQS = {}
 for e in P:
-    if e[2] == SY: SEQS[e[0]] = sync.seq(e[0], e[1])
+    if e[2] == SY: SEQS[e[0]] = sync.seq2(e[0], e[1])   # vitesse constante (règle ultime : ne pas voir la vitesse changer)
 
 # ---------------- personnages : action 1 puis action 2 (boucles entières de 80 images à 16 i/s)
 def char_img(n, kind, idx):
     clips, (px, py, cw, ch) = CH.frames(n); k = kind if kind in clips else 'a'
     c, m = clips[k][int(idx) % (len(clips[k]) - 1)]
+    c = c.astype(np.float32); m = m.astype(np.float32) / 255
     out = CH._bg.copy(); y0, y1 = max(py, 0), min(py + ch, H); x0, x1 = max(px, 0), min(px + cw, W)
     out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - m[y0 - py:y1 - py, x0 - px:x1 - px]) + c[y0 - py:y1 - py, x0 - px:x1 - px] * m[y0 - py:y1 - py, x0 - px:x1 - px]
     return out.astype(np.uint8)
