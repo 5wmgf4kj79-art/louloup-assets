@@ -86,7 +86,7 @@ Script : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre
 | Script | À changer |
 |---|---|
 | sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `mots_v2.json` + `paroles.txt` (fin = min(fin, début suivant − 0,02)), puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. « Louloup » avec p à l'écran. Retirer les mots que Suno n'a pas chantés. |
-| Chanson + quiz (J2) | **référence sous la mer** : `chanson_j3.py` (images de la Chanson seule réutilisées jusqu'à la phrase du quiz, puis plans `N:`/`F:` + `natif_j3.py`), `quiz_j3.py` (écrans des Shorts en 16:9, Louloup en miroir en bas à gauche, compte 7 s, +4 dB sur le quiz), fondu 1 s + sous-titres par ffmpeg (`xfade`, `ass`). À changer : `QZ`, `INTRO`, `OUTRO`, `SONG_END`, `BED`, les plans de la phrase du quiz. |
+| Chanson + quiz (J7) | **référence sous la mer** : `chanson_j3.py` (images de la Chanson seule réutilisées jusqu'à la phrase du quiz, puis plans `N:`/`F:` + `natif_j3.py`), `quiz_j3.py` (écrans des Shorts en 16:9, Louloup en miroir en bas à gauche, compte 7 s, +4 dB sur le quiz), fondu 1 s + sous-titres par ffmpeg (`xfade`, `ass`). À changer : `QZ`, `INTRO`, `OUTRO`, `SONG_END`, `BED`, les plans de la phrase du quiz. |
 | Jeu « Qui se cache ? » (J4) | **référence sous la mer** : `jeu_j5.py` (rond de lumière + ombre + 3 choix + compte 5 s, fin avec les 8). Reprend `OMBRES` des Shorts ; changer `INTRO`, `OUTRO`. Son : `audio_mix.mix` puis loudnorm -16. |
 | `render_shorts_mer.py` (Shorts) | `QUIZ`, `QUIZ_HOOK`, `QUIZ_FIN`, `OMBRES`, `OMB_HOOK`, `OMB_FIN` (voir § Shorts). |
 | `audio_mix.py` | `LOULOUP_BED=<début>,<fin>` = 15 s de l'instrumental final (musique de fond, ≈ 0,22). |
