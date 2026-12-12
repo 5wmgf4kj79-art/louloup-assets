@@ -19,4 +19,12 @@ for b in $(git branch -r --no-merged origin/main 2>/dev/null | grep 'origin/clau
   - $b : $(git rev-list --count origin/main..$b) changement(s), dernier le $(git log -1 --format='%ad : %s' --date=short $b)"
 done
 [ -n "$L" ] && echo "⚠️ Mémoire partagée : ces conversations ont des changements qui ne sont pas encore dans le cerveau commun (main). S'ils concernent ta tâche, fusionne-les dans main (règle de CLAUDE.md) :$L"
+# Dépôt des vidéos : les livraisons doivent être sur main (une branche de conversation = vidéos invisibles pour les autres)
+V=$(timeout 20 git ls-remote --heads https://github.com/5wmgf4kj79-art/louloup-videos 'claude/*' 2>/dev/null | sed 's#.*refs/heads/##')
+W=""
+for v in $V; do
+  A=$(timeout 15 gh api "repos/5wmgf4kj79-art/louloup-videos/compare/main...$v" --jq .ahead_by 2>/dev/null)
+  [ "$A" = "0" ] || W="$W $v"
+done
+[ -n "$W" ] && echo "⚠️ louloup-videos : branche(s) de conversation pas encore fusionnée(s) dans main (vidéos invisibles pour les autres conversations) :$W"
 exit 0
