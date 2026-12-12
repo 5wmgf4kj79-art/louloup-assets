@@ -231,3 +231,43 @@ Quiz (bonne réponse en gras) :
 8. Qui fait « Ouaf ouaf » ? **chien** / chat
 
 Ombres : chat, aigle, guépard, souris, lion, chien, éléphant, kangourou.
+
+
+## 3 bis. Voix off du NOUVEAU QUIZ (12 déc., exception décidée par Ivan : règles officielles du quiz)
+ElevenLabs, voix « Nolan », Eleven v4, stabilité ~40 %, une seule génération → `depot/voix_off_quiz.mp3`.
+Questions : couleur (3 ronds de couleur), où est (3 personnages), combien (1, 2, 3). Jamais de cri, jamais « Comment est… ? ».
+
+```
+[excited] Coucou les amis ! C'est moi Loulou !
+[cheerful] Tu as bien chanté avec moi et mes amis super-héros ?
+[excited] C'est l'heure du quiz !
+[playful] Ouvre grand tes yeux !
+
+[curious] De quelle couleur est le costume de l'éléphant ?
+[happy] Rouge ! Bravo !
+
+[curious] Où est le guépard ?
+[happy] Le voilà, le guépard ! Super !
+
+[curious] Combien d'aigles ?
+[happy] Un, deux, trois ! Trois aigles ! Génial !
+
+[curious] Où est la souris ?
+[happy] La voilà, la petite souris ! Bien joué !
+
+[curious] De quelle couleur est le costume du kangourou ?
+[happy] Bleu ! Bravo !
+
+[curious] Combien de chats ?
+[happy] Un, deux ! Deux chats ! Super !
+
+[curious] Où est le lion ?
+[happy] Le voilà, le lion ! Bien joué !
+
+[curious] Combien de chiens ?
+[happy] Un ! Un seul chien ! Génial !
+
+[excited] Bravo ! Tu es un champion !
+[cheerful] La semaine prochaine, on prépare Noël avec Loulou !
+[warm] À très bientôt !
+```
