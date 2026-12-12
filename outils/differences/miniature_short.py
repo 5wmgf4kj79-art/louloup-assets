@@ -1,14 +1,15 @@
 """Miniatures des Shorts verticaux « 3 différences » (1080x1920) : titre, les 2 images en cartes inclinées,
 Louloup qui fait le pouce en l'air en bas, gros « ? » rouge.
 Ivan (5 déc.) : la version avec une loupe tenue par Louloup était « horrible » -> plus de loupe, juste Louloup pouce levé.
-Usage : python3 miniature_short.py <n° short 1|2> <sortie.jpg>   (réglages SHORTS ci-dessous)"""
+Usage : python3 miniature_short.py <n° short 1|2> <sortie.jpg> [semaine]   (réglages SEMAINES ci-dessous ; semaine par défaut : la dernière)"""
 import sys, math, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
 from gfx import rays_bg, txt, BLEU, JAUNE, ROUGE
 import jeux
 
 R = '/home/user/louloup-assets/'; PLANS = R + 'comptines/3-differences/'
-HD = '/home/user/work_mer/clips_hd/'
+import os
+HD = os.environ.get('LOULOUP_CLIPS_HD', '/home/user/work_mer/clips_hd').rstrip('/') + '/'     # clips Louloup plongeur x4 (Real-ESRGAN, fond vert)
 W, H = 1080, 1920
 # (J5 : Qui se cache ? est violet -> Short 1 bleu, Short 2 orange)
 # jeu, n° de la différence agrandie, couleurs, pose (clip, image, poing (x, y) dans le détourage, miroir), échelle,
@@ -19,6 +20,10 @@ SHORTS = {
     2: dict(jeu='plan_video_02.json:19', col=((255, 192, 95), (250, 158, 45)), pose=('3_reflechit_pouce', 85), miroir=True,
             s=1.35, x=290, deco='etoiles', rot=(4, -3), q=(875, 1590)),
 }
+SEMAINES = {'sous-la-mer': SHORTS,
+            # super-héros (lun. 21 déc.) : même mise en page validée, 1er jeu = monde super-héros de chaque vidéo longue
+            'super-heros': {1: dict(SHORTS[1], jeu='plan_video_04.json:0', deco='etoiles'),
+                            2: dict(SHORTS[2], jeu='plan_video_05.json:0', deco='etoiles')}}
 
 def lou(clip, i, miroir):
     cap = cv2.VideoCapture(HD + clip + '.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES, i); ok, f = cap.read()
@@ -65,8 +70,8 @@ def deco(im, kind, seed):
                 a = k * math.pi / 4; rr = r if k % 2 == 0 else r * 0.38; pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
             d.polygon(pts, fill=(255, 250, 220))
 
-def make(n, out):
-    S = SHORTS[n]; f, k = S['jeu'].split(':'); g = json.load(open(PLANS + f))[int(k)]
+def make(n, out, semaine='super-heros'):
+    S = SEMAINES[semaine][n]; f, k = S['jeu'].split(':'); g = json.load(open(PLANS + f))[int(k)]
     sa, sb, circ = jeux.render_game(g)
     im = rays_bg(*S['col'], W=W, H=H); deco(im, S['deco'], n)
     d = ImageDraw.Draw(im); txt(d, (W // 2, 128), 'Trouve les', 118, fill='white', sw=11); txt(d, (W // 2, 272), '3 différences !', 150, sw=13)
@@ -78,4 +83,4 @@ def make(n, out):
     im.convert('RGB').save(out, quality=92); print(out)
 
 if __name__ == '__main__':
-    make(int(sys.argv[1]), sys.argv[2])
+    make(int(sys.argv[1]), sys.argv[2], *sys.argv[3:4])
