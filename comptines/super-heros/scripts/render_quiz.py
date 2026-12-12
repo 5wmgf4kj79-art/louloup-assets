@@ -3,6 +3,7 @@ sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(_
 from PIL import Image, ImageDraw
 import quiz_gfx as G
 import render_chanson as R
+import hdlou; hdlou.install(R)
 
 FPS = 24; W, H = 1920, 1080; SR = 48000
 SONG_END = 200.50; XF = 1.0   # = CUT1 de render_chanson (début de la fin instrumentale)
@@ -15,7 +16,7 @@ TQ = [(R.CUT0, 195.00, ('S', '5_chante', 9, None, 1.0)),     # « Maintenant, pe
 for e, f in zip(TQ, 'MGL'): R.FRAMING[e] = f
 T2 = [e for e in R.T if e[0] < R.CUT0] + TQ
 def song_frame(t):
-    if t < R.CUT0: return R.render(t)
+    if t < R.CUT0: return hdlou.chanson_frame(int(round(t * 24)))
     for e in TQ:
         if e[0] <= t < e[1]: break
     a, b, k = e; lt = t - a

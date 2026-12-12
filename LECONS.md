@@ -26,6 +26,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Décors (1er déc.) : jusqu'à 3 décors (chanson, quiz, ombres). S'il n'en envoie qu'un, l'utiliser partout. Ivan laisse l'agent faire les adaptations (flou, recadrage).
 
 ## Clips de Louloup (habillage Kaggle, 7 clips)
+- **Origine : 7 clips maîtres Kling d'Ivan** (Louloup sans tenue, fond vert, 1920×1080, 121 images à 24 i/s), dans `notebooks/maitres/`, **réutilisés chaque semaine**. Kaggle (Wan Animate 2) ne fait qu'habiller Louloup avec la tenue de la semaine en suivant ces mouvements. Ne jamais proposer à Ivan de refaire des clips Kling chaque semaine.
 - Clips : `1_attente_coucou`, `2_montre`, `3_reflechit_pouce`, `4_applaudit_saute`, `5_chante`, `6_danse_marche`, `7_parle_ecoute`. 640×368, fond vert, 121 images à 24 i/s.
 - Tous commencent ET finissent sur la même pose neutre → enchaîner des clips **entiers** = aucune coupe visible. Utiliser les images 2 à 118 (l'image 0 est plus claire). Fondu de 3 images au raccord.
 - **Toujours jouer vers l'avant.** Jamais d'aller-retour, jamais de changement de sens.
@@ -53,6 +54,11 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - La phrase qui annonce le quiz est retirée : fondu 0,25 s vers la fin instrumentale, défilé des 8 personnages (1,2 s chacun), Louloup applaudit + titre.
 - Paroles : sous-titres ASS brûlés, Fredoka 78, blanc, contour #1B3A6B 7 px, en bas. Petit titre jaune #FFD23F en haut à droite.
 - Script : `outils/montage/render_chanson.py`.
+- **Nouveau style (11 déc., « c'est mieux »)** : Louloup chante peu (seulement quelques phrases clés). Le reste du temps, il fait les gestes de ses 7 clips assortis aux paroles et à la musique : coucou, danse, montre, applaudit en rythme, pouce levé. Coupes sur les temps de la musique.
+- **Animaux en plans courts : 2 maximum par passage, environ 1 mesure (≈ 1,9 s) chacun.** 4 animaux en 4 s = « trop de cuts ».
+- **Titre du début : centré et immobile** après un petit rebond d'entrée de 0,45 s. Ne jamais le faire glisser ni gonfler en continu (bug refusé plusieurs fois).
+- **Louloup net** : agrandir ses clips ×4 (Real-ESRGAN anime, `outils/montage/esrgan_up.py` + `louloup_hd.py`, environ 3 min par clip sur CPU) et détourer sur l'image agrandie. Sinon il est flou à côté des animaux.
+- **Synchro d'une phrase chantée** : bouche fermée avant la voix, se ferme quand la voix s'arrête. Clip `5_chante` toujours vers l'avant, avance de 1 ou 2 images, calée sur la voix isolée (`comptines/super-heros/scripts/dtw.py`).
 
 ## Chanson + quiz (validée en V2)
 - La chanson (avec la phrase du quiz), fondu 1 s vers le quiz. Louloup ne parle qu'après.
@@ -228,5 +234,10 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-10 : v5 « presque bien » mais synchro du début (premières phrases parlées) « catastrophique » → v6 : intro calée sur la voix isolée (5_chante, 97 % des images bouche = voix).
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
+- 2026-12-11 : Ivan rappelle que les mouvements viennent de ses 7 clips Kling fond vert réutilisés chaque semaine (je l'avais oublié). Il veut un rendu le plus proche possible de Kling, gratuit.
+- 2026-12-11 : intro super-héros refaite (v7→v9) : gestes variés + Louloup net + synchro calée = « c'est mieux ». Refusés : titre qui glisse/gonfle, 4 animaux en 4 s.
+- 2026-12-11 : intro v9 validée (« C'est parfait, on garde ça. C'est nickel. »). Style appliqué à toute la Chanson seule super-héros.
+- 2026-12-11 : chanson complète au nouveau style + quiz, jeu et Shorts avec Louloup net validés (« Parfait »). Relivré dans louloup-videos/super-heros/.
 - 2026-12-12 : Ivan : les images de Louloup ne collent pas toujours à la musique (bouche fermée quand il commence à chanter). Nouvelle règle : toute la Chanson seule (pas seulement l'intro) calée sur la voix isolée (demucs). À appliquer dès la prochaine comptine.
 - 2026-12-12 : nœuds des règles démêlés avec Ivan : plus de « 3, 2, 1 » au début des chansons ; plus de cris d'animaux (paroles, quiz, jeu) → détail amusant qui colle au thème (règles génériques, pas forcément magiques) ; 2 actions par personnage = règle ; vitesse variable autorisée seulement si ça ne se voit pas (règle ultime) ; `5_chante` par défaut (règle d'or de la bouche) ; versions validées = inspiration, pas copie.
+- 2026-12-12 : copie sur le PC d'Ivan impossible depuis une session cloud (son PC n'offre pas ses dossiers aux sessions cloud, création de release refusée aussi). Réglages Remote Control d'Ivan OK, appli à jour (19.9903.1 du 10 déc.). Solution : session lancée depuis son téléphone sur son PC (DESKTOP-TROH5VR, dossier « Chante avec Louloup »), qui copie `louloup-videos/<theme>/` sur le bureau.
