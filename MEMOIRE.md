@@ -5,7 +5,7 @@ Mise à jour : 12 déc. 2026.
 
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
-- **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, 2 ZIP envoyés, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
+- **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
 - **Noël** : **12/12 fichiers reçus le 12 déc.** (Louloup sorcier, 8 personnages, chanson, voix off vérifiée, les 3 décors : chanson, quiz, ombres). Animations Kaggle lancées le 12 déc. 10 h 28 UTC : **monter les 15 publications dès qu'elles sont là**. Publication 24 → 30 déc.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (super-héros, monde super-héros ajouté). 2 longues + 2 Shorts par semaine.
@@ -16,7 +16,7 @@ Mise à jour : 12 déc. 2026.
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
 - 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
 - 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues + 2 Shorts (J2 et J5, ordre du 12 déc.), avec un monde fait des personnages de la semaine (12 déc.). Leur voix off est générée une fois pour toutes (2 déc.) : rien à ajouter dans la voix off de la semaine (confirmé par Ivan le 12 déc.).
-- 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
+- 12 déc. : livraison au PC d'Ivan = **2 ZIP : 5 vidéos longues / 10 Shorts**, dans l'ordre avec les dates dans les noms (`outils/livraison/zip_longues_shorts.py`) ; remplace « un seul ZIP » du 5 déc.
 - 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
 - 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.
 - 6 et 12 déc. : paroles créatives et originales (une histoire, des images drôles), toujours enfantines ; jamais juste décrire les personnages ni le costume de Louloup ; style musical moderne, jamais « comptine ».
