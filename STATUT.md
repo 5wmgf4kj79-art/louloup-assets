@@ -25,7 +25,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
   1. ~~Quiz~~ : **tranché le 12 déc. : 3 images partout, comme Sous la mer.**
   2. ~~Cris des animaux~~ : **tranché par Ivan le 12 déc. : plus de cris** (paroles, quiz, jeu).
   3. ~~Jeu « Qui se cache ? »~~ : **tranché le 12 déc. : ombre + 3 choix, comme Sous la mer.**
-- **Ordre de publication (12 déc.)** : Ivan veut chaque jour 1 vidéo longue + 2 Shorts. Avec 15 publications (5 longues + 10 Shorts), ça fait 5 jours. Question posée : publier sur 5 jours (2 jours vides), ou 7 jours avec 2 longues + 4 Shorts de plus par semaine ? Ordre proposé pour les 5 jours : J1 Chanson seule + quiz 1 + ombres 1 ; J2 3 diff. 1 + Short diff. 1 + quiz 2 ; J3 Chanson + quiz + quiz 3 + ombres 2 ; J4 3 diff. 2 + Short diff. 2 + ombres 3 ; J5 Qui se cache ? + quiz 4 + ombres 4.
+- **Ordre de publication (12 déc.)** : Ivan a choisi un ordre sur 7 jours (voir LECONS.md) : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 diff. 1 + 1 Short ; J6 2 Shorts ; J7 3 diff. 2 + 1 Short. Il reste 1 Short (10e) à placer : proposé J1 → question posée.
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Série « Jeu des 3 différences » (en discussion, 2 déc.)

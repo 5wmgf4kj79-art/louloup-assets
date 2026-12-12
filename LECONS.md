@@ -100,6 +100,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 
 ## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 5 déc.)
 **12 déc. — Ivan n'aime plus cet ordre** (« des jours avec 2 vidéos longues et pas de Shorts, d'autres avec des Shorts mais pas de longue ») : **chaque jour = 1 vidéo longue + 2 Shorts**. 15 publications = 5 jours seulement → question posée à Ivan (5 jours, ou 7 jours avec 2 longues + 4 Shorts de plus) ; le tableau ci-dessous est remplacé dès sa réponse.
+**12 déc. (suite) — nouvel ordre d'Ivan, sur 7 jours** (remplace le tableau ci-dessous et la règle « 3 différences J1 et J3 ») : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 différences n° 1 + 1 Short ; J6 2 Shorts ; J7 3 différences n° 2 + 1 Short. = 5 longues + 9 Shorts → **il reste 1 Short à placer** (proposé : J1 = Chanson seule + 2 Shorts), en attente de la réponse d'Ivan.
 | Jour | Publications |
 |---|---|
 | J1 jeudi | Chanson seule + 3 différences (longue) |
