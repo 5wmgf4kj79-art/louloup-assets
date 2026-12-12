@@ -15,7 +15,7 @@ Mise à jour : 12 déc. 2026.
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
 - 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
-- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; 3 différences le J1 et le J3, 2 Shorts 3 différences le J5.
+- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues (J1, J3) + 2 Shorts (J5), avec un monde fait des personnages de la semaine (12 déc.).
 - 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
 - 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
 - 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.

@@ -1,11 +1,13 @@
 ---
 name: montage-louloup
-description: Dès que tous les fichiers d'Ivan sont là (sans attendre le samedi), monter les 3 vidéos longues (Chanson seule, Chanson + quiz, jeu Qui se cache ?) et les 8 Shorts d'une comptine Louloup à partir des fichiers d'Ivan et des animations Kaggle, en adaptant les scripts validés de outils/montage.
+description: Dès que tous les fichiers d'Ivan sont là (sans attendre le samedi), monter LES 15 PUBLICATIONS de la semaine : 3 vidéos longues (Chanson seule, Chanson + quiz, jeu Qui se cache ?), 8 Shorts, ET les 4 vidéos « 3 différences » (2 longues + 2 Shorts, skill jeu-differences), à partir des fichiers d'Ivan et des animations Kaggle, en adaptant les scripts validés de outils/montage.
 ---
 
 # Montage de la semaine
 
 **Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` sont tes outils : tu les réutilises et tu les adaptes. **Les versions finales validées (espace, Sous la mer, super-héros v6) sont une inspiration, pas un modèle à copier** (règle d'Ivan du 12 déc.) : chaque chanson est différente, construis le montage à partir de la nouvelle chanson. Prends ton temps : tu as la journée.
+
+**Liste des 15 publications à livrer (Ivan, 5 déc. ; ne jamais en oublier : le 12 déc., les 4 « 3 différences » avaient été oubliées)** : 01 Chanson seule · 02 3 différences (longue) · 03 Short quiz 1 · 04 Short ombres 1 · 05 Chanson + quiz · 06 3 différences (longue) · 07-08 Short quiz 2 + ombres 2 · 09 Qui se cache ? · 10-11 2 Shorts 3 différences · 12-13 Short quiz 3 + ombres 3 · 14-15 Short quiz 4 + ombres 4. **Les 4 vidéos 3 différences (02, 06, 10, 11) se font avec la skill `jeu-differences`, en même temps que le reste.** + 15 miniatures + `TEXTES_YOUTUBE.md` (skill `miniatures-textes`).
 
 **Formats validés par Ivan (4 déc., sous la mer) = la référence à reproduire chaque semaine** : Chanson seule V10, Shorts quiz V2 et ombres V1, jeu des 3 différences (skill `jeu-differences`). Scripts de référence : `comptines/sous-la-mer/montage/` (`render_chanson_v10.py`, `render_shorts_mer.py`) + `outils/lipsync/greffe/natif2.py`.
 
