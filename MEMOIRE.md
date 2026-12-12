@@ -15,7 +15,7 @@ Mise à jour : 12 déc. 2026.
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
 - 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
-- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues (J1, J3) + 2 Shorts (J5), avec un monde fait des personnages de la semaine (12 déc.). Leur voix off est générée une fois pour toutes (2 déc.) : rien à ajouter dans la voix off de la semaine (confirmé par Ivan le 12 déc.).
+- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues + 2 Shorts (J5 et J7, ordre du 12 déc.), avec un monde fait des personnages de la semaine (12 déc.). Leur voix off est générée une fois pour toutes (2 déc.) : rien à ajouter dans la voix off de la semaine (confirmé par Ivan le 12 déc.).
 - 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
 - 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
 - 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.
@@ -34,6 +34,7 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **chaque Short est indépendant** (règle primordiale) ; quiz en 3 images partout, jamais « Comment est… ? rapide / endormi ».
 - 12 déc. : jeu « Qui se cache ? » long = ombre + 3 choix en images.
 - 12 déc. : titre de la chanson = fondu doux, jamais de saut ni de rebond.
+- 12 déc. : **nouvel ordre de publication** (remplace celui du 5 déc.) : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 diff. 1 + Short diff. ; J6 3 Shorts ; J7 3 diff. 2 + Short diff. (tableau dans la skill `miniatures-textes`).
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
 - 12 déc. : super-héros refait aux règles officielles et livré (15/15, 2 ZIP, 2e voix courte pour le quiz) ; 3 différences 04/05 finies ; textes du kit Noël envoyés à Ivan ; louloup-videos : branche oubliée fusionnée dans main.

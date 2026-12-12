@@ -98,21 +98,21 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Intro **très courte** (~5 s, une seule phrase) : l'intro de 20 s a été refusée (« beaucoup trop longue »).
 - Script : `outils/differences/`.
 
-## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 5 déc.)
-**12 déc. — Ivan n'aime plus cet ordre** (« des jours avec 2 vidéos longues et pas de Shorts, d'autres avec des Shorts mais pas de longue ») : **chaque jour = 1 vidéo longue + 2 Shorts**. 15 publications = 5 jours seulement → question posée à Ivan (5 jours, ou 7 jours avec 2 longues + 4 Shorts de plus) ; le tableau ci-dessous est remplacé dès sa réponse.
-**12 déc. (suite) — nouvel ordre d'Ivan, sur 7 jours** (remplace le tableau ci-dessous et la règle « 3 différences J1 et J3 ») : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 différences n° 1 + 1 Short ; J6 2 Shorts ; J7 3 différences n° 2 + 1 Short. = 5 longues + 9 Shorts → **il reste 1 Short à placer** (proposé : J1 = Chanson seule + 2 Shorts), en attente de la réponse d'Ivan.
-| Jour | Publications |
-|---|---|
-| J1 jeudi | Chanson seule + 3 différences (longue) |
-| J2 vendredi | Short quiz 1 + Short ombres 1 |
-| J3 samedi | Chanson + quiz + 3 différences (longue) |
-| J4 dimanche | Short quiz 2 + Short ombres 2 |
-| J5 lundi | Jeu « Qui se cache ? » + **2 Shorts « 3 différences »** (verticaux, 2 jeux des vidéos longues chacun, ~1 min 40, `outils/differences/render_short.py` ; **format validé par Ivan le 5 déc. : « C'est parfait »** ; miniatures = les 2 images + Louloup pouce en l'air, `miniature_short.py`) |
-| J6 mardi | Short quiz 3 + Short ombres 3 |
-| J7 mercredi | Short quiz 4 + Short ombres 4 |
+## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 12 déc. ; remplace l'ordre du 5 déc.)
+Ivan (12 déc.) : « J'aime pas » l'ancien ordre (des jours avec 2 vidéos longues et pas de Short, d'autres avec des Shorts et pas de longue). Il a choisi lui-même : une vidéo longue presque chaque jour, J3 = 2 Shorts, **J6 = 3 Shorts**. Les 3 différences passent de J1/J3 à **J5/J7**, chacune avec son Short 3 différences.
+| N° | Jour | Vidéo | Nom du fichier |
+|---|---|---|---|
+| 01-02 | J1 jeudi | Chanson seule + Short quiz 1 | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
+| 03-04 | J2 vendredi | Chanson + quiz + Short ombres 1 | `03_J2_Chanson_quiz.mp4`, `04_J2_Short_ombres_1.mp4` |
+| 05-06 | J3 samedi | Short quiz 2 + Short ombres 2 | `05_J3_Short_quiz_2.mp4`, `06_J3_Short_ombres_2.mp4` |
+| 07-08 | J4 dimanche | Jeu « Qui se cache ? » + Short quiz 3 | `07_J4_Jeu_Qui_se_cache.mp4`, `08_J4_Short_quiz_3.mp4` |
+| 09-10 | J5 lundi | 3 différences n° 1 + Short 3 différences 1 | `09_J5_3_differences_1.mp4`, `10_J5_Short_differences_1.mp4` |
+| 11-13 | J6 mardi | Short ombres 3 + Short quiz 4 + Short ombres 4 | `11_J6_Short_ombres_3.mp4`, `12_J6_Short_quiz_4.mp4`, `13_J6_Short_ombres_4.mp4` |
+| 14-15 | J7 mercredi | 3 différences n° 2 + Short 3 différences 2 | `14_J7_3_differences_2.mp4`, `15_J7_Short_differences_2.mp4` |
+Les 2 Shorts (ou 3) d'un même jour n'ont jamais le même animal : choisir les paires des Shorts en conséquence (super-héros : le Short ombres « lion et chien » et le Short quiz « lion et chien » ne doivent pas sortir le même jour).
 Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 **Fichiers livrés numérotés dans l'ordre de publication** (Ivan, 5 déc. : « je veux tout dans l'ordre » ; le tri alphabétique mettait « ombres » avant « quiz ») : `01_J1_Chanson_seule.mp4`, `02_J1_3_differences.mp4`, `03_J2_Short_quiz_1.mp4`, `04_J2_Short_ombres_1.mp4`, `05_J3_Chanson_quiz.mp4`, `06_J3_3_differences.mp4`, `07_J4_Short_quiz_2.mp4`, `08_J4_Short_ombres_2.mp4`, `09_J5_Jeu_Qui_se_cache.mp4`, `10_J5_Short_differences_1.mp4`, `11_J5_Short_differences_2.mp4`, `12_J6_Short_quiz_3.mp4`, `13_J6_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` ; miniature = même nom en `.jpg` ; `TEXTES_YOUTUBE` dans le même ordre, chaque section titrée avec le nom du fichier. Un seul ZIP pour la semaine (`00_TEXTES_YOUTUBE.txt` en tête), **400 Mio maximum** pour l'envoyer dans la conversation.
-**3 différences (règle d'Ivan, 5 déc.) : les 2 vidéos de la semaine sortent le jour de la Chanson seule (J1) et le jour de la Chanson + quiz (J3).** Livrées dans le dossier de la semaine sous les noms `J1_3_differences.mp4` / `J3_3_differences.mp4` (+ `.jpg`), avec leurs textes à leur jour dans `TEXTES_YOUTUBE.md`.
+**3 différences (Ivan, 12 déc.) : les 2 vidéos longues sortent J5 (lundi) et J7 (mercredi), chacune avec un Short 3 différences** (`09_J5_3_differences_1` + `10_J5_Short_differences_1`, `14_J7_3_differences_2` + `15_J7_Short_differences_2`). L'ancienne règle du 5 déc. (J1 et J3) est abandonnée.
 Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (vidéo 1 : ven. 4 déc. 11 h). Heure des vidéos longues pas encore fixée (proposé : 17 h, sortie d'école).
 
 ## Textes YouTube
@@ -260,3 +260,4 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-12 : super-héros livré aux règles officielles (15/15, 2 ZIP car 402 Mio > 400). Quiz long : le quiz était 4 LU plus bas que la chanson → +4 dB (`quiz_sh_j3.py`, comme Sous la mer). La 2e voix courte (quiz seul) a marché du premier coup : 45 s, tout le texte.
 - 2026-12-12 : Ivan **garde la chanson super-héros** malgré « 3, 2, 1 » et « Roaaar » (exception pour cette semaine seulement ; la règle reste pour toutes les nouvelles chansons).
 - 2026-12-12 : Noël : Ivan envoie Louloup sorcier + 8 personnages + chanson (.m4a, paroles minutées) + voix off, tout vérifié (couleurs du quiz OK, voix et chanson complètes) ; animations Kaggle lancées ; manque le décor.
+- 2026-12-12 : Ivan n'aime pas l'ancien ordre de publication (jours à 2 longues sans Short, jours de Shorts sans longue) → nouvel ordre choisi par lui : J1 Chanson seule + Short, J2 Chanson + quiz + Short, J3 2 Shorts, J4 Qui se cache ? + Short, J5 3 diff. 1 + Short diff., J6 3 Shorts, J7 3 diff. 2 + Short diff. ; super-héros renuméroté.

@@ -5,17 +5,18 @@ description: Créer les 15 miniatures et le fichier TEXTES_YOUTUBE.md (titres, d
 
 # Miniatures + textes YouTube
 
-## Ordre de publication (fixe) — 15 publications par semaine (Ivan, 5 déc.)
+## Ordre de publication (fixe) — 15 publications par semaine (Ivan, 12 déc. : chaque jour une vidéo longue, sauf J3 et J6 = Shorts seuls)
 | N° | Jour | Vidéo | Nom du fichier |
 |---|---|---|---|
-| 01-02 | J1 jeudi | Chanson seule + 3 différences | `01_J1_Chanson_seule.mp4`, `02_J1_3_differences.mp4` |
-| 03-04 | J2 vendredi | Short quiz 1 + Short ombres 1 | `03_J2_Short_quiz_1.mp4`, `04_J2_Short_ombres_1.mp4` |
-| 05-06 | J3 samedi | Chanson + quiz + 3 différences | `05_J3_Chanson_quiz.mp4`, `06_J3_3_differences.mp4` |
-| 07-08 | J4 dimanche | Short quiz 2 + Short ombres 2 | `07_J4_Short_quiz_2.mp4`, `08_J4_Short_ombres_2.mp4` |
-| 09-11 | J5 lundi | Jeu « Qui se cache ? » + 2 Shorts 3 différences | `09_J5_Jeu_Qui_se_cache.mp4`, `10_J5_Short_differences_1.mp4`, `11_J5_Short_differences_2.mp4` |
-| 12-13 | J6 mardi | Short quiz 3 + Short ombres 3 | `12_J6_Short_quiz_3.mp4`, `13_J6_Short_ombres_3.mp4` |
-| 14-15 | J7 mercredi | Short quiz 4 + Short ombres 4 | `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` |
-**Toujours numéroter les fichiers dans l'ordre de publication** (Ivan : « je veux tout dans l'ordre » ; sans numéro, le tri alphabétique met « ombres » avant « quiz »). Miniatures : même nom en `.jpg`. Les comptines sortent du jeudi au mercredi. Vidéos des 3 différences (J1 et J3) et Shorts 3 différences (J5) : skill `jeu-differences`.
+| 01-02 | J1 jeudi | Chanson seule + Short quiz 1 | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
+| 03-04 | J2 vendredi | Chanson + quiz + Short ombres 1 | `03_J2_Chanson_quiz.mp4`, `04_J2_Short_ombres_1.mp4` |
+| 05-06 | J3 samedi | Short quiz 2 + Short ombres 2 | `05_J3_Short_quiz_2.mp4`, `06_J3_Short_ombres_2.mp4` |
+| 07-08 | J4 dimanche | Jeu « Qui se cache ? » + Short quiz 3 | `07_J4_Jeu_Qui_se_cache.mp4`, `08_J4_Short_quiz_3.mp4` |
+| 09-10 | J5 lundi | 3 différences n° 1 + Short 3 différences 1 | `09_J5_3_differences_1.mp4`, `10_J5_Short_differences_1.mp4` |
+| 11-13 | J6 mardi | Short ombres 3 + Short quiz 4 + Short ombres 4 | `11_J6_Short_ombres_3.mp4`, `12_J6_Short_quiz_4.mp4`, `13_J6_Short_ombres_4.mp4` |
+| 14-15 | J7 mercredi | 3 différences n° 2 + Short 3 différences 2 | `14_J7_3_differences_2.mp4`, `15_J7_Short_differences_2.mp4` |
+Les 2 Shorts (ou 3) d'un même jour n'ont jamais le même animal : choisir les paires des Shorts en conséquence (super-héros : le Short ombres « lion et chien » et le Short quiz « lion et chien » ne doivent pas sortir le même jour).
+**Toujours numéroter les fichiers dans l'ordre de publication** (Ivan : « je veux tout dans l'ordre » ; sans numéro, le tri alphabétique met « ombres » avant « quiz »). Miniatures : même nom en `.jpg`. Les comptines sortent du jeudi au mercredi. Vidéos des 3 différences (J5 et J7) et Shorts 3 différences (J5 et J7) : skill `jeu-differences`.
 
 ## Miniatures (`outils/montage/miniatures.py`)
 - Longues 1280×720 : Chanson seule (rayons bleus, colline, « Chante avec Louloup » en blanc en haut, « <Thème> ! » en gros jaune en bas, Louloup qui chante au centre, 8 personnages détourés autour avec contour blanc) ; Chanson + quiz (rayons orange, « Chanson + Quiz ! », Louloup qui montre, 2 cartes + gros « ? » rouge) ; Jeu (rayons violets, « Qui se cache ? », une ombre dans un rond de lumière, Louloup qui réfléchit).

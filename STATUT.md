@@ -25,7 +25,7 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
   1. ~~Quiz~~ : **tranché le 12 déc. : 3 images partout, comme Sous la mer.**
   2. ~~Cris des animaux~~ : **tranché par Ivan le 12 déc. : plus de cris** (paroles, quiz, jeu).
   3. ~~Jeu « Qui se cache ? »~~ : **tranché le 12 déc. : ombre + 3 choix, comme Sous la mer.**
-- **Ordre de publication (12 déc.)** : Ivan a choisi un ordre sur 7 jours (voir LECONS.md) : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 diff. 1 + 1 Short ; J6 2 Shorts ; J7 3 diff. 2 + 1 Short. Il reste 1 Short (10e) à placer : proposé J1 → question posée.
+- ~~Ordre de publication~~ : **tranché par Ivan le 12 déc.** : J1 Chanson seule + 1 Short ; J2 Chanson + quiz + 1 Short ; J3 2 Shorts ; J4 Qui se cache ? + 1 Short ; J5 3 diff. 1 + Short diff. 1 ; J6 3 Shorts ; J7 3 diff. 2 + Short diff. 2 (s'applique dès super-héros, 17 déc.).
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Série « Jeu des 3 différences » (en discussion, 2 déc.)
