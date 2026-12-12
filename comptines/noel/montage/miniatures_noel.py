@@ -15,10 +15,10 @@ def rays(w, h, c1, c2, n=18, cx=None, cy=None):
         d.polygon([(cx, cy), (cx + R * np.cos(a0), cy + R * np.sin(a0)), (cx + R * np.cos(a1), cy + R * np.sin(a1))], fill=c2)
     return im.convert('RGBA')
 def outline(im, px=10):
-    a = np.array(im.getchannel('A')); k = np.ones((2 * px + 1, 2 * px + 1), np.uint8)
-    o = cv2.dilate((a > 80).astype(np.uint8) * 255, k); o = Image.fromarray(o).filter(ImageFilter.GaussianBlur(1.5))
+    a = np.pad(np.array(im.getchannel('A')), px); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * px + 1, 2 * px + 1))
+    o = cv2.dilate((a > 80).astype(np.uint8) * 255, k); o = Image.fromarray(o).filter(ImageFilter.GaussianBlur(1.5))   # contour rond, jamais coupé au bord
     base = Image.new('RGBA', (im.width + 2 * px, im.height + 2 * px), (0, 0, 0, 0))
-    wl = Image.new('RGBA', base.size, (255, 255, 255, 255)); m = Image.new('L', base.size, 0); m.paste(o, (px, px))
+    wl = Image.new('RGBA', base.size, (255, 255, 255, 255)); m = o
     base.paste(wl, (0, 0), m); base.alpha_composite(im, (px, px)); return base
 def fit(im, w, h):
     im = im.crop(im.getbbox()); s = min(w / im.width, h / im.height); return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
@@ -31,7 +31,7 @@ def sable(im):                       # Noël : colline de neige
 def bulles(im, n=26, seed=3):
     d = ImageDraw.Draw(im); w, h = im.size; rng = np.random.default_rng(seed)
     for _ in range(n):
-        x, y, r = rng.uniform(0, w), rng.uniform(0, h * 0.75), rng.uniform(8, 26)
+        x, y, r = rng.uniform(0, w), rng.uniform(h * 0.14, h * 0.75), rng.uniform(8, 26)
         r *= 0.6; d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 235))   # flocons de neige
 def T(im, xy, s, size, fill='#FFD23F', sw=None):
     G.txt(ImageDraw.Draw(im), xy, s, size, fill=fill, sw=sw if sw is not None else max(6, size // 10))

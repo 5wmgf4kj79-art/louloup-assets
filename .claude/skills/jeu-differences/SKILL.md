@@ -36,7 +36,7 @@ python3 render_long.py video ../../comptines/3-differences 2      # vidéo compl
 - Contrôle de la vidéo finie : 18 images clés (intro, début / recherche / 3 cercles des jeux 1, 8, 14, 20, 25, fin), `ebur128` (≈ -17 LUFS), `silencedetect` (aucun trou), durée ffprobe. Miniature : `python3 miniature.py <n° du jeu> <plan.json> <sortie.jpg>` (choisir un jeu d'un autre monde que la miniature de la vidéo précédente, avec un changement de couleur bien visible).
 - **Publication (Ivan, 12 déc. ; remplace J1/J3 du 5 déc.)** : les 2 vidéos de la semaine sortent **J2 (vendredi) et J5 (lundi)**, chacune avec un Short 3 différences le même jour. Les livrer aussi dans le dossier de la semaine sous les noms `03_J2_3_differences_1.mp4` / `09_J5_3_differences_2.mp4` (+ miniatures `.jpg` du même nom ; numéros = ordre de publication, voir skill `livraison`) et mettre leurs textes à leur place dans `TEXTES_YOUTUBE.md` de la semaine.
 
-## Monde de la semaine (12 déc., super-héros)
+## Monde de la semaine (12 déc. : super-héros, puis Noël vidéos 06/07)
 Chaque semaine, ajouter un **monde avec les 8 personnages de la comptine de la semaine** sur un de ses décors (le décor de la chanson). Musique = la chanson de la semaine **sans la voix** (demucs). Ce monde passe en premier dans les 2 vidéos (~6 jeux), puis les autres mondes. Rien à demander à Ivan : tout vient de ses fichiers de la semaine. Personnage avec une lettre sur le costume : jamais « retourné ».
 
 ## 2 Shorts verticaux « 3 différences » par semaine (validés par Ivan le 5 déc. : « C'est parfait »)

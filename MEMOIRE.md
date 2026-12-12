@@ -6,7 +6,7 @@ Mise à jour : 12 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
-- **Noël** : **12/12 fichiers reçus le 12 déc.** (Louloup sorcier, 8 personnages, chanson, voix off vérifiée, les 3 décors : chanson, quiz, ombres). Animations Kaggle lancées le 12 déc. 10 h 28 UTC : **monter les 15 publications dès qu'elles sont là**. Publication 24 → 30 déc.
+- **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. Reste : avis d'Ivan.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (super-héros, monde super-héros ajouté). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
@@ -39,6 +39,7 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **toutes les semaines, 2 ZIP (vidéos longues / Shorts)** comme pour super-héros (« c'est parfait ») ; plus d'envoi vidéo par vidéo (une vidéo seule seulement pour avoir l'avis d'Ivan).
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 12 déc. (soir, session planifiée) : Noël monté et livré en entier (15/15, 2 ZIP) dès la fin de Kaggle ; 3 différences 06/07 avec un monde Noël ; synchro des lèvres à vitesse constante (`sync.seq2`).
 - 12 déc. (après-midi) : nouvel ordre de publication composé par Ivan (longue chaque jour sauf J3/J7) ; livraison en 2 ZIP longues / Shorts avec dates ; super-héros renuméroté et renvoyé ; Noël : 12/12 + décor des ombres, animations Kaggle en cours.
 - 12 déc. : super-héros refait aux règles officielles et livré (15/15, 2 ZIP, 2e voix courte pour le quiz) ; 3 différences 04/05 finies ; textes du kit Noël envoyés à Ivan ; louloup-videos : branche oubliée fusionnée dans main.
 - 12 déc. : création de cette mémoire ; 4 nœuds tranchés par Ivan (quiz 3 images, ombre + 3 choix, titre en fondu, montage dès que tout est là), règles perdantes enlevées partout.
