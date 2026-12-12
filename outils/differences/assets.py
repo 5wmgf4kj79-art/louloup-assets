@@ -72,5 +72,11 @@ def super_heros():
         clean_alpha(cut_green(D + n + '.png')).save(d + 'perso_' + n[2:] + '.png')
     shutil.copy(D + 'decor_chanson.png', d + 'decor_chanson.png')
 
+def noel():
+    d = out('noel'); D = R + 'noel/depot/'
+    for n in ['1_bonhomme_de_neige', '2_hibou', '3_sapin', '4_balai', '5_cadeau', '6_chaudron', '7_livre', '8_baguette']:
+        clean_alpha(cut_green(D + n + '.png')).save(d + 'perso_' + n[2:] + '.png')
+    shutil.copy(D + 'decor_chanson.png', d + 'decor_chanson.png')
+
 if __name__ == '__main__':
     for f in sys.argv[1:]: globals()[f]()
