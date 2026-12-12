@@ -6,7 +6,7 @@ Mise à jour : 12 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, 2 ZIP envoyés, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
-- **Noël** : **12/12 fichiers reçus le 12 déc.** (Louloup sorcier, 8 personnages, chanson, voix off vérifiée, décors de la chanson et du quiz ; décor des ombres facultatif pas envoyé → décor de la chanson pour les ombres). Animations Kaggle lancées le 12 déc. 10 h 28 UTC : **monter les 15 publications dès qu'elles sont là**. Publication 24 → 30 déc.
+- **Noël** : **12/12 fichiers reçus le 12 déc.** (Louloup sorcier, 8 personnages, chanson, voix off vérifiée, les 3 décors : chanson, quiz, ombres). Animations Kaggle lancées le 12 déc. 10 h 28 UTC : **monter les 15 publications dès qu'elles sont là**. Publication 24 → 30 déc.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (super-héros, monde super-héros ajouté). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
