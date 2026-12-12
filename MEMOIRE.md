@@ -34,7 +34,7 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **chaque Short est indépendant** (règle primordiale) ; quiz en 3 images partout, jamais « Comment est… ? rapide / endormi ».
 - 12 déc. : jeu « Qui se cache ? » long = ombre + 3 choix en images.
 - 12 déc. : titre de la chanson = fondu doux, jamais de saut ni de rebond.
-- 12 déc. : **nouvel ordre de publication** (remplace celui du 5 déc.) : J1 Chanson seule + 1 Short ; J2 3 diff. 1 + Short diff. ; J3 2 Shorts ; J4 Chanson + quiz + 1 Short ; J5 3 diff. 2 + Short diff. ; J6 3 Shorts ; J7 Qui se cache ? + 1 Short (tableau dans la skill `miniatures-textes`).
+- 12 déc. : **nouvel ordre de publication** (remplace celui du 5 déc.) : J1 Chanson seule + 1 Short ; J2 3 diff. 1 + Short diff. ; J3 2 Shorts ; J4 Chanson + quiz + 1 Short ; J5 3 diff. 2 + Short diff. ; J6 Qui se cache ? + 1 Short ; J7 3 Shorts (tableau dans la skill `miniatures-textes`).
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
 - 12 déc. : super-héros refait aux règles officielles et livré (15/15, 2 ZIP, 2e voix courte pour le quiz) ; 3 différences 04/05 finies ; textes du kit Noël envoyés à Ivan ; louloup-videos : branche oubliée fusionnée dans main.

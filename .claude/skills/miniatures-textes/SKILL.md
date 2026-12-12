@@ -5,7 +5,7 @@ description: Créer les 15 miniatures et le fichier TEXTES_YOUTUBE.md (titres, d
 
 # Miniatures + textes YouTube
 
-## Ordre de publication (fixe) — 15 publications par semaine (Ivan, 12 déc. : une vidéo longue chaque jour sauf J3 et J6 = Shorts seuls ; Chanson + quiz le J4, jeu « Qui se cache ? » le J7)
+## Ordre de publication (fixe) — 15 publications par semaine (Ivan, 12 déc. : une vidéo longue chaque jour sauf J3 et J7 = Shorts seuls ; Chanson + quiz le J4, jeu « Qui se cache ? » le J6)
 | N° | Jour | Vidéo | Nom du fichier |
 |---|---|---|---|
 | 01-02 | J1 jeudi | Chanson seule + Short quiz 1 | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
@@ -13,9 +13,9 @@ description: Créer les 15 miniatures et le fichier TEXTES_YOUTUBE.md (titres, d
 | 05-06 | J3 samedi | Short quiz 2 + Short ombres 1 | `05_J3_Short_quiz_2.mp4`, `06_J3_Short_ombres_1.mp4` |
 | 07-08 | J4 dimanche | Chanson + quiz + Short ombres 2 | `07_J4_Chanson_quiz.mp4`, `08_J4_Short_ombres_2.mp4` |
 | 09-10 | J5 lundi | 3 différences n° 2 + Short 3 différences 2 | `09_J5_3_differences_2.mp4`, `10_J5_Short_differences_2.mp4` |
-| 11-13 | J6 mardi | Short ombres 3 + Short quiz 3 + Short ombres 4 | `11_J6_Short_ombres_3.mp4`, `12_J6_Short_quiz_3.mp4`, `13_J6_Short_ombres_4.mp4` |
-| 14-15 | J7 mercredi | Jeu « Qui se cache ? » + Short quiz 4 | `14_J7_Jeu_Qui_se_cache.mp4`, `15_J7_Short_quiz_4.mp4` |
-Les 2 Shorts (ou 3) d'un même jour n'ont jamais le même animal ni la même couleur de miniature : répartir les Shorts en conséquence (super-héros : J3 quiz kangourou-chat + ombres guépard-souris ; J4 ombres lion-chien ; J6 ombres chat-aigle + quiz lion-chien + ombres éléphant-kangourou ; J7 quiz aigle-souris).
+| 11-12 | J6 mardi | Jeu « Qui se cache ? » + Short quiz 3 | `11_J6_Jeu_Qui_se_cache.mp4`, `12_J6_Short_quiz_3.mp4` |
+| 13-15 | J7 mercredi | Short ombres 3 + Short quiz 4 + Short ombres 4 | `13_J7_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` |
+Les 2 Shorts (ou 3) d'un même jour n'ont jamais le même animal ni la même couleur de miniature : répartir les Shorts en conséquence (super-héros : J3 quiz kangourou-chat + ombres guépard-souris ; J4 ombres lion-chien ; J6 quiz aigle-souris ; J7 ombres chat-aigle + quiz lion-chien + ombres éléphant-kangourou).
 **Toujours numéroter les fichiers dans l'ordre de publication** (Ivan : « je veux tout dans l'ordre » ; sans numéro, le tri alphabétique met « ombres » avant « quiz »). Miniatures : même nom en `.jpg`. Les comptines sortent du jeudi au mercredi. Vidéos des 3 différences et Shorts 3 différences (J2 et J5) : skill `jeu-differences`.
 
 ## Miniatures (`outils/montage/miniatures.py`)
