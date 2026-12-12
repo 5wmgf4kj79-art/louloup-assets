@@ -7,6 +7,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Mouvements de Louloup **fluides**. Il déteste : les allers-retours (« robotique »), les saccades, les images figées, la synchro syllabe par syllabe, les coupes trop nombreuses, les coupes visibles sur Louloup.
 - Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
 - Maquette avant tout nouvel écran.
+- Quand il demande un résumé : toujours le donner dans un bloc copiable (bloc de code avec le bouton Copier), en texte simple.
 
 ## Suno
 - **Paroles : imagination et magie, jamais de description des vêtements/couleurs** (refusé le 6 déc.). Chaque 2e ligne = une petite surprise drôle ou magique.
@@ -127,3 +128,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-10 : v5 « presque bien » mais synchro du début (premières phrases parlées) « catastrophique » → v6 : intro calée sur la voix isolée (5_chante, 97 % des images bouche = voix).
 - 2026-12-10 : Chanson seule super-héros v6 **validée** (« parfait ») : intro calée sur la voix isolée. Ivan : monter tout le reste sans attendre samedi.
 - 2026-12-10 : super-héros livré (Ivan : « pas besoin d'attendre samedi »). Quiz : phrase du quiz calée sur la voix isolée ; « LL » à l'envers repéré dans le quiz et le jeu (miroir) → corrigé avant livraison ; sous-titres « Loulou » → « Louloup » (Chanson seule re-sous-titrée). Fichiers d'Ivan du dépôt gardés.
+- 2026-12-12 : Ivan veut ses résumés toujours copiables (bloc de code), pour les coller dans une autre conversation.
