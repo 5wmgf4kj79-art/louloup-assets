@@ -149,6 +149,8 @@ QUIZ = [
 ]
 QUIZ_HOOK = None    # « C'est l'heure du quiz ! Ouvre grand tes yeux ! » (temps à mesurer)
 QUIZ_FIN = None     # « À très bientôt ! »
+QUIZ_INTRO = None   # vidéo J3 : [('5_chante', a, b), ('7_parle_ecoute', a, b), ('5_chante', a, b)] (dernier = « C'est l'heure du quiz ! Ouvre grand tes yeux ! »)
+QUIZ_OUTRO = None   # vidéo J3 : Bravo… / La semaine prochaine… / À très bientôt !
 VOIX_QUIZ = os.path.join(CFG.WORK, 'vo_quiz.mp3')
 # ---------------- OMBRES (super-héros, voix_off.mp3) : perso, nom, 3 choix (ordre à l'écran), voix question, voix réponse,
 # [voix question pour le Short si différente : un Short se comprend seul, jamais « la dernière »]. Cris coupés (règle du 12 déc.).
