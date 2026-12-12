@@ -29,6 +29,17 @@ MONDES = {
     'super-heros': dict(decors=['decor_chanson.png'], flottant=False, sol=(665, 885), volants=['aigle'], ymin=60, ymax=885, k=0.9,
                         pas_retourne=['aigle', 'chat', 'chien', 'elephant', 'guepard', 'kangourou', 'lion', 'souris']),
 }
+# amis de l'écran titre / de fin : 2 par monde de la vidéo (rangée 1 = le 1er de chaque monde, rangée 2 = le 2e)
+AMIS = {'sous-la-mer': ('poisson_clown', 'pieuvre'), 'dans-la-jungle': ('singe', 'perroquet'), 'a-la-ferme': ('cochon', 'poule'),
+        'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion')}
+def amis(mondes):
+    """8 amis (monde, nom) pour les mondes de la vidéo, dans l'ordre où ils passent ; complété jusqu'à 4 mondes."""
+    ms = list(dict.fromkeys(mondes))
+    for m in ('dans-la-jungle', 'espace', 'sous-la-mer', 'a-la-ferme', 'super-heros'):
+        if len(ms) >= 4: break
+        if m not in ms: ms.append(m)
+    ms = ms[:4]
+    return [(m, AMIS[m][0]) for m in ms] + [(m, AMIS[m][1]) for m in ms]
 FAMILLE = {'cache': 'presence', 'ajout': 'presence', 'couleur': 'couleur', 'grand': 'taille', 'petit': 'taille', 'retourne': 'retourne'}
 MIN_DIST = 470          # distance mini entre 2 différences (centres, px de la scène 1600x900)
 CERCLE_PAD = 18         # marge des cercles de réponse (= 10 px du panneau 900 px)

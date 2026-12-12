@@ -127,8 +127,7 @@ def outro_screen(t):
     global FRIENDS
     if FRIENDS is None:
         FRIENDS = []
-        for m, n in [('sous-la-mer', 'poisson_clown'), ('dans-la-jungle', 'singe'), ('a-la-ferme', 'cochon'), ('espace', 'fusee'),
-                     ('sous-la-mer', 'pieuvre'), ('dans-la-jungle', 'perroquet'), ('a-la-ferme', 'poule'), ('espace', 'alien')]:
+        for m, n in jeux.amis([g['monde'] for g in GAMES]):
             im = jeux.perso(m)[n]['img']; h = 190; FRIENDS.append(im.resize((int(im.width * h / im.height), h), Image.LANCZOS))
     im = base_bg(False).copy(); d = ImageDraw.Draw(im)
     txt(d, (W // 2, 470), 'Bravo !', 170, sw=13); txt(d, (W // 2, 650), 'À bientôt !', 110)
