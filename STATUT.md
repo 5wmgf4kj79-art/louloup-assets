@@ -16,17 +16,18 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
 ## À faire
+- **Noël : réécrire la voix off du kit au format Sous la mer avant qu'Ivan la génère** (le kit contient encore « Comment est… ? », des cris, « Alors maintenant », « Et la dernière question »).
 - Avant de donner les kits orchestre, météo, cuisine, maison : retravailler les paroles avec plus d'imagination (consigne d'Ivan du 6 déc.).
 
 ## Questions pour Ivan
 - **Règles qui se contredisent entre conversations (découvert le 12 déc. en regroupant la mémoire)** :
-  1. Quiz : réponses en **3 images**, jamais de mot à lire (Ivan, 2-4 déc., Sous la mer) **ou** 2 choix avec des mots (« Comment est le guépard ? rapide / minuscule », super-héros, validé « Parfait » le 11 déc.) ? À trancher avant la voix off de Noël.
+  1. ~~Quiz~~ : **tranché le 12 déc. : 3 images partout, comme Sous la mer.**
   2. ~~Cris des animaux~~ : **tranché par Ivan le 12 déc. : plus de cris** (paroles, quiz, jeu).
-  3. Jeu « Qui se cache ? » : ombre + 3 choix en images (Sous la mer, 4 déc.) **ou** une ombre seule qui se colore (super-héros) ?
+  3. ~~Jeu « Qui se cache ? »~~ : **tranché le 12 déc. : ombre + 3 choix, comme Sous la mer.**
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 
 ## Série « Jeu des 3 différences » (en discussion, 2 déc.)
-- Décidé : 2 vidéos longues de 20 min par semaine (~22 jeux chacune), montées le samedi avec la comptine. L'agent compose les scènes à partir des décors et personnages détourés.
+- Décidé : 2 vidéos longues de 20 min par semaine (~22 jeux chacune), montées avec la comptine dès que tout est là. L'agent compose les scènes à partir des décors et personnages détourés.
 - Images d'origine reçues le 2 déc. : `comptines/a-la-ferme/depot/originaux/` (canard, chat, chien + mouton, cochon, mouton, poule, Louloup chante ; fond bleu uni) et `comptines/dans-la-jungle/depot/originaux/` (les 8 animaux + 4 Louloup explorateur, sur le décor jungle).
 - Manque pour la ferme : vache et cheval sur fond vert (le décor est là). Avec 6 animaux, presque toutes les scènes de la ferme sont déjà faites (vidéos 1-3) : à demander à Ivan avant la vidéo 4.
 - Reçus le 2 déc. : 4 instrumentales (ferme, jungle, espace, sous la mer) + voix off générique ElevenLabs (à vérifier). Pas encore sur GitHub (dépôt bloqué par le système, à refaire).

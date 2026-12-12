@@ -1,6 +1,6 @@
 ---
 name: montage-louloup
-description: Le samedi, monter les 3 vidéos longues (Chanson seule, Chanson + quiz, jeu Qui se cache ?) et les 8 Shorts d'une comptine Louloup à partir des fichiers d'Ivan et des animations Kaggle, en adaptant les scripts validés de outils/montage.
+description: Dès que tous les fichiers d'Ivan sont là (sans attendre le samedi), monter les 3 vidéos longues (Chanson seule, Chanson + quiz, jeu Qui se cache ?) et les 8 Shorts d'une comptine Louloup à partir des fichiers d'Ivan et des animations Kaggle, en adaptant les scripts validés de outils/montage.
 ---
 
 # Montage de la semaine

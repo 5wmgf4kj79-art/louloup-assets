@@ -6,14 +6,14 @@ Mise à jour : 12 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : 11 vidéos + miniatures + textes livrés le 10 déc., relivrés le 11 déc. (nouveau style, Louloup net, « Parfait »). **En cours (autre conversation, 12 déc.)** : les 2 vidéos « 3 différences » (n° 4 et 5) + 2 Shorts 3 différences, puis dossier `2_videos_pretes` numéroté 01 → 15 + ZIP. Publication du jeu. 17 au mer. 23 déc.
-- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. Avant la voix off : trancher le nœud n° 1 (quiz).
+- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. **Avant que tu génères la voix off : je dois réécrire le texte du kit au format Sous la mer** (il contient encore l'ancien quiz et des cris).
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. À faire avant de les donner : paroles plus imaginatives, quiz à réécrire.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 en cours (super-héros). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
 - Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; Noël doit être déposé avant sam. 19 déc. 13 h.
 
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
-- 4 déc. : produire dès que tout est là et validé, sans attendre le samedi.
+- 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
 - 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
 - 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; 3 différences le J1 et le J3, 2 Shorts 3 différences le J5.
 - 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
@@ -30,8 +30,13 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : livrer dans `louloup-videos` toujours sur `main`.
 - 12 déc. : une seule mémoire pour toutes les conversations (branche `main`, ce fichier).
 
+- 12 déc. : **en cas de doute, faire comme Sous la mer** (quiz, jeu, Shorts, titre).
+- 12 déc. : **chaque Short est indépendant** (règle primordiale) ; quiz en 3 images partout, jamais « Comment est… ? rapide / endormi ».
+- 12 déc. : jeu « Qui se cache ? » long = ombre + 3 choix en images.
+- 12 déc. : titre de la chanson = fondu doux, jamais de saut ni de rebond.
+
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
-- 12 déc. : création de cette mémoire (MEMOIRE.md branché dans CLAUDE.md), recherche des règles qui se contredisent.
+- 12 déc. : création de cette mémoire ; 4 nœuds tranchés par Ivan (quiz 3 images, ombre + 3 choix, titre en fondu, montage dès que tout est là), règles perdantes enlevées partout.
 - 12 déc. : 2 conversations sur le PC d'Ivan cherchaient « Trouve les 3 différences » : rien trouvé sur le PC (tout est dans GitHub).
 - 12 déc. : résumés toujours copiables ; copie sur le PC d'Ivan via une session lancée sur son PC.
 - 9 → 12 déc. : super-héros (chanson v1 → v9, livré le 10 et le 11 déc.), règles démêlées le 12 déc., mémoire partagée automatique (hooks).

@@ -7,6 +7,8 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Mouvements de Louloup **fluides**. Il déteste : les allers-retours (« robotique »), les saccades, les images figées, la synchro syllabe par syllabe, les coupes trop nombreuses, les coupes visibles sur Louloup.
 - Il aime : les changements de plan (large / moyen / gros plan) utilisés avec mesure, les zooms lents, les animations douces, le style coloré et lisible pour les petits.
 - Maquette avant tout nouvel écran.
+- **Formats de Sous la mer = la référence par défaut** (Ivan, 12 déc. : « toutes les anciennes règles, il faut quasiment prendre à chaque fois tout ce qu'on a fait pour Sous la mer ») : quiz, jeu « Qui se cache ? », Shorts, titre. En cas de doute entre deux façons de faire, prendre celle de Sous la mer.
+- **Chaque Short est indépendant** (règle primordiale, Ivan 2 et 12 déc.) : il se comprend tout seul, sans avoir vu la chanson. Ex. refusé : « Comment est le guépard ? rapide / endormi » : si la chanson dit qu'il dort, « endormi » pourrait aussi être la bonne réponse, et l'enfant ne sait pas lire.
 - **S'inspirer, ne pas copier** (12 déc.) : les versions finales validées (espace, Sous la mer, super-héros v6) servent d'inspiration. Chaque chanson est différente : le montage suit la nouvelle chanson. Ne pas ajouter pour autant d'effets nouveaux qu'Ivan n'a pas demandés (ex. retouche des clignements).
 - **Produire dès que possible, sans attendre le samedi** (Ivan, 4 déc. : « une fois que tu as tout et qu'on a tout validé, tu peux y aller, même maintenant ; si c'est prêt demain, c'est parfait, comme ça je peux programmer la publication sur YouTube »). Dès que ses fichiers sont là et que les formats sont validés : monter toute la semaine (11 vidéos + 2 × 3 différences) et livrer le dossier `2_videos_pretes` (vidéos finales sans numéro de version, miniatures du même nom, `TEXTES_YOUTUBE.md` avec la date de chaque publication).
 - Lèvres : sur les sons **« ou » / « o »** (Loulou, plongeon, glouglou), Louloup a la **bouche en rond pendant tout le mot**, bien visible (rien devant : ni bulles ni chiffres). (Ivan, 4 déc.)
@@ -57,14 +59,14 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Script : `outils/montage/render_chanson.py`.
 - **Nouveau style (11 déc., « c'est mieux »)** : Louloup chante peu (seulement quelques phrases clés). Le reste du temps, il fait les gestes de ses 7 clips assortis aux paroles et à la musique : coucou, danse, montre, applaudit en rythme, pouce levé. Coupes sur les temps de la musique.
 - **Animaux en plans courts : 2 maximum par passage, environ 1 mesure (≈ 1,9 s) chacun.** 4 animaux en 4 s = « trop de cuts ».
-- **Titre du début : centré et immobile** après un petit rebond d'entrée de 0,45 s. Ne jamais le faire glisser ni gonfler en continu (bug refusé plusieurs fois).
+- **Titre du début : toujours un fondu doux, sans aucun saut ni rebond** (Ivan, 12 déc. : « je veux pas un truc bizarre », comme Sous la mer), puis centré et immobile. Ne jamais le faire glisser ni gonfler en continu. Le petit rebond d'entrée de l'intro super-héros (11 déc.) n'est plus à refaire.
 - **Louloup net** : agrandir ses clips ×4 (Real-ESRGAN anime, `outils/montage/esrgan_up.py` + `louloup_hd.py`, environ 3 min par clip sur CPU) et détourer sur l'image agrandie. Sinon il est flou à côté des animaux.
 - **Synchro d'une phrase chantée** : bouche fermée avant la voix, se ferme quand la voix s'arrête. Clip `5_chante` toujours vers l'avant, avance de 1 ou 2 images, calée sur la voix isolée (`comptines/super-heros/scripts/dtw.py`).
 
 ## Chanson + quiz (validée en V2)
 - La chanson (avec la phrase du quiz), fondu 1 s vers le quiz. Louloup ne parle qu'après.
-- Écran : décor flouté et assombri, question jaune en haut, Louloup **en miroir** en bas à gauche (tourné vers les réponses), cartes images ou cartes mots blanches, rond blanc du compte à rebours (chiffre rouge). Réponse : bonne en vert avec coche, mauvaise assombrie.
-- 8 questions qui alternent adjectif / action / détail de la 2e ligne (plus de cri depuis le 12 déc.) ; 2 choix ; la bonne réponse change de côté.
+- Écran : décor flouté et assombri, question jaune en haut, Louloup **en miroir** en bas à gauche (tourné vers les réponses), réponses en **3 images** (jamais de mot à lire), rond blanc du compte à rebours (chiffre rouge). Réponse : bonne en vert avec coche, mauvaise assombrie.
+- **Quiz = comme Sous la mer (Ivan, 12 déc., partout : Shorts ET vidéo longue)** : 8 questions concrètes pour un enfant qui ne sait pas lire, réponse visible à l'écran parmi **3 images** : « De quelle couleur est… ? » (3 ronds de couleur), « Combien de… ? » (1, 2, 3 avec points), « Où est… ? » (3 personnages). Jamais « Comment est… ? » avec des mots (rapide / endormi), jamais de cri, jamais de question qui renvoie à la chanson. La bonne réponse change de place.
 - **Synchro labiale par clip** : pour chaque phrase de voix off, la zone où la bouche bouge dure exactement la phrase (vitesse ajustée, sans que ça se voie : règle ultime), la voix démarre pile au début de la zone. Règle d'or de la bouche : si la question ne tient pas dans la zone sans fermeture de `7_parle_ecoute`, prendre `5_chante`. La timeline s'adapte aux clips, pas l'inverse.
 - Question = `7_parle_ecoute` (main à l'oreille) → compte à rebours **7 s** (tic chaque seconde) : `2_montre` puis `3_reflechit_pouce` 2→70 pour que **le pouce se lève pile au ding** → 70→118 → réponse avec `5_chante`.
 - Fin : « Bravo… » + annonce du thème suivant (chante + parle), puis `4_applaudit_saute` + « Bravo ! À bientôt ! ».
@@ -72,7 +74,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Scripts : `render_quiz.py` (moteur) + `render_quiz2.py` (plan de Louloup) + `plan_lou.py`.
 
 ## Jeu « Qui se cache ? » (validé)
-- Rond de lumière au centre-droite, ombre bleu nuit (#1B2450) du personnage qui bouge un peu, compte à rebours **5 s**, ding, l'ombre se colore avec un petit rebond + nom en jaune. Fin : les 8 personnages qui flottent + « Bravo ! À bientôt ! ». Louloup = même méthode que le quiz.
+- **Comme Sous la mer (Ivan, 12 déc.)** : rond de lumière, ombre bleu nuit (#1B2450) du personnage qui bouge un peu **+ 3 choix en images** en dessous (jamais une ombre seule : l'enfant ne peut pas deviner), compte à rebours **5 s**, ding, l'ombre se colore + nom en jaune, bon choix en vert. Script de référence : `comptines/sous-la-mer/montage/jeu_j5.py`. Fin : les 8 personnages qui flottent + « Bravo ! À bientôt ! ». Louloup = même méthode que le quiz.
 - Script : `render_ombres.py`.
 
 ## Shorts (validés)
@@ -245,3 +247,4 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-12 : Ivan veut ses résumés toujours copiables (bloc de code), pour les coller dans une autre conversation.
 - 2026-12-12 : `louloup-videos` avait aussi une branche jamais fusionnée (`claude/bold-lamport-u5p6xn` : 3 différences vidéos 1-3, Sous la mer numérotée 01→15) → fusionnée dans `main` (les 2 versions de Sous la mer gardées). Règle : livrer dans `louloup-videos` toujours sur `main`.
 - 2026-12-12 : 3 différences super-héros : nouveau monde « super-héros » (8 personnages de la semaine sur le toit de la ville, jamais « retourné » car la lettre du costume serait à l'envers ; musique = la chanson super-héros sans la voix, demucs). La ferme est laissée de côté (plus de scène nouvelle sans vache ni cheval). Vidéos 4 et 5 : super-héros 6 jeux en premier + 3 autres mondes.
+- 2026-12-12 : 4 nœuds tranchés par Ivan : (1) quiz en 3 images partout, chaque Short indépendant (plus jamais « Comment est… ? rapide/endormi ») ; (2) « Qui se cache ? » long = ombre + 3 choix ; (3) titre de la chanson = fondu doux sans saut ; (4) monter dès que tous les fichiers sont là, sans attendre le samedi. Règle générale : en cas de doute, faire comme Sous la mer.

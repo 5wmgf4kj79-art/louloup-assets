@@ -17,7 +17,7 @@ Ivan ouvre plusieurs conversations avec cet agent. Elles doivent toutes avoir **
 3. Ouvre la skill qui correspond à la tâche (`.claude/skills/`) :
    - `kit-semaine` : préparer le kit d'un nouveau thème (les kits sont faits d'avance pour tous les thèmes validés de `THEMES.md`).
    - `kaggle-animation` : dès que Louloup en tenue + les 8 personnages sont déposés, lancer les animations sur Kaggle.
-   - `montage-louloup` : le samedi, monter les 3 vidéos + 8 Shorts.
+   - `montage-louloup` : dès que tous les fichiers d'Ivan sont là (sans attendre le samedi), monter les 3 vidéos + 8 Shorts.
    - `miniatures-textes` : miniatures + textes YouTube J1→J7.
    - `controle-qualite` : vérifier avant de livrer.
    - `livraison` : déposer, notifier, apprendre.
