@@ -137,3 +137,4 @@ Fichiers livrés nommés avec leur jour : `J1_Chanson_seule.mp4`, `J2_Short_quiz
 - 2026-12-11 : intro super-héros refaite (v7→v9) : gestes variés + Louloup net + synchro calée = « c'est mieux ». Refusés : titre qui glisse/gonfle, 4 animaux en 4 s.
 - 2026-12-11 : intro v9 validée (« C'est parfait, on garde ça. C'est nickel. »). Style appliqué à toute la Chanson seule super-héros.
 - 2026-12-11 : chanson complète au nouveau style + quiz, jeu et Shorts avec Louloup net validés (« Parfait »). Relivré dans louloup-videos/super-heros/.
+- 2026-12-12 : copie sur le PC d'Ivan impossible depuis une session cloud (son PC n'offre pas ses dossiers aux sessions cloud, création de release refusée aussi). Réglages Remote Control d'Ivan OK, appli à jour (19.9903.1 du 10 déc.). Solution : session lancée depuis son téléphone sur son PC (DESKTOP-TROH5VR, dossier « Chante avec Louloup »), qui copie `louloup-videos/<theme>/` sur le bureau.
