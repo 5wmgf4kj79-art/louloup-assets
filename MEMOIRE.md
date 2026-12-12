@@ -6,8 +6,8 @@ Mise à jour : 12 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : 11 vidéos + miniatures + textes livrés le 10 déc., relivrés le 11 déc. (nouveau style, Louloup net, « Parfait »). **En cours (autre conversation, 12 déc.)** : les 2 vidéos « 3 différences » (n° 4 et 5) + 2 Shorts 3 différences, puis dossier `2_videos_pretes` numéroté 01 → 15 + ZIP. Publication du jeu. 17 au mer. 23 déc.
-- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. **Avant que tu génères la voix off : je dois réécrire le texte du kit au format Sous la mer** (il contient encore l'ancien quiz et des cris).
-- **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. À faire avant de les donner : paroles plus imaginatives, quiz à réécrire.
+- **Noël** : kit prêt, 0/12 fichiers d'Ivan. Production sam. 19 déc., publication 24 → 30 déc. **À réécrire avant que tu génères quoi que ce soit** : paroles (« 3, 2, 1 », cris) + voix off (ancien quiz).
+- **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 en cours (super-héros). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
 - Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; Noël doit être déposé avant sam. 19 déc. 13 h.
@@ -19,7 +19,7 @@ Mise à jour : 12 déc. 2026.
 - 5 déc. : livraison au PC d'Ivan = un seul ZIP à extraire.
 - 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
 - 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.
-- 6 déc. : paroles imaginatives, jamais de description des vêtements ; style musical moderne, jamais « comptine ».
+- 6 et 12 déc. : paroles créatives et originales (une histoire, des images drôles), toujours enfantines ; jamais juste décrire les personnages ni le costume de Louloup ; style musical moderne, jamais « comptine ».
 - 9 déc. : ne rien inventer ni retoucher qu'Ivan n'a pas demandé (ex. clignements des yeux).
 - 9 déc. : 2 actions par personnage dans la chanson.
 - 11 déc. : nouveau style de chanson (Louloup chante peu, gestes de ses 7 clips) ; Louloup net (agrandi ×4) ; 2 animaux max par passage.
