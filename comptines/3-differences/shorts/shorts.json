@@ -27,5 +27,17 @@
    "couleur": "violet",
    "miniature": "orange, étoiles, Louloup pouce en l'air (3_reflechit_pouce 85, miroir) en bas à gauche, ? rouge à droite"
   }
+ },
+ "noel (ven. 25 et lun. 28 déc.)": {
+  "04_J2_Short_differences_1": {
+   "jeux": "plan_video_06.json:0,plan_video_07.json:6",
+   "mondes": "noël + mer",
+   "couleur": "bleu"
+  },
+  "10_J5_Short_differences_2": {
+   "jeux": "plan_video_07.json:0,plan_video_07.json:13",
+   "mondes": "noël + jungle",
+   "couleur": "violet"
+  }
  }
 }
