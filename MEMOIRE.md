@@ -35,7 +35,8 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : jeu « Qui se cache ? » long = ombre + 3 choix en images.
 - 12 déc. : titre de la chanson = fondu doux, jamais de saut ni de rebond.
 - 12 déc. : **nouvel ordre de publication** (remplace celui du 5 déc.) : J1 Chanson seule + 1 Short ; J2 3 diff. 1 + Short diff. ; J3 2 Shorts ; J4 Chanson + quiz + 1 Short ; J5 3 diff. 2 + Short diff. ; J6 Qui se cache ? + 1 Short ; J7 3 Shorts (tableau dans la skill `miniatures-textes`).
-- 12 déc. : **heures** : vidéo longue toujours 9 h ; un seul Short → 13 h ; 2 Shorts (J3) → 12 h et 16 h ; 3 Shorts (J7) → question posée.
+- 12 déc. : **heures** : vidéo longue toujours 9 h ; un seul Short → 13 h ; 2 Shorts (J3) → 12 h et 16 h ; 3 Shorts (J7) → 9 h, 12 h et 16 h.
+- 12 déc. : **toutes les semaines, 2 ZIP (vidéos longues / Shorts)** comme pour super-héros (« c'est parfait »).
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
 - 12 déc. (après-midi) : nouvel ordre de publication composé par Ivan (longue chaque jour sauf J3/J7) ; livraison en 2 ZIP longues / Shorts avec dates ; super-héros renuméroté et renvoyé ; Noël : 12/12 + décor des ombres, animations Kaggle en cours.

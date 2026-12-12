@@ -10,6 +10,8 @@ Usage : python3 zip_longues_shorts.py <dossier 2_videos_pretes> "<Thème affich�
    ex. : python3 zip_longues_shorts.py ~/louloup-videos/super-heros/2_videos_pretes "super-héros" super-heros /tmp/zip
 """
 import os, re, sys, unicodedata, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from heures_textes import heures
 
 ARTICLES = {"le", "la", "les", "l", "et", "du", "de", "des", "d"}
 
@@ -21,6 +23,7 @@ def ascii_slug(txt):
 
 def main(dossier, theme, slug, sortie):
     md = open(os.path.join(dossier, "TEXTES_YOUTUBE.md"), encoding="utf-8").read()
+    H = heures(md)
     parts = re.split(r"(?m)^(?=## \d\d · )", md)
     secs = parts[1:]
     fin = ""
@@ -29,7 +32,7 @@ def main(dossier, theme, slug, sortie):
         fin = m.group(0); secs[-1] = secs[-1][:m.start()]
     longues, shorts = [], []
     for s in secs:
-        h = re.match(r"## (\d\d) · J\d \(([^)]*)\) — (\S+)\.mp4[^\n]*\n", s)
+        h = re.match(r"## (\d\d) · J\d \(([^)]*)\)(?: · \d+ h)? — (\S+)\.mp4[^\n]*\n", s)
         num, date, fichier = h.group(1), h.group(2), h.group(3)
         corps = s[h.end():].rstrip("\n") + "\n"
         titre = re.search(r"Titre\n```\n(.*)\n```", corps).group(1)
@@ -44,16 +47,16 @@ def main(dossier, theme, slug, sortie):
                 apres = re.split(r"[^\w\s'’-]+\s*", titre)[-1]   # texte après l'emoji
                 mots = [w.lower() for w in ascii_slug(apres) if w.lower() not in ARTICLES]
                 suffixe = f"Short_{genre}_" + "_".join(mots)
-            shorts.append((fichier, d, suffixe, date, corps))
+            shorts.append((fichier, d, suffixe, f"{date} à {H[fichier]} h", corps))
         else:
-            longues.append((fichier, d, base, date, corps))
+            longues.append((fichier, d, base, f"{date} à {H[fichier]} h", corps))
     os.makedirs(sortie, exist_ok=True)
     for rang, (liste, sous, nom_zip, quoi) in enumerate([(longues, "1 Vidéos longues", "1_videos_longues", "vidéos longues"),
                                                           (shorts, "2 Shorts", "2_shorts", "Shorts")], 1):
         racine = f"Louloup {theme}/{sous}/"
         lignes = [f"# Textes YouTube — {theme} — {quoi}", "",
                   f"{len(liste)} {quoi}, dans l'ordre de publication. Chaque vidéo a sa miniature du même nom (.jpg) juste à côté."
-                  + (" Shorts à 9 h." if quoi == "Shorts" else ""), ""]
+                  + (" Vidéo longue à 9 h." if quoi != "Shorts" else " Heures : un seul Short dans la journée à 13 h ; 2 Shorts à 12 h et 16 h ; 3 Shorts à 9 h, 12 h et 16 h."), ""]
         chemin_zip = os.path.join(sortie, f"Louloup_{slug}_{nom_zip}.zip")
         with zipfile.ZipFile(chemin_zip, "w") as z:
             for k, (fichier, d, suffixe, date, corps) in enumerate(liste, 1):

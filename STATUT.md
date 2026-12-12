@@ -25,7 +25,6 @@ Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : 
   1. ~~Quiz~~ : **tranché le 12 déc. : 3 images partout, comme Sous la mer.**
   2. ~~Cris des animaux~~ : **tranché par Ivan le 12 déc. : plus de cris** (paroles, quiz, jeu).
   3. ~~Jeu « Qui se cache ? »~~ : **tranché le 12 déc. : ombre + 3 choix, comme Sous la mer.**
-- **Heures du J7 (3 Shorts, pas de vidéo longue)** : question posée à Ivan le 12 déc. (le reste est décidé : longue 9 h, Short seul 13 h, 2 Shorts 12 h + 16 h).
 - ~~Ordre de publication~~ : **tranché par Ivan le 12 déc.** : J1 Chanson seule + 1 Short ; J2 3 diff. 1 + Short diff. 1 ; J3 2 Shorts ; J4 Chanson + quiz + 1 Short ; J5 3 diff. 2 + Short diff. 2 ; J6 Qui se cache ? + 1 Short ; J7 3 Shorts (après 3 inversions demandées : J2↔J7, J4↔J7, J6↔J7) (s'applique dès super-héros, 17 déc. : fichiers et textes renumérotés dans `louloup-videos/super-heros/2_videos_pretes/`).
 - Sous la mer : maquette des personnages incrustés sur le décor pendant les couplets, en attente de son avis.
 

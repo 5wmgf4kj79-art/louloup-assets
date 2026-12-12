@@ -100,21 +100,21 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 
 ## Ordre de publication (fixe, toutes les semaines) — 15 publications (Ivan, 12 déc. ; remplace l'ordre du 5 déc.)
 Ivan (12 déc.) : « J'aime pas » l'ancien ordre (des jours avec 2 vidéos longues et pas de Short, d'autres avec des Shorts et pas de longue). Il a d'abord dit « toujours 1 longue + 2 Shorts » (impossible : 15 publications = 5 jours), puis il a composé lui-même l'ordre ci-dessous (3 inversions de jours) : **une vidéo longue chaque jour sauf J3 et J7 (Shorts seuls)**, 3 différences J2 et J5, Chanson + quiz J4, « Qui se cache ? » J6. **C'est l'ordre final : il remplace le « 1 longue + 2 Shorts chaque jour ».**
-| N° | Jour | Vidéo | Nom du fichier |
+| N° | Jour | Vidéo (heure) | Nom du fichier |
 |---|---|---|---|
-| 01-02 | J1 jeudi | Chanson seule + Short quiz 1 | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
-| 03-04 | J2 vendredi | 3 différences n° 1 + Short 3 différences 1 | `03_J2_3_differences_1.mp4`, `04_J2_Short_differences_1.mp4` |
-| 05-06 | J3 samedi | Short quiz 2 + Short ombres 1 | `05_J3_Short_quiz_2.mp4`, `06_J3_Short_ombres_1.mp4` |
-| 07-08 | J4 dimanche | Chanson + quiz + Short ombres 2 | `07_J4_Chanson_quiz.mp4`, `08_J4_Short_ombres_2.mp4` |
-| 09-10 | J5 lundi | 3 différences n° 2 + Short 3 différences 2 | `09_J5_3_differences_2.mp4`, `10_J5_Short_differences_2.mp4` |
-| 11-12 | J6 mardi | Jeu « Qui se cache ? » + Short quiz 3 | `11_J6_Jeu_Qui_se_cache.mp4`, `12_J6_Short_quiz_3.mp4` |
-| 13-15 | J7 mercredi | Short ombres 3 + Short quiz 4 + Short ombres 4 | `13_J7_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` |
+| 01-02 | J1 jeudi | Chanson seule (9 h) + Short quiz 1 (13 h) | `01_J1_Chanson_seule.mp4`, `02_J1_Short_quiz_1.mp4` |
+| 03-04 | J2 vendredi | 3 différences n° 1 (9 h) + Short 3 différences 1 (13 h) | `03_J2_3_differences_1.mp4`, `04_J2_Short_differences_1.mp4` |
+| 05-06 | J3 samedi | Short quiz 2 (12 h) + Short ombres 1 (16 h) | `05_J3_Short_quiz_2.mp4`, `06_J3_Short_ombres_1.mp4` |
+| 07-08 | J4 dimanche | Chanson + quiz (9 h) + Short ombres 2 (13 h) | `07_J4_Chanson_quiz.mp4`, `08_J4_Short_ombres_2.mp4` |
+| 09-10 | J5 lundi | 3 différences n° 2 (9 h) + Short 3 différences 2 (13 h) | `09_J5_3_differences_2.mp4`, `10_J5_Short_differences_2.mp4` |
+| 11-12 | J6 mardi | Jeu « Qui se cache ? » (9 h) + Short quiz 3 (13 h) | `11_J6_Jeu_Qui_se_cache.mp4`, `12_J6_Short_quiz_3.mp4` |
+| 13-15 | J7 mercredi | Short ombres 3 (9 h) + Short quiz 4 (12 h) + Short ombres 4 (16 h) | `13_J7_Short_ombres_3.mp4`, `14_J7_Short_quiz_4.mp4`, `15_J7_Short_ombres_4.mp4` |
 Les 2 Shorts (ou 3) d'un même jour n'ont jamais la même couleur de miniature (Ivan, 1er déc.) ni le même animal (ajouté par l'agent le 12 déc., dit à Ivan) : répartir les Shorts en conséquence (super-héros : J3 quiz kangourou-chat + ombres guépard-souris ; J4 ombres lion-chien ; J6 quiz aigle-souris ; J7 ombres chat-aigle + quiz lion-chien + ombres éléphant-kangourou).
 Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 **Fichiers livrés numérotés dans l'ordre de publication** (Ivan, 5 déc. : « je veux tout dans l'ordre ») : noms du tableau ci-dessus dans `louloup-videos/<theme>/2_videos_pretes/` ; miniature = même nom en `.jpg` ; `TEXTES_YOUTUBE` dans le même ordre, chaque section titrée avec le nom du fichier.
-**ZIP pour le PC (Ivan, 12 déc. ; remplace « un seul ZIP » du 5 déc.)** : **2 ZIP séparés : un avec les 5 vidéos longues, un avec les 10 Shorts**, chacun dans l'ordre avec les dates dans le nom (`01_jeudi_17_dec_Chanson_seule.mp4`, `01_jeudi_17_dec_Short_quiz_elephant_guepard.mp4`…) + miniatures du même nom + son `00_TEXTES_YOUTUBE.txt`. Script : `outils/livraison/zip_longues_shorts.py`. 400 Mio maximum par ZIP.
+**ZIP pour le PC (Ivan, 12 déc. : « c'est parfait », à faire toutes les semaines ; remplace « un seul ZIP » du 5 déc.)** : **2 ZIP séparés : un avec les 5 vidéos longues, un avec les 10 Shorts**, chacun dans l'ordre avec les dates dans le nom (`01_jeudi_17_dec_Chanson_seule.mp4`, `01_jeudi_17_dec_Short_quiz_elephant_guepard.mp4`…) + miniatures du même nom + son `00_TEXTES_YOUTUBE.txt`. Script : `outils/livraison/zip_longues_shorts.py`. 400 Mio maximum par ZIP.
 **3 différences (Ivan, 12 déc.) : les 2 vidéos longues sortent J2 (vendredi) et J5 (lundi), chacune avec un Short 3 différences** (`03_J2_3_differences_1` + `04_J2_Short_differences_1`, `09_J5_3_differences_2` + `10_J5_Short_differences_2`). L'ancienne règle du 5 déc. (J1 et J3) est abandonnée.
-**Heures (Ivan, 12 déc. ; remplace « Shorts à 9 h » du 3 déc. et « 3 différences à 11 h »)** : **vidéo longue toujours à 9 h** ; un seul Short dans la journée → **13 h** ; 2 Shorts (J3) → **12 h et 16 h** ; 3 Shorts (J7) → question posée à Ivan. (Il avait d'abord dit 14 h / 13 h + 16 h, puis a changé le même jour.)
+**Heures (Ivan, 12 déc. : « c'est parfait » ; remplace « Shorts à 9 h » du 3 déc. et « 3 différences à 11 h »)** : **vidéo longue toujours à 9 h** ; un seul Short dans la journée → **13 h** ; 2 Shorts (J3) → **12 h et 16 h** ; 3 Shorts (J7) → **9 h, 12 h et 16 h**. Les heures sont écrites dans `TEXTES_YOUTUBE` (titre de chaque section) et dans les textes des 2 ZIP.
 
 ## Textes YouTube
 - Un seul fichier `TEXTES_YOUTUBE.md`, dans l'ordre J1 → J7. Pour chaque vidéo : nom du fichier, puis **Titre** (une ligne) et **Description**, chacun dans son propre bloc de code séparé (Ivan copie d'un double/triple clic). Pas d'explication collée au texte.
@@ -263,3 +263,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-12 : Noël : Ivan envoie Louloup sorcier + 8 personnages + chanson (.m4a, paroles minutées) + voix off, tout vérifié (couleurs du quiz OK, voix et chanson complètes) ; animations Kaggle lancées ; manque le décor.
 - 2026-12-12 : Ivan n'aime pas l'ancien ordre de publication (jours à 2 longues sans Short, jours de Shorts sans longue) → nouvel ordre choisi par lui : J1 Chanson seule + Short, J2 Chanson + quiz + Short, J3 2 Shorts, J4 Qui se cache ? + Short, J5 3 diff. 1 + Short diff., J6 3 Shorts, J7 3 diff. 2 + Short diff. ; puis J2 et J7 inversés, puis J4 et J7, puis J6 et J7 (final : J1 Chanson seule, J2 3 diff. 1, J3 2 Shorts, J4 Chanson + quiz, J5 3 diff. 2, J6 Qui se cache ?, J7 3 Shorts) ; super-héros renuméroté.
 - 2026-12-12 : Ivan veut 2 ZIP séparés (5 vidéos longues / 10 Shorts), dans l'ordre avec les dates dans les noms → `outils/livraison/zip_longues_shorts.py` ; super-héros renvoyé ainsi.
+- 2026-12-12 : heures décidées par Ivan (longue 9 h ; Short seul 13 h ; 2 Shorts 12 h + 16 h ; 3 Shorts 9 h + 12 h + 16 h) ; les 2 ZIP longues / Shorts validés (« c'est parfait ») pour toutes les semaines.
