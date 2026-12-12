@@ -22,8 +22,9 @@ SHORTS = {
 }
 SEMAINES = {'sous-la-mer': SHORTS,
             # super-héros (lun. 21 déc.) : même mise en page validée, 1er jeu = monde super-héros de chaque vidéo longue
-            'super-heros': {1: dict(SHORTS[1], jeu='plan_video_04.json:0', deco='etoiles'),
-                            2: dict(SHORTS[2], jeu='plan_video_05.json:0', deco='etoiles')}}
+            # personnages debout en bas de l'image : images remontées + Louloup un peu plus petit et plus bas (sinon il cache les différences)
+            'super-heros': {1: dict(SHORTS[1], jeu='plan_video_04.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
+                            2: dict(SHORTS[2], jeu='plan_video_05.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))}}
 
 def lou(clip, i, miroir):
     cap = cv2.VideoCapture(HD + clip + '.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES, i); ok, f = cap.read()
@@ -76,9 +77,10 @@ def make(n, out, semaine='super-heros'):
     im = rays_bg(*S['col'], W=W, H=H); deco(im, S['deco'], n)
     d = ImageDraw.Draw(im); txt(d, (W // 2, 128), 'Trouve les', 118, fill='white', sw=11); txt(d, (W // 2, 272), '3 différences !', 150, sw=13)
     ca, _ = carte(sa, 930, S['rot'][0]); cb, _ = carte(sb, 930, S['rot'][1])
-    im.alpha_composite(ca, (W // 2 - ca.width // 2, 670 - ca.height // 2)); im.alpha_composite(cb, (W // 2 - cb.width // 2, 1150 - cb.height // 2))
+    ya, yb = S.get('cy', (670, 1150))
+    im.alpha_composite(ca, (W // 2 - ca.width // 2, ya - ca.height // 2)); im.alpha_composite(cb, (W // 2 - cb.width // 2, yb - cb.height // 2))
     L = lou(*S['pose'], S['miroir']); L = contour(L.resize((int(L.width * S['s']), int(L.height * S['s'])), Image.LANCZOS))
-    im.alpha_composite(L, (int(S['x'] - L.width / 2), H + 25 - L.height))          # Louloup pouce levé, en bas
+    im.alpha_composite(L, (int(S['x'] - L.width / 2), H + S.get('dy', 25) - L.height))          # Louloup pouce levé, en bas
     txt(ImageDraw.Draw(im), S['q'], '?', 260, fill=ROUGE, sw=26)
     im.convert('RGB').save(out, quality=92); print(out)
 
