@@ -119,6 +119,7 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - Chapitres YouTube : 0:00 en premier, au moins 3, **chacun ≥ 10 s** (sinon YouTube n'en affiche aucun) → si l'intro dure moins de 10 s, la fusionner avec le 1er chapitre (« 0:00 C'est l'heure du jeu ! Ombre 1 »). Temps arrondis vers le bas, tirés de la timeline `ev` des scripts.
 
 ## Technique (pièges déjà rencontrés)
+- Après avoir poussé une demande `runs/*.json`, **ne rien pousser sur `main` pendant ~1 min** : le robot `kaggle-lancer` écrit `runs/en_cours/<demande>.json` et son push échoue sinon (12 déc., Noël : le notebook était bien parti sur Kaggle, fichier de suivi ajouté à la main au format `{"slug":"navi1492/louloup-<theme>","demande":"runs/<theme>_anim.json","lance":"…"}`).
 - Whisper : `faster-whisper` modèle `small`, passer l'audio en tableau numpy float32 16 kHz (le chargement par fichier plante avec PyAV). `word_timestamps=True`.
 - Police : `npm pack @fontsource/fredoka`, convertir `fredoka-latin-700-normal.woff2` en TTF avec fontTools (+ `pip install brotli`). Nom interne « Fredoka Light », style Bold. Installer dans `~/.fonts`.
 - ffmpeg dans une boucle : toujours `-nostdin`.
@@ -256,3 +257,4 @@ Heures : **Shorts à 9 h** (Ivan, 3 déc.) ; 3 différences à 11 h jusqu'ici (v
 - 2026-12-12 : super-héros refait aux règles officielles (scripts `comptines/super-heros/montage/`, copies adaptées de Sous la mer) : titre en fondu doux, jeu + 4 Shorts ombres = ombre + 3 choix sans cris (cris coupés dans la voix off, question du kangourou remplacée dans le Short pour éviter « la dernière »), 3 différences 04/05 + 2 Shorts ; quiz (J3 + 4 Shorts) prêt, attend la 2e voix d'Ivan. Jeu au format Sous la mer mais **sans miroir** (« LL »).
 - 2026-12-12 : super-héros livré aux règles officielles (15/15, 2 ZIP car 402 Mio > 400). Quiz long : le quiz était 4 LU plus bas que la chanson → +4 dB (`quiz_sh_j3.py`, comme Sous la mer). La 2e voix courte (quiz seul) a marché du premier coup : 45 s, tout le texte.
 - 2026-12-12 : Ivan **garde la chanson super-héros** malgré « 3, 2, 1 » et « Roaaar » (exception pour cette semaine seulement ; la règle reste pour toutes les nouvelles chansons).
+- 2026-12-12 : Noël : Ivan envoie Louloup sorcier + 8 personnages + chanson (.m4a, paroles minutées) + voix off, tout vérifié (couleurs du quiz OK, voix et chanson complètes) ; animations Kaggle lancées ; manque le décor.
