@@ -1,6 +1,7 @@
 # Kit — Le Noël magique de Louloup 🎄✨
 
-Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 décembre (semaine du nouveau Harry Potter).
+Refait entièrement le 12 déc. avec les nouvelles règles : pas de « 3, 2, 1 », pas de cris, paroles qui racontent une histoire, quiz en 3 images, ombre + 3 choix.
+Publication : du jeudi 24 au mercredi 30 décembre (semaine du nouveau Harry Potter). Je monte tout dès que tes fichiers sont là.
 ⚠️ Rien de Harry Potter (nom, école, éclair sur le front, chouette blanche, lettres apportées par hibou, bougies qui flottent) : c'est la magie de Noël de Louloup, 100 % originale.
 
 ## Tes tâches (dans l'ordre, quand tu veux)
@@ -9,7 +10,9 @@ Production : samedi 19 décembre. Publication : du jeudi 24 au mercredi 30 déce
 3. **ElevenLabs** (voix « Nolan », Eleven v4, stabilité ~40 %) : coller le texte de la voix off, générer **une seule fois**, télécharger le MP3.
 4. **M'envoyer tout dans la conversation** (je renomme et je range). Sinon (navigateur) : https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/noel/depot
    Noms : `louloup.png`, `1_bonhomme_de_neige.png`, `2_hibou.png`, `3_sapin.png`, `4_balai.png`, `5_cadeau.png`, `6_chaudron.png`, `7_livre.png`, `8_baguette.png`, `decor_chanson.png` (+ `decor_quiz.png`, `decor_ombres.png`), `chanson.mp3`, `voix_off.mp3`.
-   Louloup + les 8 personnages d'abord : les animations partent le soir même. Tout le reste avant le samedi de production 13 h.
+   Louloup + les 8 personnages d'abord : les animations partent le soir même. Tout le reste au plus tard le samedi 19 déc. à 13 h.
+
+Les 15 vidéos de la semaine (dont les 2 longues et les 2 Shorts « 3 différences ») se font toutes avec ces fichiers : rien d'autre à générer.
 
 ---
 
@@ -24,52 +27,52 @@ Le Noël magique de Louloup
 
 Style
 ```
-electro swing Christmas party, swinging brass and clarinet, upright bass, sleigh bells, crisp modern beat, playful and magical, big catchy chorus, 125 bpm, French lyrics, instrumental outro
+modern electro swing Christmas party, swinging brass and clarinet, upright bass, sleigh bells, punchy beat, playful and magical, big catchy chorus, 124 bpm, French lyrics, instrumental outro
 ```
 
 Paroles
 ```
 [Intro]
-Abracadabra, ici Loulou !
-Un coup de baguette… 3, 2, 1… c'est Noël !
+Chut… la nuit de Noël commence, c'est moi, Loulou !
+Écoute bien : ma magie va réveiller tout !
 [Chorus]
-Magie, magie avec Loulou,
-Le petit sorcier gentil et tout doux !
-Les flocons dansent, la lune sourit,
-C'est le Noël le plus magique de la vie !
+Tourne, tourne avec Loulou,
+La magie de Noël est partout, partout !
+La lune fait un clin d'œil, les flocons font la fête,
+Cette nuit, tout s'éveille, des pieds à la tête !
 [Verse 1]
 Le bonhomme de neige est tout rond, il tremble de froid,
-Brrr brrr brrr, un petit sort, et il danse avec moi !
+Il met trois écharpes… et il éternue sur moi !
 Le hibou est savant, il compte les étoiles,
-Hou hou hou, il en trouve mille, quelle nuit géniale !
+Il arrive à cent mille… et s'endort sur une étoile !
 [Verse 2]
 Le sapin est brillant, il s'illumine tout seul,
-Ting ting ting, il allume la forêt comme un soleil !
+Il clignote si fort qu'il réveille les écureuils !
 Le balai est pressé, il vole tout seul dans la nuit,
-Fiouuu fiouuu fiouuu, il fait le tour de la lune et revient sans bruit !
+Il fait la course avec le traîneau… et c'est lui qui gagne, youpi !
 [Chorus]
-Magie, magie avec Loulou,
-Le petit sorcier gentil et tout doux !
-Les flocons dansent, la lune sourit,
-C'est le Noël le plus magique de la vie !
+Tourne, tourne avec Loulou,
+La magie de Noël est partout, partout !
+La lune fait un clin d'œil, les flocons font la fête,
+Cette nuit, tout s'éveille, des pieds à la tête !
 [Verse 3]
 Le cadeau est mystérieux, il se secoue,
-Tchic tchic tchic, et s'il cachait un petit dragon tout doux ?
+Et s'il cachait dedans un petit éléphant tout doux ?
 Le chaudron est bouillonnant, il prépare des potions,
-Blop blop blop, une goutte, et tu voles comme un papillon !
+Une goutte de sa soupe… et tes cheveux deviennent des bonbons !
 [Verse 4]
 Le livre est magique, il tourne ses pages tout seul,
-Frrrt frrrt frrrt, et les histoires s'envolent de ses feuilles !
+Il lit des histoires si drôles que même la cheminée rigole !
 La baguette est étincelante, elle fait des étincelles,
-Bling bling bling, elle change la neige en caramel !
+Elle change la neige en guimauve et les nuages en caramel !
 [Bridge]
-Tout le monde compte : 5, 4, 3, 2, 1 !
-Tout le monde tourne sa baguette !
-Tout le monde dit : abracadabra !
+Tout le monde ferme les yeux et fait un vœu !
+Tout le monde tourne, tourne, comme un flocon !
+Tout le monde danse avec ses amis !
 Et maintenant… on chante !
 [Final Chorus]
-Magie, magie avec Loulou,
-Le petit sorcier gentil et tout doux !
+Tourne, tourne avec Loulou,
+La magie de Noël est partout, partout !
 Maintenant, petit malin,
 Réponds aux questions de Loulou, à la fin !
 [Instrumental outro]
@@ -100,6 +103,7 @@ A snowy forest at night, in the style of a classic 1990s hand-painted animated s
 ```
 
 Pour les 8 personnages : joins l'image de Louloup sorcier (fond vert) à chaque fois.
+⚠️ Garde bien ces couleurs, le quiz en dépend : **cadeau rouge**, **livre violet**, **sapin vert**.
 
 Personnage 1 (le bonhomme de neige) → `1_bonhomme_de_neige.png`
 ```
@@ -146,38 +150,36 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 ## 3. Voix off ElevenLabs (un seul texte, une seule génération)
 
 ```
-⚠️ **Format du quiz à confirmer avec Ivan avant de générer la voix off** : règle du 2-4 déc. (réponses en 3 images, jamais de mot à lire, « Ouvre grand tes yeux ») contre règles du 6-12 déc. (2 choix, mots, « plus de cris »). Voir `STATUT.md`, questions.
-
 [excited] Coucou les amis ! C'est moi Loulou, le petit sorcier de Noël !
-[cheerful] Tu as bien chanté avec moi pour le Noël magique ?
-[excited] Alors maintenant…
+[cheerful] Tu as bien chanté avec moi le Noël magique ?
 [excited] C'est l'heure du quiz !
-[playful] Ouvre grand tes oreilles !
+[playful] Ouvre grand tes yeux !
 
-[curious] Comment est le bonhomme de neige ?
-[happy] Il est tout rond ! Bravo !
+[curious] De quelle couleur est le cadeau ?
+[happy] Rouge ! Bravo !
 
-[curious] Qui fait « Hou hou » ?
-[happy] Le hibou, il est savant !
+[curious] Où est le hibou ?
+[happy] Le voilà ! Super !
 
-[curious] Que fait le sapin ?
-[happy] Il s'illumine tout seul ! Super !
+[curious] Combien de bonshommes de neige ?
+[playful] Un, deux, trois !
+[happy] Trois bonshommes de neige ! Bien joué !
 
-[curious] Combien de grelots ?
-[happy] Un, deux, trois ! Trois grelots ! Bien joué !
+[curious] De quelle couleur est le livre magique ?
+[happy] Violet ! Génial !
 
-[curious] Comment est le chaudron ?
-[happy] Il est bouillonnant ! Génial !
+[curious] Où est le balai ?
+[happy] Le voilà ! Bravo !
 
-[curious] Que fait le balai ?
-[happy] Il vole tout seul ! Bravo !
+[curious] Combien de baguettes magiques ?
+[playful] Un, deux !
+[happy] Deux baguettes ! Super !
 
-[curious] Comment est la baguette ?
-[happy] Elle est étincelante ! Super !
+[curious] De quelle couleur est le sapin ?
+[happy] Vert ! Bien joué !
 
-[excited] Et la dernière question !
-[curious] Qui fait « Frrrt frrrt » ?
-[happy] Le livre magique ! Bien joué !
+[curious] Où est le chaudron ?
+[happy] Le voilà ! Génial !
 
 [excited] Bravo ! Tu es un champion !
 [cheerful] La semaine prochaine, on fait de la musique avec Loulou !
@@ -188,28 +190,28 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 [curious] Regarde bien l'ombre et devine qui c'est.
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le hibou savant ! Hou hou !
+[happy] C'est le hibou savant ! Il connaît toutes les étoiles !
 
 [curious] Et celle-ci, qui est-ce ?
-[happy] C'est le cadeau mystérieux ! Tchic tchic !
+[happy] C'est le cadeau mystérieux ! Qu'est-ce qu'il cache ?
 
 [curious] Qui se cache ici ?
-[happy] C'est le balai magique ! Fiouuu !
+[happy] C'est le balai pressé ! Il vole plus vite que le vent !
 
 [playful] Attention, celle-ci est plus difficile.
-[happy] C'est le sapin brillant ! Ting ting !
+[happy] C'est le sapin brillant ! Il illumine toute la forêt !
 
 [curious] Et cette ombre-là ?
-[happy] C'est le bonhomme de neige ! Brrr brrr !
+[happy] C'est le bonhomme de neige ! Il a un peu froid !
 
 [curious] Qui est-ce ?
-[happy] C'est la baguette étincelante ! Bling bling !
+[happy] C'est la baguette étincelante ! Elle fait des étincelles !
 
 [curious] Qui se cache derrière cette ombre ?
-[happy] C'est le chaudron bouillonnant ! Blop blop !
+[happy] C'est le chaudron bouillonnant ! Il prépare une potion !
 
-[playful] Et la dernière, la plus difficile.
-[happy] C'est le livre magique ! Frrrt frrrt !
+[playful] Et celle-ci, elle est difficile !
+[happy] C'est le livre magique ! Il raconte des histoires !
 
 [excited] Bravo ! Tu as trouvé tout le monde !
 [cheerful] Tu es un vrai petit sorcier de Noël !
@@ -219,16 +221,18 @@ Use the attached image (the grey wolf wizard on green background) ONLY as a styl
 ---
 
 ## Pour le montage (agent)
-Personnages (adjectif · cri · action) : bonhomme de neige tout rond · brrr · tremble de froid ; hibou savant · hou hou · compte les étoiles ; sapin brillant (fond magenta) · ting ting · s'illumine tout seul ; balai pressé · fiouuu · vole tout seul ; cadeau mystérieux · tchic tchic · se secoue ; chaudron bouillonnant · blop blop · prépare des potions ; livre magique · frrrt · tourne ses pages tout seul ; baguette étincelante · bling bling · fait des étincelles.
+Personnages (adjectif · action 1 · action 2 = le détail de la 2e ligne) : bonhomme de neige tout rond · tremble de froid · éternue ; hibou savant · compte les étoiles · s'endort ; sapin brillant (fond magenta) · s'illumine tout seul · clignote en dansant ; balai pressé · vole tout seul · fait la course ; cadeau mystérieux · se secoue · son couvercle se soulève ; chaudron bouillonnant · prépare des potions · des bonbons sortent des bulles ; livre magique · tourne ses pages tout seul · éclate de rire ; baguette étincelante · fait des étincelles · dessine une spirale d'étincelles.
 
-Quiz (bonne réponse en gras) :
-1. Comment est le bonhomme de neige ? **tout rond** / pressé
-2. Qui fait « Hou hou » ? balai / **hibou**
-3. Que fait le sapin ? **il s'illumine** / il tremble
-4. Qui fait « Tchic tchic » ? chaudron / **cadeau**
-5. Comment est le chaudron ? pressé / **bouillonnant**
-6. Que fait le balai ? **il vole** / il dort
-7. Comment est la baguette ? toute ronde / **étincelante**
-8. Qui fait « Frrrt frrrt » ? **livre** / bonhomme de neige
+Quiz (3 choix en images, bonne réponse en gras) :
+1. De quelle couleur est le cadeau ? **rouge** / bleu / violet
+2. Où est le hibou ? chaudron / bonhomme de neige / **hibou**
+3. Combien de bonshommes de neige ? 1 / 2 / **3**
+4. De quelle couleur est le livre magique ? jaune / **violet** / rouge
+5. Où est le balai ? **balai** / cadeau / livre (jamais la baguette à côté du balai : ils se ressemblent)
+6. Combien de baguettes magiques ? 1 / **2** / 3
+7. De quelle couleur est le sapin ? rouge / bleu / **vert**
+8. Où est le chaudron ? sapin / **chaudron** / hibou
+Couleurs à vérifier sur les images d'Ivan (vraie couleur du personnage) avant le montage.
 
-Ombres : hibou, cadeau, balai, sapin, bonhomme de neige, baguette, chaudron, livre.
+Ombres (ombre + 3 choix) : hibou, cadeau, balai, sapin, bonhomme de neige, baguette, chaudron, livre.
+3 différences : monde « Noël » = les 8 personnages sur `decor_chanson.png`, musique = la chanson sans la voix.

@@ -16,7 +16,8 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
 ## À faire
-- **Noël : réécrire la voix off du kit au format Sous la mer avant qu'Ivan la génère** (le kit contient encore « Comment est… ? », des cris, « Alors maintenant », « Et la dernière question »).
+- Noël : kit **refait entièrement le 12 déc.** (paroles, voix off, quiz en 3 images, 2e action des personnages) → en attente de l'avis d'Ivan.
+- Orchestre, météo, cuisine, maison : à refaire de la même façon avant de les donner (« 3, 2, 1 », cris, ancien quiz).
 - Avant de donner les kits orchestre, météo, cuisine, maison : retravailler les paroles avec plus d'imagination (consigne d'Ivan du 6 déc.).
 
 ## Questions pour Ivan

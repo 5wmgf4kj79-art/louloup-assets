@@ -26,105 +26,91 @@
  },
  "quiz": [
   [
-   "Comment est le bonhomme de neige ?",
+   "De quelle couleur est le cadeau ?",
    [
-    "tout rond",
-    "pressé"
+    "#E8413C",
+    "#2F7FD8",
+    "#9B59D0"
    ],
-   "mot",
-   "1_bonhomme_de_neige",
+   "couleur",
+   "5_cadeau",
    0
   ],
   [
-   "Qui fait « Hou hou » ?",
+   "Où est le hibou ?",
    [
-    "4_balai",
+    "6_chaudron",
+    "1_bonhomme_de_neige",
     "2_hibou"
    ],
    "img",
    null,
-   1
+   2
   ],
   [
-   "Où est le sapin ?",
-   [
-    "il s'illumine",
-    "il tremble"
-   ],
-   "mot",
-   "3_sapin",
-   0
-  ],
-  [
-   "Qui fait « Tchic tchic » ?",
-   [
-    "6_chaudron",
-    "5_cadeau"
-   ],
-   "img",
-   null,
-   1
-  ],
-  [
-   "Comment est le chaudron ?",
-   [
-    "pressé",
-    "bouillonnant"
-   ],
-   "mot",
-   "6_chaudron",
-   1
-  ],
-  [
-   "Que fait le balai ?",
-   [
-    "il vole",
-    "il dort"
-   ],
-   "mot",
-   "4_balai",
-   0
-  ],
-  [
-   "Comment est la baguette ?",
-   [
-    "toute ronde",
-    "étincelante"
-   ],
-   "mot",
-   "8_baguette",
-   1
-  ],
-  [
-   "Qui fait « Frrrt frrrt » ?",
-   [
-    "7_livre",
-    "1_bonhomme_de_neige"
-   ],
-   "img",
-   null,
-   0
-  ],
-  [
-   "Où est le lutin ?",
-   [
-    "6_grelot",
-    "5_lutin",
-    "2_bonhomme_de_neige"
-   ],
-   "img",
-   null,
-   1
-  ],
-  [
-   "Combien de cadeaux ?",
+   "Combien de bonshommes de neige ?",
    [
     1,
     2,
     3
    ],
    "combien",
-   "3_cadeau",
+   "1_bonhomme_de_neige",
+   2
+  ],
+  [
+   "De quelle couleur est le livre magique ?",
+   [
+    "#FFD23F",
+    "#9B59D0",
+    "#E8413C"
+   ],
+   "couleur",
+   "7_livre",
+   1
+  ],
+  [
+   "Où est le balai ?",
+   [
+    "4_balai",
+    "5_cadeau",
+    "7_livre"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Combien de baguettes magiques ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "8_baguette",
+   1
+  ],
+  [
+   "De quelle couleur est le sapin ?",
+   [
+    "#E8413C",
+    "#2F7FD8",
+    "#3CC85A"
+   ],
+   "couleur",
+   "3_sapin",
+   2
+  ],
+  [
+   "Où est le chaudron ?",
+   [
+    "3_sapin",
+    "6_chaudron",
+    "2_hibou"
+   ],
+   "img",
+   null,
    1
   ]
  ],
@@ -137,5 +123,40 @@
   "8_baguette",
   "6_chaudron",
   "7_livre"
- ]
+ ],
+ "quiz_format": "question, choix (couleurs hex | personnages | nombres), type couleur|img|combien, personnage montré, index bonne réponse. Toujours 3 choix en IMAGES (règle d'Ivan, 12 déc.). Couleurs à vérifier sur les images d'Ivan.",
+ "extras": {
+  "1_bonhomme_de_neige_b": [
+   "1_bonhomme_de_neige",
+   "The round snowman takes a deep breath and makes a big funny sneeze, then giggles. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "2_hibou_b": [
+   "2_hibou",
+   "The wise owl looks up at the sky, slowly closes its eyes as if falling asleep, its head nods, then it wakes up with a little start. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "3_sapin_b": [
+   "3_sapin",
+   "The Christmas tree dances happily, swaying from side to side, its lights blinking to the rhythm. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "4_balai_b": [
+   "4_balai",
+   "The magic broom flies fast in a small loop like in a race, then comes back and hovers in the same place. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "5_cadeau_b": [
+   "5_cadeau",
+   "The present box hops up and its lid lifts a little as if something inside wants to peek out, then the lid closes again. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "6_chaudron_b": [
+   "6_chaudron",
+   "The cauldron bubbles happily and a few round colorful candies pop out of its bubbles and fall back inside. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "7_livre_b": [
+   "7_livre",
+   "The magic book opens wide and laughs happily, its pages fluttering. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "8_baguette_b": [
+   "8_baguette",
+   "The magic wand twirls and draws a big swirl of golden sparkles in the air. Then it comes back to the exact same pose as the first frame. It smiles."
+  ]
+ }
 }
