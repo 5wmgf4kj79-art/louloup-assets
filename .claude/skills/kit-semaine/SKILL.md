@@ -15,13 +15,13 @@ But : Ivan reçoit tout ce qu'il doit coller dans Suno, son outil d'images et El
 Structure ~2 min 20, en français simple pour 2-6 ans :
 - `[Intro]` 2 lignes de Loulou qui lancent l'aventure, **sans « 3, 2, 1 »** (règle d'Ivan du 12 déc.) ni « Allô, allô ».
 - `[Chorus]` 4 lignes sur Loulou (« Vole, vole avec Loulou, … »).
-- `[Verse 1]` à `[Verse 4]` : **8 personnages, 2 par couplet**. Chaque personnage = 2 lignes : *adjectif + action* puis *une surprise drôle ou magique + fin de rime*. **Jamais de cri d'animal ni d'onomatopée** (règle d'Ivan du 12 déc. : chantés par une voix humaine, c'est très mal fait). Ex. « Le sapin est joyeux, il danse dans le salon, / Et ses boules s'envolent comme des papillons ! »
+- `[Verse 1]` à `[Verse 4]` : **8 personnages, 2 par couplet**. Chaque personnage = 2 lignes : *adjectif + action* puis *un détail amusant ou étonnant sur lui, qui colle au thème + fin de rime*. **Jamais de cri d'animal ni d'onomatopée** (règle d'Ivan du 12 déc. : chantés par une voix humaine, c'est très mal fait). Structure : « <Personnage> est <adjectif>, il <action>, / <un détail amusant sur lui, qui rime> ! »
 - `[Chorus]` entre les couplets 2 et 3.
 - `[Bridge]` « Tout le monde compte : 5, 4, 3, 2, 1 ! / Tout le monde [action] … / Et maintenant… on chante ! »
 - `[Final Chorus]` 2 lignes du refrain + « Maintenant, petit malin, / Réponds aux questions de Loulou, à la fin ! »
 - Terminer par `[Instrumental outro]` (≈15 s sans voix = musique de fond du quiz).
-- Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, action et surprise (le quiz en dépend).
-- **Créativité (consigne d'Ivan, 6 déc.)** : jamais de description des vêtements ni des couleurs. La 2e ligne de chaque personnage = une petite surprise drôle ou magique (« et s'il cachait un petit dragon tout doux ? », « elle change la neige en caramel »). Le refrain doit faire rêver, pas décrire Louloup. Relire et retravailler les paroles des kits faits d'avance avant de les donner à Ivan (règles du 12 déc. comprises : pas de « 3, 2, 1 » au début, pas de cris).
+- Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, action et détail (le quiz en dépend).
+- **Créativité (consignes d'Ivan, 6 et 12 déc.)** : jamais de description des vêtements ni des couleurs. Des paroles imaginatives qui collent au thème de la semaine. **Règles génériques pour tous les thèmes** : pas forcément de la magie, seulement si le thème s'y prête. Le refrain doit faire rêver, pas décrire Louloup. Relire et retravailler les paroles des kits faits d'avance avant de les donner à Ivan (règles du 12 déc. comprises : pas de « 3, 2, 1 » au début, pas de cris).
 - Style Suno : vérifier qu'il ne ressemble pas à celui de la semaine d'avant (ex. super-héros = synthwave → Noël = electro swing, pas electro-pop).
 
 ## 3. Style Suno
@@ -37,7 +37,7 @@ Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaqu
 ## 5. Texte de la voix off (ElevenLabs, voix « Nolan », Eleven v4, stabilité ~40 %)
 UN seul texte (une seule génération par semaine), modèle : `comptines/espace/reference/voix_off.txt`. Balises d'émotion déjà incluses ([excited], [curious], [happy]…). Une phrase par ligne, avec une courte pause entre chaque.
 1. Quiz : « Coucou les amis ! C'est moi Loulou ! / Tu as bien chanté avec moi <thème> ? / Alors maintenant, c'est l'heure du quiz ! / Ouvre grand tes oreilles ! »
-2. 8 questions qui alternent **adjectif / action / surprise** (« Comment est … ? », « Que fait … ? », « Qui change la neige en caramel ? »), chacune suivie de sa réponse + un encouragement (« Bravo ! », « Super ! », « Bien joué ! »). Jamais de cri d'animal. La 8e commence par « Et la dernière question, … ».
+2. 8 questions qui alternent **adjectif / action / détail de la 2e ligne** (« Comment est … ? », « Que fait … ? », « Qui … ? »), chacune suivie de sa réponse + un encouragement (« Bravo ! », « Super ! », « Bien joué ! »). Jamais de cri d'animal. La 8e commence par « Et la dernière question, … ».
 3. Fin du quiz : « Bravo ! Tu as répondu à toutes les questions ! / La semaine prochaine, on <thème suivant> avec Loulou ! / À très bientôt ! »
 4. Jeu des ombres : « Coucou les amis ! / C'est l'heure du jeu Qui se cache ? / Regarde bien l'ombre et devine qui c'est. » puis pour chaque personnage (dans l'ordre de ton choix, varié) : une question courte (« Qui se cache derrière cette ombre ? », « Et celle-ci, qui est-ce ? ») puis « C'est <personnage> ! » + une petite phrase joyeuse sur lui (jamais de cri).
 5. Fin du jeu : « Bravo ! Tu as trouvé tout le monde ! / Tu es un vrai champion <thème> ! / À très bientôt avec Loulou ! »
@@ -57,7 +57,7 @@ Note dans `kit.md` la liste des 8 questions avec les 2 choix et la bonne répons
 5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.
 
 ## 7. Écrire aussi
-- `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage = sa 1re ligne, sans parler du fond), **`extras` = la 2e action de chaque personnage** (règle d'Ivan : 2 actions par personnage, moins répétitif) : `"<n>_<nom>_b": ["<n>_<nom>", "<action 2 = la surprise de sa 2e ligne>. Then it comes back to the exact same pose as the first frame."]` (modèle : `comptines/super-heros/theme.json`), `quiz` (8 × [question, [2 choix], 'mot'|'img', personnage au centre, index bonne réponse]), `ombres_ordre`.
+- `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage = sa 1re ligne, sans parler du fond), **`extras` = la 2e action de chaque personnage** (règle d'Ivan : 2 actions par personnage, moins répétitif) : `"<n>_<nom>_b": ["<n>_<nom>", "<action 2 = le détail de sa 2e ligne>. Then it comes back to the exact same pose as the first frame."]` (modèle : `comptines/super-heros/theme.json`), `quiz` (8 × [question, [2 choix], 'mot'|'img', personnage au centre, index bonne réponse]), `ombres_ordre`.
 - `comptines/<theme>/paroles.txt` (paroles exactes, servira aux sous-titres).
 - Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
 
