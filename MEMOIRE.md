@@ -38,6 +38,8 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **heures** : vidéo longue toujours 9 h ; un seul Short → 13 h ; 2 Shorts (J3) → 12 h et 16 h ; 3 Shorts (J7) → 9 h, 12 h et 16 h.
 - 12 déc. : **toutes les semaines, 2 ZIP (vidéos longues / Shorts)** comme pour super-héros (« c'est parfait ») ; plus d'envoi vidéo par vidéo (une vidéo seule seulement pour avoir l'avis d'Ivan).
 
+- 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
+
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
 - 12 déc. (soir, session planifiée) : Noël monté et livré en entier (15/15, 2 ZIP) dès la fin de Kaggle ; 3 différences 06/07 avec un monde Noël ; synchro des lèvres à vitesse constante (`sync.seq2`).
 - 12 déc. (après-midi) : nouvel ordre de publication composé par Ivan (longue chaque jour sauf J3/J7) ; livraison en 2 ZIP longues / Shorts avec dates ; super-héros renuméroté et renvoyé ; Noël : 12/12 + décor des ombres, animations Kaggle en cours.
