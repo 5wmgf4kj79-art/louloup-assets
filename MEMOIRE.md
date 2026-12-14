@@ -1,12 +1,12 @@
 # Mémoire de l'agent Louloup (commune à toutes les conversations)
 
 Résumé court. Le détail est dans `STATUT.md` (tableau des thèmes) et `LECONS.md` (tout ce qu'Ivan a validé ou refusé).
-Mise à jour : 12 déc. 2026.
+Mise à jour : 14 déc. 2026.
 
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
-- **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. Reste : avis d'Ivan.
+- **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. 14 déc. : musique « parfaite » ; 2e animation du balai retirée + synchro du début refaite (Chanson seule, Chanson + quiz), renvoyées en petit ZIP. Reste : avis d'Ivan sur le reste.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (monde super-héros) ; 6 et 7 finies le 12 déc. au soir (monde Noël). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
@@ -38,9 +38,11 @@ Mise à jour : 12 déc. 2026.
 - 12 déc. : **heures** : vidéo longue toujours 9 h ; un seul Short → 13 h ; 2 Shorts (J3) → 12 h et 16 h ; 3 Shorts (J7) → 9 h, 12 h et 16 h.
 - 12 déc. : **toutes les semaines, 2 ZIP (vidéos longues / Shorts)** comme pour super-héros (« c'est parfait ») ; plus d'envoi vidéo par vidéo (une vidéo seule seulement pour avoir l'avis d'Ivan).
 
+- 14 déc. : regarder chaque 2e action de personnage (« _b ») image par image avant de l'utiliser ; si l'objet se déforme ou vole dans tous les sens (balai de Noël), garder l'action 1.
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 14 déc. : Noël : 2e animation du balai retirée et synchro du début refaite (Chanson seule + Chanson + quiz), remplacées dans louloup-videos + ZIP des 2 chansons.
 - 12 déc. (soir, session planifiée) : Noël monté et livré en entier (15/15, 2 ZIP) dès la fin de Kaggle ; 3 différences 06/07 avec un monde Noël ; synchro des lèvres à vitesse constante (`sync.seq2`).
 - 12 déc. (après-midi) : nouvel ordre de publication composé par Ivan (longue chaque jour sauf J3/J7) ; livraison en 2 ZIP longues / Shorts avec dates ; super-héros renuméroté et renvoyé ; Noël : 12/12 + décor des ombres, animations Kaggle en cours.
 - 12 déc. : super-héros refait aux règles officielles et livré (15/15, 2 ZIP, 2e voix courte pour le quiz) ; 3 différences 04/05 finies ; textes du kit Noël envoyés à Ivan ; louloup-videos : branche oubliée fusionnée dans main.

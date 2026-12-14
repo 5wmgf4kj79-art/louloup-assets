@@ -102,8 +102,10 @@ else:              # fin instrumentale : 4 amis (2,4 s chacun, 1re action) puis 
     P.append((o, DUR, 'B:bravo', None))
 T = [e[:3] for e in P]; R.T = T; R.FRAMING = {e[:3]: e[3] for e in P if e[3]}
 SEQS = {}
-for e in P:
-    if e[2] == SY: SEQS[e[0]] = sync.seq2(e[0], e[1])   # vitesse constante (règle ultime : ne pas voir la vitesse changer)
+INTRO = (3.80, 6.20, 8.45)   # 14 déc. (Ivan : « retravaille la synchro labiale du tout début ») : méthode V10,
+for e in P:                  # vitesse douce 0,75×-1,5×, bouche fermée dans les pauses, bouche ronde tenue sur « Loulou »
+    if e[2] == SY:
+        SEQS[e[0]] = sync.seq3(e[0], e[1], ronds=[(7.30, 7.86)]) if e[0] in INTRO else sync.seq2(e[0], e[1])
 
 # ---------------- personnages : action 1 puis action 2 (boucles entières de 80 images à 16 i/s)
 def char_img(n, kind, idx):

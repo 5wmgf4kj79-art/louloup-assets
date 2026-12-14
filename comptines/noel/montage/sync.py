@@ -42,3 +42,52 @@ def seq2(a, b, S0=14, S1=89, vmax=1.5, vmin=0.75):
     out = [max(0, min(118, x)) for x in out]
     vv = np.clip((DB[A:A + N] + 50) / 25, 0, 1); m = np.clip((OP - 490) / 200, 0, 1)
     return out, float(np.corrcoef(vv, m[out])[0, 1]), v
+
+# ---------------- 14 déc. (Ivan : « retravaille un peu la synchro labiale du tout début ») ----------------
+# seq2 (vitesse constante) suivait mal la voix PARLÉE de l'intro (corrélation 0,2 / 0,35 / -0,2) : la bouche se fermait
+# pendant la voix (images 51-52, 63-64, 75-77 du clip) et restait ouverte dans les pauses.
+# seq3 = méthode V10 validée (Sous la mer, natif2) : vitesse qui change DOUCEMENT (accélération ≤ 1/8 d'image par image,
+# 0,75×-1,5×), toujours vers l'avant, images entières, cible avancée d'1 image, bouche ronde TENUE sur « Loulou »
+# (images rondes 78-87 de 5_chante Noël, vitesse jusqu'à 0,375× seulement là).
+# Ouverture de la bouche de 5_chante (Noël) notée à l'œil sur la planche des bouches (0 fermée … 1 grande ouverte) :
+OUV_CHANTE = np.zeros(121)
+for (i0, i1), o in {(14, 14): .8, (15, 21): .7, (22, 35): .95, (36, 38): .8, (39, 45): .95, (46, 49): .7, (50, 50): .5,
+                    (51, 52): .25, (53, 59): .7, (60, 60): .5, (61, 61): .4, (62, 62): .3, (63, 64): .12, (65, 73): .95,
+                    (74, 74): .6, (75, 77): .3, (78, 87): .6, (88, 88): .4, (89, 89): .3, (90, 90): .12}.items():
+    OUV_CHANTE[i0:i1 + 1] = o
+ROND_CHANTE = set(range(78, 88))
+
+def seq3(a, b, ronds=(), Q=8):
+    """ronds = [(t0, t1)] : mots en « ou / o » (bouche ronde tenue). Renvoie (images, corrélation, vitesse moyenne)."""
+    f0 = int(round(a * 24)); n = int(round(b * 24)) - f0
+    db = DB[f0:f0 + n + 1]
+    c = np.where(db < -33, 0.0, 0.5 + 0.5 * np.clip((db + 30) / 12, 0, 1))      # pause = bouche fermée
+    c = np.convolve(np.pad(c, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
+    c = c[1:n + 1]                                                               # une image d'avance
+    zone = np.array([any(t0 <= (f0 + t) / 24 < t1 for t0, t1 in ronds) for t in range(n)])
+    QS = np.arange(0, 118 * Q + 1); iq = np.round(QS / Q).astype(int); oq = OUV_CHANTE[iq]
+    rok = np.isin(iq, list(ROND_CHANTE))
+    VS = np.arange(3, 13); NQ, NV = len(QS), len(VS); INF = 1e18
+    def loc(t):
+        x = 10 * (oq - c[t]) ** 2 + 10 * np.clip(oq - c[t] - 0.15, 0, None)
+        if zone[t]: x = x * 0.2 + np.where(rok, 0, 20.0)
+        return x
+    cost = np.repeat(loc(0)[:, None], NV, 1) + 0.01 * (VS[None] - Q) ** 2 + np.where(VS[None] >= 6, 0, 50)
+    back = np.zeros((n, NQ, NV), np.int8)
+    for t in range(1, n):
+        new = np.full((NQ, NV), INF); arg = np.zeros((NQ, NV), np.int8)
+        for j, v in enumerate(VS):
+            for acc in (-1, 0, 1):
+                jp = j - acc
+                if not 0 <= jp < NV: continue
+                src = np.full(NQ, INF); src[v:] = cost[:NQ - v, jp]
+                tot = src + (0.03 if acc else 0) + 0.01 * (v - Q) ** 2 + (0 if v >= 6 or zone[t] else 50)
+                m = tot < new[:, j]; new[m, j] = tot[m]; arg[m, j] = acc
+        cost = new + loc(t)[:, None]; back[t] = arg
+    qi, j = np.unravel_index(np.argmin(cost), cost.shape); qs = []
+    for t in range(n - 1, -1, -1):
+        qs.append(QS[qi])
+        if t: acc = back[t, qi, j]; qi -= VS[j]; j -= acc
+    path = np.round(np.array(qs[::-1]) / Q).astype(int)
+    vit = (path[-1] - path[0]) / max(n - 1, 1)
+    return [int(p) for p in path], float(np.corrcoef(OUV_CHANTE[path], c)[0, 1]), vit
