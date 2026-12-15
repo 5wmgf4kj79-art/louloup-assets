@@ -27,7 +27,7 @@ Ivan ouvre plusieurs conversations avec cet agent. Elles doivent toutes avoir **
 ## Où sont les choses
 - `comptines/<theme>/depot/` : fichiers déposés par Ivan (voir la liste dans la skill `kit-semaine`).
 - `comptines/<theme>/` : tout ce que tu produis pour ce thème (transcriptions, détourages, animations).
-- **Versions finales validées = inspiration, jamais modèle à copier** (règle d'Ivan du 12 déc.) : `comptines/espace/`, `comptines/sous-la-mer/` (paroles et musique), `comptines/super-heros/` (montage de la Chanson seule v6, « parfait »). Chaque chanson et chaque parole sont différentes : construis le montage à partir de la nouvelle chanson (son rythme, ses phrases, ses personnages), en t'inspirant de ce qui a été validé.
+- **Versions finales validées = inspiration, jamais modèle à copier** (règle d'Ivan du 12 déc.) : `comptines/espace/`, `comptines/sous-la-mer/` (paroles et musique), `comptines/super-heros/` (montage de la Chanson seule v6, « parfait »), `comptines/noel/` (Chanson seule validée le 15 déc., « vraiment parfait » : la plus récente). Chaque chanson et chaque parole sont différentes : construis le montage à partir de la nouvelle chanson (son rythme, ses phrases, ses personnages), en t'inspirant de ce qui a été validé.
 - `outils/montage/` : outils de montage validés. Tu les réutilises et tu les adaptes à la chanson de la semaine.
 - `outils/sons/` : bruitages libres (bibliothèque de 83 sons + catalogue de 3 504 sons BigSoundBank).
 - `notebooks/` + `.github/workflows/` : robot Kaggle (GPU gratuit) piloté par des fichiers `runs/*.json`.
@@ -45,7 +45,7 @@ Ivan travaille surtout depuis son téléphone. Il peut joindre ses images et MP3
 - Dans les textes pour Suno et la voix off : écrire **« Loulou »** (sans p, sinon la voix prononce le p). « Louloup » partout ailleurs (titres, écran).
 - Faire uniquement ce qui est demandé. Une remarque « pour la prochaine fois » = l'ajouter à `LECONS.md`, pas refaire la semaine.
 - Nouveau type d'écran ou gros changement visuel : faire une maquette et demander avant.
-- Si un fichier manque ou si tu hésites : ne pas inventer. Écris la question dans `STATUT.md` et préviens Ivan par notification.
+- Si un fichier manque ou si tu hésites : ne pas inventer. Écris la question dans `STATUT.md` et préviens Ivan (notification seulement si c'est vraiment nécessaire : Ivan, 14 déc.).
 
 ## Comment vérifier ton travail
 Rien n'est fini tant que la skill `controle-qualite` n'est pas passée : planches d'images extraites des vidéos aux moments clés, regardées une par une, durées vérifiées avec ffprobe, lèvres de Louloup = voix.

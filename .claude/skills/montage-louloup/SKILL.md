@@ -7,7 +7,7 @@ description: Dès que tous les fichiers d'Ivan sont là (sans attendre le samedi
 
 **Relis d'abord `LECONS.md`** (règles validées par Ivan). Les scripts de `outils/montage/` sont tes outils : tu les réutilises et tu les adaptes. **Les versions finales validées (espace, Sous la mer, super-héros v6) sont une inspiration, pas un modèle à copier** (règle d'Ivan du 12 déc.) : chaque chanson est différente, construis le montage à partir de la nouvelle chanson. Prends ton temps : tu as la journée.
 
-**Liste des 15 publications à livrer (Ivan, 5 déc. ; ne jamais en oublier : le 12 déc., les 4 « 3 différences » avaient été oubliées)** : 01 Chanson seule · 02 3 différences (longue) · 03 Short quiz 1 · 04 Short ombres 1 · 05 Chanson + quiz · 06 3 différences (longue) · 07-08 Short quiz 2 + ombres 2 · 09 Qui se cache ? · 10-11 2 Shorts 3 différences · 12-13 Short quiz 3 + ombres 3 · 14-15 Short quiz 4 + ombres 4. **Les 4 vidéos 3 différences (02, 06, 10, 11) se font avec la skill `jeu-differences`, en même temps que le reste.** + 15 miniatures + `TEXTES_YOUTUBE.md` (skill `miniatures-textes`).
+**Liste des 15 publications à livrer (ordre d'Ivan du 12 déc. ; ne jamais en oublier : le 12 déc., les 4 « 3 différences » avaient été oubliées)** : 01 Chanson seule · 02 Short quiz 1 · 03 3 différences 1 (longue) · 04 Short 3 différences 1 · 05 Short quiz 2 · 06 Short ombres 1 · 07 Chanson + quiz · 08 Short ombres 2 · 09 3 différences 2 (longue) · 10 Short 3 différences 2 · 11 Qui se cache ? · 12 Short quiz 3 · 13 Short ombres 3 · 14 Short quiz 4 · 15 Short ombres 4 (noms exacts : skill `miniatures-textes`). **Les 4 vidéos 3 différences (03, 04, 09, 10) se font avec la skill `jeu-differences`, en même temps que le reste.** + 15 miniatures + `TEXTES_YOUTUBE.md` (skill `miniatures-textes`).
 
 **Formats validés par Ivan (4 déc., sous la mer) = la référence à reproduire chaque semaine** : Chanson seule V10, Shorts quiz V2 et ombres V1, jeu des 3 différences (skill `jeu-differences`). Scripts de référence : `comptines/sous-la-mer/montage/` (`render_chanson_v10.py`, `render_shorts_mer.py`) + `outils/lipsync/greffe/natif2.py`.
 
@@ -49,7 +49,8 @@ Les personnages d'Ivan et leurs animations Kaggle sont maintenant **sur fond ver
 - Faire une planche des 8 (en couleur + en ombre) et la regarder.
 
 ## 4. Chanson seule — recette V10 (VALIDÉE par Ivan le 4 déc. : « j'adore, c'est très très bien »)
-Script : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre_moitie.py`) et adapter les constantes. Ordre de travail :
+**Dernière Chanson seule validée : Noël (15 déc., « vraiment parfait »)** : `comptines/noel/montage/chanson_noel.py` + `sync.py` (`seq3` pour les phrases parlées-chantées du début). Le nouveau style (11 déc. : Louloup chante peu, gestes de ses 7 clips) et la règle d'or de la bouche (`5_chante` par défaut) **priment** sur la recette V10 ci-dessous, gardée pour ses outils (bouche ronde, contrôles).
+Script V10 : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre_moitie.py`) et adapter les constantes. Ordre de travail :
 
 **4.1 Audio**
 - Retirer la phrase du quiz (« Maintenant, petit malin… ») : `CUT0` (début de la phrase) → `CUT1` (début de l'instrumental), `atrim` + `acrossfade=d=0.25`, fondu de sortie 2,5 s.
@@ -73,7 +74,7 @@ Script : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `rendre
 - Mesurer la forme de la bouche de chaque image des clips : `forme_bouche.py` (largeur/hauteur de l'intérieur ; petit = rond) → **regarder la planche** et noter les vraies séries rondes yeux ouverts (`ROND_OK` ; sous la mer : `5_chante` 78-87, `7_parle_ecoute` 35-37 et 72-74). C'est propre à chaque tenue.
 - Trajet dans le clip par programmation dynamique : toujours vers l'avant, positions entières (JAMAIS de fondu ni d'image fabriquée), vitesse 0,75×-1,5× qui change doucement (±1/8 d'image par image), cible avancée d'1 image.
 - **Mots en « ou / o » (`LOULOUP_MOTS_RONDS`, ex. Loulou, plongeon, glouglou) : bouche ronde TENUE pendant tout le mot**, bien visible : dans ces zones seules les images `ROND_OK` sont permises, vitesse jusqu'à 0,375× (seulement là). Un plan qui contient un mot rond prend le clip qui a assez d'images rondes ; deux plans de suite sur le même clip → le 2e en **miroir**. Mot rond très long sans assez d'images (ex. « Glouglou, glouglou ») : série ronde jouée au ralenti en plan moyen, sans les images où il cligne des yeux.
-- Plans qui se suivent : alterner `5_chante` / `7_parle_ecoute` (sauf plans forcés).
+- Clip : `5_chante` par défaut ; `7_parle_ecoute` seulement si la phrase tient dans sa zone bouche (règle d'or de la bouche, 12 déc.).
 - Variables : `LOULOUP_WORK`, `LOULOUP_VOCALS`, `LOULOUP_MOTS_RONDS`, `LOULOUP_NATIF_OUT`. Le script affiche la corrélation par plan et « rond tenu (n, n) » pour chaque mot rond : tout plan < 0,5 → le passer en `D:` ou `F:`.
 
 **4.4 Contrôles avant rendu complet**

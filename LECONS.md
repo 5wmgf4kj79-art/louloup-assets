@@ -52,7 +52,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Louloup sur le décor (échelle 0,82 du cadre 640×368 → 1574×905, centré, remonté de 130 px).
 - Une coupe à chaque phrase chantée, chaque plan démarre bouche qui bouge : `5_chante` (départ image 14) ; `7_parle_ecoute` (départ 33) seulement selon la règle d'or de la bouche.
 - **Toute la chanson calée sur la voix isolée** (règle d'Ivan du 12 déc.) : `demucs --two-stems=vocals` sur chanson.mp3, puis repérer quand la voix est présente. Quand Louloup est à l'écran : dès que la voix démarre, il a déjà la bouche qui bouge et regarde la caméra (jamais bouche fermée pendant qu'il chante) ; quand la voix s'arrête (musique seule), bouche fermée, il danse ou se balance. Vérifier sur la voix isolée que la bouche bouge pendant toute la phrase (règle d'or de la bouche). Contrôle qualité : % d'images où bouche qui bouge = voix présente.
-- **Changement de plan à chaque coupe** : large (1,0), moyen (×1,3 centré sur le corps), gros plan (×1,8 sur la tête, rare : ~3 fois). Jamais 2 fois le même cadrage de suite. Zoom lent +5 % pendant chaque plan.
+- **Changement de plan à chaque coupe** : large (1,0) et moyen (×1,25-1,3 centré sur le corps) ; **plus jamais de gros plan ×1,8** (Ivan, 3 déc. : « gros zooms = image horrible »). Jamais 2 fois le même cadrage de suite. Zoom lent +5 % pendant chaque plan.
 - Couplets : chaque personnage incrusté sur le décor de la chanson (fond vert, `chars.py`, depuis Sous la mer). Pont : alternance rapide.
 - **2 actions par personnage** (règle d'Ivan, 9 et 12 déc.) : moins répétitif. Action 1 = sa 1re ligne, action 2 = le détail de sa 2e ligne. Enchaînées sans coupure (même image au début et à la fin), même cadrage. Prévoir dès le kit (`extras` de theme.json).
   **Mais regarder chaque action 2 (« _b ») image par image avant de l'utiliser** (Ivan, 14 déc.) : si elle déforme ou fait tourner l'objet dans tous les sens (manche du balai de Noël qui vole partout = « horrible, trop bizarre »), ne pas l'utiliser : le personnage garde son action 1 sur ses 2 lignes.
@@ -71,7 +71,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 - Écran : décor flouté et assombri, question jaune en haut, Louloup **en miroir** en bas à gauche (tourné vers les réponses), réponses en **3 images** (jamais de mot à lire), rond blanc du compte à rebours (chiffre rouge). Réponse : bonne en vert avec coche, mauvaise assombrie.
 - **Quiz = comme Sous la mer (Ivan, 12 déc., partout : Shorts ET vidéo longue)** : 8 questions concrètes pour un enfant qui ne sait pas lire, réponse visible à l'écran parmi **3 images** : « De quelle couleur est… ? » (3 ronds de couleur), « Combien de… ? » (1, 2, 3 avec points), « Où est… ? » (3 personnages). Jamais « Comment est… ? » avec des mots (rapide / endormi), jamais de cri, jamais de question qui renvoie à la chanson. La bonne réponse change de place.
 - **Synchro labiale par clip** : pour chaque phrase de voix off, la zone où la bouche bouge dure exactement la phrase (vitesse ajustée, sans que ça se voie : règle ultime), la voix démarre pile au début de la zone. Règle d'or de la bouche : si la question ne tient pas dans la zone sans fermeture de `7_parle_ecoute`, prendre `5_chante`. La timeline s'adapte aux clips, pas l'inverse.
-- Question = `7_parle_ecoute` (main à l'oreille) → compte à rebours **7 s** (tic chaque seconde) : `2_montre` puis `3_reflechit_pouce` 2→70 pour que **le pouce se lève pile au ding** → 70→118 → réponse avec `5_chante`.
+- Question = clip qui parle (`7_parle_ecoute`, main à l'oreille, seulement si la phrase tient dans sa zone bouche ; sinon `5_chante` : règle d'or) → compte à rebours **7 s** (tic chaque seconde) : `2_montre` puis `3_reflechit_pouce` 2→70 pour que **le pouce se lève pile au ding** → 70→118 → réponse avec `5_chante`.
 - Fin : « Bravo… » + annonce du thème suivant (chante + parle), puis `4_applaudit_saute` + « Bravo ! À bientôt ! ».
 - Musique de fond : fin instrumentale de la chanson en boucle à 0,22.
 - Scripts : `render_quiz.py` (moteur) + `render_quiz2.py` (plan de Louloup) + `plan_lou.py`.
@@ -82,7 +82,7 @@ Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle
 
 ## Shorts (validés)
 - 1080×1920, ~36-41 s, 2 questions (ou 2 ombres) chacun, compte à rebours 5 s, Louloup face caméra en bas (pas de miroir).
-- Quiz : « Le quiz de Louloup » en haut ; accroche « C'est l'heure du quiz ! Ouvre grand tes oreilles ! » (couper « Alors maintenant ») ; questions sans numéro (couper « Et la dernière question ») ; fin « À très bientôt ! » + applaudit.
+- Quiz : « Le quiz de Louloup » en haut ; accroche « C'est l'heure du quiz ! Ouvre grand tes yeux ! » (texte des kits depuis le 12 déc. ; les anciennes voix disaient « oreilles ») (couper « Alors maintenant ») ; questions sans numéro (couper « Et la dernière question ») ; fin « À très bientôt ! » + applaudit.
 - Ombres : « Qui se cache ? » + rond de lumière ; accroche du jeu ; fin « À très bientôt avec Loulou ! ».
 - Scripts : `render_shorts.py`, `render_shorts_ombres.py`.
 

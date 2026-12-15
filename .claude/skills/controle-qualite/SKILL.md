@@ -9,7 +9,7 @@ Ivan a dit : « ne bâcle pas ». Il vérifie à la fin, mais il ne doit trouver
 
 1. **Durées et format** : `ffprobe` → durée attendue (± 5 s par rapport à l'espace, sauf raison), 1920×1080 ou 1080×1920, 24 i/s, audio présent.
 2. **Planche des moments clés** (extraire avec ffmpeg `-ss t -frames:v 1`, assembler en grille, **la regarder**) :
-   - chanson : carton titre, 1er refrain (plan large / moyen / gros plan), chaque couplet (bon personnage pendant son couplet), pont, défilé final ;
+   - chanson : carton titre, 1er refrain (plan large / moyen, jamais de gros plan ×1,8), chaque couplet (bon personnage pendant son couplet), pont, défilé final ;
    - quiz : le fondu, « C'est l'heure du quiz ! », chaque question (texte lisible, bonnes cartes), un compte à rebours, chaque réponse (bonne en vert, la bonne !), la fin ;
    - jeu : chaque ombre, chaque révélation (nom juste), la fin ;
    - Shorts : accroche, questions, réponses, fin. **Question test : « un enfant qui n'a jamais vu la chanson peut-il répondre en regardant l'écran ? »** (le sujet est montré, la bonne réponse est parmi 3 images, couleur = vraie couleur du personnage, compte animé sur « un, deux, trois »). Accroche ≤ 5 s, aucun renvoi à la vidéo longue.

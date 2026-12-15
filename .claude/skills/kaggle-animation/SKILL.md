@@ -17,7 +17,7 @@ Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…
     "params": {"COMPTINE": "<theme>"}}
    ```
 2. Le workflow `.github/workflows/kaggle.yml` envoie le notebook à Kaggle (`kaggle kernels push`, secret `KAGGLE_API_TOKEN`, utilisateur `navi1492`) et écrit `runs/en_cours/<theme>_anim.json`.
-3. `.github/workflows/kaggle-suivi.yml` (toutes les 30 min) regarde l'état ; quand c'est fini il publie la sortie en **release GitHub** `res-<slug>` et déplace la demande dans `runs/fini/`.
+3. `.github/workflows/kaggle-suivi.yml` (toutes les 30 min en théorie, mais le cron de GitHub passe rarement : le lancer à la main en workflow_dispatch toutes les 10 min) regarde l'état ; quand c'est fini il publie la sortie en **release GitHub** `res-<slug>` et déplace la demande dans `runs/fini/`.
 4. La release s'appelle `res-<theme>_anim-<date>` ; tu la télécharges via l'API REST GitHub (`curl -L` sur l'URL de l'asset ; `gh release` en GraphQL ne marche pas ici), tu décompresses dans `comptines/<theme>/anim/` : `louloup/<clip>.mp4` (7 clips fond vert 640×368, 121 images) et `personnages/<n>.mp4` (768×432, 81 images à 16 i/s, boucle parfaite).
 
 ## Le notebook
@@ -27,7 +27,7 @@ Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…
 - Les 7 clips maîtres sont dans `notebooks/maitres/`.
 
 ## Si ça bloque
-- En file d'attente > 12 h : prévenir Ivan par notification ; plan B = il ouvre le notebook sur kaggle.com et clique « Run All » en session interactive (PC allumé, navigateur ouvert).
+- En file d'attente > 12 h : **relancer soi-même** la demande (workflow kaggle-lancer en workflow_dispatch avec run_file), pas besoin d'Ivan (8 déc.). Seulement si ça bloque encore : un seul message à Ivan (plan B : il ouvre le notebook sur kaggle.com et clique « Run All »).
 - Erreur mémoire GPU : garder `--lowvram`, 640×368, cache_device cpu.
 - Fond néon / clip trop court : prompts 604/605 neutres, length 121.
 - ComfyUI tué par l'arrêt d'une cellule : le lancer avec `start_new_session=True`.
