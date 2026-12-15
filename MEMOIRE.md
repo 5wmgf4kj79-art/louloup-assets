@@ -8,14 +8,14 @@ Mise à jour : 15 déc. 2026.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
 - **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. 14 déc. : musique « parfaite » ; 2e animation du balai retirée + synchro du début refaite (Chanson seule, Chanson + quiz), renvoyées le 14 déc. dans les 2 ZIP complets (longues 361 Mio / Shorts 76 Mio). **15 déc. : chanson « vraiment parfait, bravo » (validée).** Reste : avis d'Ivan sur le reste.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
-- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4 et 5 finies le 12 déc. (monde super-héros) ; 6 et 7 finies le 12 déc. au soir (monde Noël). 2 longues + 2 Shorts par semaine.
+- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4/5 (super-héros) et 6/7 (Noël) **à refaire** (15 déc.) : Louloup plongeur + anciens mondes au lieu de tout en Noël / super-héros. Question à Ivan : 20 min avec différences qui reviennent, ou ~10 jeux sans répétition ; refaire aussi super-héros ? 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
 - Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; prochain thème à recevoir : orchestre (kit à réécrire avant).
 
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
 - 4 déc. : sur « ou / o » (Loulou, plongeon), bouche ronde tout le mot.
-- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues + 2 Shorts (J2 et J5, ordre du 12 déc.), avec un monde fait des personnages de la semaine (12 déc.). Leur voix off est générée une fois pour toutes (2 déc.) : rien à ajouter dans la voix off de la semaine (confirmé par Ivan le 12 déc.).
+- 5 déc. : 15 publications par semaine, fichiers numérotés 01 → 15 ; **ne jamais oublier les 4 « 3 différences »** : 2 longues + 2 Shorts (J2 et J5, ordre du 12 déc.), avec **uniquement les personnages de la semaine et Louloup en tenue de la semaine, partout** (jeux, écran de début/fin, Shorts, miniatures ; Ivan 15 déc.). Leur voix off est générée une fois pour toutes (2 déc.) : rien à ajouter dans la voix off de la semaine (confirmé par Ivan le 12 déc.).
 - 12 déc. : livraison au PC d'Ivan = **2 ZIP : 5 vidéos longues / 10 Shorts**, dans l'ordre avec les dates dans les noms (`outils/livraison/zip_longues_shorts.py`) ; remplace « un seul ZIP » du 5 déc.
 - 5 déc. : jamais d'objet dessiné dans la main de Louloup ; jamais Louloup au micro ni costume du professeur.
 - 5 déc. : jamais de marque (Avengers, Marvel, Harry Potter) ; proposer 2 options quand Ivan refuse une idée.
@@ -42,6 +42,7 @@ Mise à jour : 15 déc. 2026.
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 15 déc. : erreur trouvée par Ivan : 3 différences Noël avec Louloup plongeur et les anciens mondes (poisson, pieuvre) ; causes notées dans LECONS ; règle « tout de la semaine, partout ».
 - 15 déc. : Ivan valide la chanson de Noël corrigée (« vraiment parfait, bravo ») ; synchro du début `seq3` validée.
 - 14 déc. : Noël : 2e animation du balai retirée et synchro du début refaite (Chanson seule + Chanson + quiz), remplacées dans louloup-videos ; accès au PC refusé (carte), renvoi des 2 ZIP complets.
 - 12 déc. (soir, session planifiée) : Noël monté et livré en entier (15/15, 2 ZIP) dès la fin de Kaggle ; 3 différences 06/07 avec un monde Noël ; synchro des lèvres à vitesse constante (`sync.seq2`).
