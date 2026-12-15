@@ -25,9 +25,9 @@ SEMAINES = {'sous-la-mer': SHORTS,
             # personnages debout en bas de l'image : images remontées + Louloup un peu plus petit et plus bas (sinon il cache les différences)
             'super-heros': {1: dict(SHORTS[1], jeu='plan_video_04.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
                             2: dict(SHORTS[2], jeu='plan_video_05.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))},
-            # Noël (ven. 25 et lun. 28 déc.) : même mise en page que super-héros, 1er jeu = monde Noël
-            'noel': {1: dict(SHORTS[1], jeu='plan_video_06.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
-                     2: dict(SHORTS[2], jeu='plan_video_07.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))}}
+            # Noël (ven. 25 et lun. 28 déc.) : même mise en page que super-héros ; 15 déc. : jeux tout Noël, 1er jeu de chaque Short
+            'noel': {1: dict(SHORTS[1], jeu='plan_video_06.json:3', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
+                     2: dict(SHORTS[2], jeu='plan_video_07.json:1', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))}}
 
 def lou(clip, i, miroir):
     cap = cv2.VideoCapture(HD + clip + '.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES, i); ok, f = cap.read()
