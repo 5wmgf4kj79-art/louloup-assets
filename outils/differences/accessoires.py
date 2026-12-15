@@ -1,0 +1,139 @@
+"""Différences « créatives » (Ivan, 15 déc. : « sois créatif sur les différences », ex. 3 boules de Noël sur le sapin) :
+petits détails dessinés sur un personnage (lunettes, moustache, bonnet de Noël, nœud, boules), une partie du personnage
+qui change de couleur (écharpe, potion, ruban…), et un élément du décor qui change (le feu devient bleu, la lune jaune…).
+Style dessin animé : formes pleines, contour foncé, reflet blanc. Tout est dessiné en ×4 puis réduit (bords nets)."""
+import numpy as np, cv2
+from PIL import Image, ImageDraw
+
+SS = 4                      # suréchantillonnage
+CONTOUR = (45, 28, 20, 255)
+
+def _canvas(im):
+    return Image.new('RGBA', (im.width * SS, im.height * SS), (0, 0, 0, 0))
+
+def _finish(im, layer):
+    layer = layer.resize(im.size, Image.LANCZOS); out = im.copy(); out.alpha_composite(layer); return out
+
+def lunettes(im, yeux, r):
+    """Lunettes rondes noires (comme Louloup). yeux = [(u, v), (u, v)] (0-1 dans l'image), r = rayon / largeur image."""
+    L = _canvas(im); d = ImageDraw.Draw(L); W, H = L.size; R = r * W; ep = max(6, int(R * 0.24))
+    pts = [(u * W, v * H) for u, v in yeux]
+    for x, y in pts:
+        d.ellipse((x - R, y - R, x + R, y + R), fill=(200, 230, 255, 55), outline=(20, 20, 25, 255), width=ep)
+        d.arc((x - R * 0.62, y - R * 0.62, x + R * 0.62, y + R * 0.62), 200, 250, fill=(255, 255, 255, 200), width=max(3, ep // 2))
+    (x1, y1), (x2, y2) = pts
+    a = np.arctan2(y2 - y1, x2 - x1); ca, sa = np.cos(a), np.sin(a)
+    p1 = (x1 + ca * R, y1 + sa * R); p2 = (x2 - ca * R, y2 - sa * R); mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 - R * 0.18)
+    d.line([p1, mid, p2], fill=(20, 20, 25, 255), width=ep, joint='curve')
+    return _finish(im, L)
+
+def moustache(im, u, v, w):
+    """Moustache en guidon : 2 traits de pinceau épais au centre, fins et recourbés vers le haut au bout. Centre (u, v), largeur w."""
+    L = _canvas(im); d = ImageDraw.Draw(L); W, H = L.size; cx, cy = u * W, v * H; half = w * W / 2
+    lw = max(5, half * 0.06)
+    for couche in (0, 1):                                     # 0 = contour foncé, 1 = remplissage
+        for s in (-1, 1):
+            for t in np.linspace(0, 1, 90):
+                x = cx + s * half * (0.06 + 0.80 * t)
+                y = cy + half * 0.16 * np.sin(np.pi * min(t / 0.75, 1)) - half * 0.10 * t - half * 0.55 * max(0.0, t - 0.72) ** 1.4 * 3
+                r = half * (0.21 * (1 - t) ** 0.8 + 0.035)
+                if couche == 0: r += lw
+                c = CONTOUR if couche == 0 else (82, 50, 28, 255)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=c)
+    return _finish(im, L)
+
+def bonnet(im, u, v, w, pente=-18):
+    """Bonnet de Noël rouge (bord blanc + pompon), bord du bas centré en (u, v), largeur w."""
+    B = Image.new('RGBA', (1000, 900), (0, 0, 0, 0)); d = ImageDraw.Draw(B); lw = 18
+    d.polygon([(150, 700), (850, 700), (720, 300), (560, 120), (300, 330)], fill=(214, 40, 48, 255), outline=CONTOUR)
+    d.line([(150, 700), (300, 330), (560, 120), (720, 300), (850, 700)], fill=CONTOUR, width=lw, joint='curve')
+    d.line([(560, 120), (760, 210)], fill=(214, 40, 48, 255), width=90)          # pointe qui retombe
+    d.ellipse((700, 140, 860, 300), fill=(250, 250, 250, 255), outline=CONTOUR, width=lw)   # pompon
+    d.rounded_rectangle((90, 620, 910, 790), 80, fill=(250, 250, 250, 255), outline=CONTOUR, width=lw)  # bord blanc
+    B = B.rotate(pente, resample=Image.BICUBIC, expand=True)
+    L = _canvas(im); W, H = L.size; bw = int(w * W); bh = int(B.height * bw / B.width); B = B.resize((bw, bh), Image.LANCZOS)
+    L.alpha_composite(B, (int(u * W - bw / 2), int(v * H - bh * 0.80)))
+    return _finish(im, L)
+
+def noeud(im, u, v, w, couleur=(220, 38, 50, 255)):
+    """Nœud de ruban (2 boucles + 2 pans), centré en (u, v), largeur w."""
+    B = Image.new('RGBA', (1000, 700), (0, 0, 0, 0)); d = ImageDraw.Draw(B); lw = 18
+    for s in (-1, 1):
+        d.polygon([(500, 330), (500 + s * 380, 120), (500 + s * 450, 330), (500 + s * 380, 520)], fill=couleur, outline=CONTOUR)
+        d.line([(500, 330), (500 + s * 380, 120), (500 + s * 450, 330), (500 + s * 380, 520), (500, 330)], fill=CONTOUR, width=lw, joint='curve')
+        d.polygon([(500, 360), (500 + s * 120, 680), (500 + s * 230, 620)], fill=couleur, outline=CONTOUR)
+        d.line([(500, 360), (500 + s * 120, 680), (500 + s * 230, 620), (500, 360)], fill=CONTOUR, width=lw)
+    d.ellipse((410, 250, 590, 420), fill=couleur, outline=CONTOUR, width=lw)
+    d.ellipse((440, 275, 500, 320), fill=(255, 255, 255, 150))
+    L = _canvas(im); W, H = L.size; bw = int(w * W); bh = int(B.height * bw / B.width); B = B.resize((bw, bh), Image.LANCZOS)
+    L.alpha_composite(B, (int(u * W - bw / 2), int(v * H - bh * 0.47)))
+    return _finish(im, L)
+
+def boules(im, pts, r, couleurs=((236, 72, 153), (147, 51, 234), (250, 250, 250))):
+    """Boules de Noël (avec attache dorée et reflet) aux points pts (u, v), rayon r (fraction de la hauteur)."""
+    L = _canvas(im); d = ImageDraw.Draw(L); W, H = L.size; R = r * H; lw = max(5, int(R * 0.12))
+    for k, (u, v) in enumerate(pts):
+        x, y = u * W, v * H; c = couleurs[k % len(couleurs)]
+        d.rectangle((x - R * 0.28, y - R * 1.22, x + R * 0.28, y - R * 0.85), fill=(240, 190, 60, 255), outline=CONTOUR, width=lw)
+        d.ellipse((x - R, y - R, x + R, y + R), fill=c + (255,), outline=CONTOUR, width=lw)
+        d.ellipse((x - R * 0.55, y - R * 0.6, x - R * 0.05, y - R * 0.2), fill=(255, 255, 255, 190))
+    return _finish(im, L)
+
+DESSINS = {'lunettes': lunettes, 'moustache': moustache, 'bonnet': bonnet, 'noeud': noeud, 'boules': boules}
+
+def ajoute(im, det):
+    """det = (nom, paramètres) -> image du personnage avec le détail. Paramètre `pad` (fraction de la hauteur) :
+    marge transparente ajoutée en haut quand le détail dépasse (bonnet) ; l'image rendue est alors (1 + pad) fois plus haute."""
+    nom, kw = det; kw = dict(kw); pad = kw.pop('pad', 0)
+    if pad:
+        P = int(round(im.height * pad)); big = Image.new('RGBA', (im.width, im.height + P), (0, 0, 0, 0)); big.alpha_composite(im, (0, P))
+        f = lambda v: (v * im.height + P) / big.height
+        if 'v' in kw: kw['v'] = f(kw['v'])
+        for k in ('yeux', 'pts'):
+            if k in kw: kw[k] = [(u, f(v)) for u, v in kw[k]]
+        if 'r' in kw and nom == 'boules': kw['r'] = kw['r'] * im.height / big.height
+        im = big
+    return DESSINS[nom](im, **kw)
+
+# ---------------------------------------------------------------- couleur d'une partie / d'un élément du décor
+def masque_teinte(rgb, alpha, h, smin=0.35, vmin=0.25, smax=1.01, box=None, poly=None, vmax=1.01):
+    """Masque des pixels dont la teinte (degrés) est dans h=(a, b) (a > b = passe par 0), saturation >= smin.
+    box = (x0, y0, x1, y1) en pixels pour limiter la zone."""
+    hsv = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2HSV)
+    a, b = h; hh = hsv[..., 0]
+    inh = ((hh >= a) & (hh <= b)) if a <= b else ((hh >= a) | (hh <= b))
+    m = inh & (hsv[..., 1] >= smin) & (hsv[..., 1] < smax) & (hsv[..., 2] >= vmin) & (hsv[..., 2] < vmax)
+    if poly is not None:
+        z = np.zeros(m.shape, np.uint8); cv2.fillPoly(z, [np.array(poly, np.int32)], 1); m &= z.astype(bool)
+    if alpha is not None: m &= alpha > 128
+    if box is not None:
+        z = np.zeros_like(m); x0, y0, x1, y1 = box; z[y0:y1, x0:x1] = True; m &= z
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    return cv2.GaussianBlur(m.astype(np.float32), (3, 3), 0)
+
+def teinte(rgb, m, deg, sat=1.0):
+    """Décale la teinte de `deg` dans le masque m (0-1)."""
+    f = rgb.astype(np.float32) / 255; hsv = cv2.cvtColor(f, cv2.COLOR_RGB2HSV)
+    hsv[..., 0] = (hsv[..., 0] + deg) % 360; hsv[..., 1] = np.clip(hsv[..., 1] * sat, 0, 1)
+    new = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB) * 255
+    return (rgb * (1 - m[..., None]) + new * m[..., None]).clip(0, 255).astype(np.uint8)
+
+def colorise(rgb, m, hue, sat, vmin=0.0):
+    """Colore (teinte + saturation imposées, luminosité gardée) : pour un objet blanc ou gris (lune, tasse, bougies).
+    vmin : éclaircit un objet noir (chapeau du bonhomme de neige) pour que la couleur se voie."""
+    f = rgb.astype(np.float32) / 255; hsv = cv2.cvtColor(f, cv2.COLOR_RGB2HSV)
+    hsv[..., 0] = hue; hsv[..., 1] = np.maximum(hsv[..., 1], sat); hsv[..., 2] = np.clip((vmin + (1 - vmin) * hsv[..., 2]) * 0.95, 0, 1)
+    new = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB) * 255
+    return (rgb * (1 - m[..., None]) + new * m[..., None]).clip(0, 255).astype(np.uint8)
+
+def etoiles(rgb, box, n=3, couleur=(255, 214, 64)):
+    """Ajoute n étoiles jaunes (contour orange) dans la boîte du décor."""
+    im = Image.fromarray(rgb).convert('RGBA'); x0, y0, x1, y1 = box
+    L = Image.new('RGBA', ((x1 - x0) * SS, (y1 - y0) * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(L); w, h = L.size
+    pos = [(0.18, 0.55), (0.52, 0.22), (0.84, 0.62), (0.35, 0.85)][:n]; R = min(w, h) * 0.17
+    for k, (u, v) in enumerate(pos):
+        cx, cy = u * w, v * h; r = R * (1.0 if k % 2 == 0 else 0.8)
+        pts = [(cx + (r if j % 2 == 0 else r * 0.45) * np.sin(np.pi * j / 5), cy - (r if j % 2 == 0 else r * 0.45) * np.cos(np.pi * j / 5)) for j in range(10)]
+        d.polygon(pts, fill=couleur + (255,)); d.line(pts + [pts[0]], fill=(214, 120, 30, 255), width=int(r * 0.1), joint='curve')
+    im.alpha_composite(L.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
+    return np.asarray(im.convert('RGB'))

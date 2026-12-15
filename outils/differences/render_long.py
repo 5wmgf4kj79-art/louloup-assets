@@ -10,7 +10,12 @@ from gfx import rays_bg, panel, txt, font, BLEU, JAUNE, ROUGE
 import jeux
 
 R = '/home/user/louloup-assets/'
-CLIPS = R + 'comptines/sous-la-mer/anim/louloup/'
+# Louloup dans la tenue DE LA SEMAINE (Ivan, 15 déc. : Louloup plongeur dans les 3 différences de Noël = erreur).
+# DIFF_THEME=noel python3 render_long.py …  (sans DIFF_THEME : ancien comportement, Louloup plongeur de sous-la-mer)
+THEME = os.environ.get('DIFF_THEME', 'sous-la-mer')
+CLIPS = R + f'comptines/{THEME}/anim/louloup/'
+# clip où Louloup parle + images où sa bouche bouge. Noël : 7_parle_ecoute a la bouche fermée au milieu (51-63) -> 5_chante 14-88
+PARLE = {'noel': ('5_chante', 14, 88)}.get(THEME, ('7_parle_ecoute', 33, 90))
 VOIX = R + 'comptines/3-differences/voix/voix_off.mp3'
 PHR = json.load(open(R + 'comptines/3-differences/voix/phrases.json'))
 MUS = R + 'comptines/3-differences/musiques/'
@@ -38,15 +43,17 @@ def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
     Le tirage exclut directement les différences déjà utilisées (make_game(interdits=…)), d'abord avec la combinaison
     de types prévue, sinon avec n'importe quels 3 types ; en dernier recours seulement, le jeu qui en répète le moins."""
     from collections import Counter
-    rng = random.Random(seed); games = []; deja = scenes_deja(sauf); c = rng.randrange(len(COMBOS)); vus = Counter()
+    rng = random.Random(seed); games = []; deja = scenes_deja(sauf); c = rng.randrange(len(COMBOS)); vus = Counter(); sortes = Counter()
     def un_jeu(monde, decs, j, k, nf, interdits=(), tours=400):
         n = nf[0] if nf else (4 if j < 2 else (5 if j < k - 2 else 5 + (monde in ('sous-la-mer', 'espace'))))
         for nn in (n, n - 1, n - 2):
-            for types in (COMBOS[c % len(COMBOS)], None):
-                try: return jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja, interdits=interdits, tours=tours)
+            crea = jeux.MONDES[monde].get('creatif')        # différences créatives (15 déc.) : pas de combinaison imposée
+            for types in ((None,) if crea else (COMBOS[c % len(COMBOS)], None)):
+                try: return jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja, interdits=interdits,
+                                           tours=tours, usage=sortes)
                 except RuntimeError: pass
         return None
-    def cles(g): return [(d['kind'], g['A'][d['idx']]['name']) for d in g['diffs']]
+    def cles(g): return [jeux.cle(g, d) for d in g['diffs']]
     for monde, k, *nf in ordre:
         decs = jeux.MONDES[monde]['decors']
         for j in range(k):
@@ -61,9 +68,9 @@ def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
                     if best is None or r < best[0]: best = (r, g)
                     if r == 0: break
                 rep, g = best
-            c += 1; games.append(g); deja.add(jeux.cle_scene(g)); vus.update(cles(g))
+            c += 1; games.append(g); deja.add(jeux.cle_scene(g)); vus.update(cles(g)); sortes.update(jeux.sorte(d) for d in g['diffs']); sortes.update('fam:' + jeux.FAMILLE[d['kind']] for d in g['diffs'])
             pb = jeux.controle(g)
-            print(len(games), monde, [d['kind'] + ':' + g['A'][d['idx']]['name'] for d in g['diffs']], pb or 'OK', f'(répétitions {rep})' if rep else '', flush=True)
+            print(len(games), monde, g['decor'], [jeux.etiquette(g, d) for d in g['diffs']], pb or 'OK', f'(répétitions {rep})' if rep else '', flush=True)
     print('répétitions dans la vidéo :', sum(v - 1 for v in vus.values() if v > 1))
     return progression(games)
 
@@ -71,7 +78,7 @@ def reparer(games, graine=9000, essais=20):
     """Refait seulement les jeux qui répètent une différence (type + personnage) d'un autre jeu de la vidéo : même monde,
     même décor, différences déjà utilisées interdites, scènes déjà faites exclues, de n personnages jusqu'à 3."""
     from collections import Counter
-    def cles(g): return [(d['kind'], g['A'][d['idx']]['name']) for d in g['diffs']]
+    def cles(g): return [jeux.cle(g, d) for d in g['diffs']]
     deja0 = scenes_deja()
     for i, g in enumerate(games):
         autres = [k for j, h in enumerate(games) if j != i for k in cles(h)]
@@ -106,10 +113,11 @@ class TL:
     def clip(s, name, f0=2, f1=118, speed=1.0):
         s.segs.append(dict(clip=name, f0=f0, f1=f1, sp=speed, t0=s.t)); s.t += (f1 - f0) / speed; return s.segs[-1]
     def parle(s, *phr, gap=0.0):
-        """Un clip 7_parle_ecoute ; la zone bouche (33->90) dure exactement la/les phrase(s)."""
+        """Un clip où Louloup parle (PARLE) ; la zone où la bouche bouge dure exactement la/les phrase(s)."""
+        c, z0, z1 = PARLE; zl = z1 - z0
         durs = [PHR[p][1] - PHR[p][0] for p in phr]; tot = (sum(durs) + gap * (len(phr) - 1)) * FPS
-        sp = clamp(57 / tot, 0.75, 1.7); seg = s.clip('7_parle_ecoute', speed=sp)
-        tz = seg['t0'] + (33 - 2) / sp; zone = 57 / sp
+        sp = clamp(zl / tot, 0.75, 1.7); seg = s.clip(c, speed=sp)
+        tz = seg['t0'] + (z0 - 2) / sp; zone = zl / sp
         g = gap * FPS + (zone - tot) / max(len(phr) - 1, 1) if len(phr) > 1 else 0
         tt = tz; times = []
         for p, d in zip(phr, durs):

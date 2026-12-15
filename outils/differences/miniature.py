@@ -24,7 +24,8 @@ d.rounded_rectangle((W - 420, H - 220, W - 60, H - 70), 50, fill=ROUGE, outline=
 d.text((W - 240, H - 145), '20 MIN', font=font(96), fill='white', anchor='mm')
 # texte bas
 d.text((W // 2 + 60, H - 140), f'{len(G)} jeux !', font=font(110), fill='white', anchor='mm', stroke_width=12, stroke_fill=BLEU)
-L = cut_green('/home/user/louloup-assets/comptines/sous-la-mer/depot/louloup.png')
+# Louloup dans la tenue de la semaine (DIFF_THEME=noel ; Ivan, 15 déc.)
+L = cut_green(f"/home/user/louloup-assets/comptines/{os.environ.get('DIFF_THEME', 'sous-la-mer')}/depot/louloup.png")
 L = L.crop(L.getbbox()); s = 470 / L.height; L = L.resize((int(L.width * s), 470), Image.LANCZOS)
 im.alpha_composite(L, (60, H - 470 + 10))
 if OUT is None: os.makedirs('/tmp/claude-0/mini', exist_ok=True); OUT = f'/tmp/claude-0/mini/mini_{idx}.jpg'

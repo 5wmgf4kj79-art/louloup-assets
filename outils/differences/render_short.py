@@ -17,7 +17,7 @@ R = RL.R; PLANS = R + 'comptines/3-differences/'
 FPS = 24; W, H = 1080, 1920
 PW, PH = 1020, 574; PX = (W - PW - 24) // 2; YA = 205; YB = YA + PH + 24 + 18     # 2 images l'une sous l'autre
 TY = 118                                                                           # titre
-HD = os.environ.get('LOULOUP_CLIPS_HD', '/home/user/work_mer/clips_hd')            # clips Louloup x4 (Real-ESRGAN)
+HD = os.environ.get('LOULOUP_CLIPS_HD', '/home/user/work_mer/clips_hd')            # clips Louloup x4 (Real-ESRGAN) DE LA SEMAINE (tenue de la semaine)
 LH = 600; LW = int(640 * LH / 368); LX, LY = 215 - LW // 2, H - LH + 45            # Louloup en bas à gauche
 CD = (540, 1545); CR = 64                                                          # compte à rebours
 CHK = [(700, 1545), (800, 1545), (900, 1545)]; KR = 44                             # 3 ronds (x < 940 : hors boutons YouTube)

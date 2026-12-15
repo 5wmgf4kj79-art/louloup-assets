@@ -9,7 +9,7 @@ import jeux
 
 R = '/home/user/louloup-assets/'; PLANS = R + 'comptines/3-differences/'
 import os
-HD = os.environ.get('LOULOUP_CLIPS_HD', '/home/user/work_mer/clips_hd').rstrip('/') + '/'     # clips Louloup plongeur x4 (Real-ESRGAN, fond vert)
+HD = os.environ.get('LOULOUP_CLIPS_HD', '/home/user/work_mer/clips_hd').rstrip('/') + '/'     # clips Louloup x4 DE LA SEMAINE (Real-ESRGAN, fond vert) ; défaut = plongeur
 W, H = 1080, 1920
 # (J5 : Qui se cache ? est violet -> Short 1 bleu, Short 2 orange)
 # jeu, n° de la différence agrandie, couleurs, pose (clip, image, poing (x, y) dans le détourage, miroir), échelle,

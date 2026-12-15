@@ -29,21 +29,90 @@ MONDES = {
     'super-heros': dict(decors=['decor_chanson.png'], flottant=False, sol=(665, 885), volants=['aigle'], ymin=60, ymax=885, k=0.9,
                         pas_retourne=['aigle', 'chat', 'chien', 'elephant', 'guepard', 'kangourou', 'lion', 'souris']),
     # Noël (12 déc.) : salon de Noël (cheminée, sapin) ; personnages de face -> jamais retourné
-    'noel': dict(decors=['decor_chanson.png'], flottant=False, sol=(665, 885), volants=['balai', 'baguette'], ymin=60, ymax=885, k=0.9,
+    # 15 déc. (Ivan) : TOUTE la vidéo en Noël (3 décors de la semaine) + différences créatives, jamais 2 fois la même
+    'noel': dict(decors=['decor_chanson.png', 'decor_quiz.png', 'decor_ombres.png'], flottant=False, sol=(665, 885), volants=['balai', 'baguette'],
+                 ymin=60, ymax=885, k=0.9, creatif=True,
                  pas_retourne=['baguette', 'balai', 'bonhomme_de_neige', 'cadeau', 'chaudron', 'hibou', 'livre', 'sapin']),
 }
 # amis de l'écran titre / de fin : 2 par monde de la vidéo (rangée 1 = le 1er de chaque monde, rangée 2 = le 2e)
 AMIS = {'sous-la-mer': ('poisson_clown', 'pieuvre'), 'dans-la-jungle': ('singe', 'perroquet'), 'a-la-ferme': ('cochon', 'poule'),
         'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion'), 'noel': ('bonhomme_de_neige', 'cadeau')}
 def amis(mondes):
-    """8 amis (monde, nom) pour les mondes de la vidéo, dans l'ordre où ils passent ; complété jusqu'à 4 mondes."""
+    """8 amis (monde, nom) pour l'écran de début / de fin. Règle d'Ivan (15 déc.) : vidéo d'un seul monde (celui de la
+    semaine) -> ses 8 personnages, jamais ceux des autres semaines. Ancien mode (plusieurs mondes) : 2 par monde."""
     ms = list(dict.fromkeys(mondes))
+    if len(ms) == 1:
+        noms = list(perso(ms[0]))[:8]
+        return [(ms[0], n) for n in noms]
     for m in ('dans-la-jungle', 'espace', 'sous-la-mer', 'a-la-ferme', 'super-heros'):
         if len(ms) >= 4: break
         if m not in ms: ms.append(m)
     ms = ms[:4]
     return [(m, AMIS[m][0]) for m in ms] + [(m, AMIS[m][1]) for m in ms]
-FAMILLE = {'cache': 'presence', 'ajout': 'presence', 'couleur': 'couleur', 'grand': 'taille', 'petit': 'taille', 'retourne': 'retourne'}
+FAMILLE = {'cache': 'presence', 'ajout': 'presence', 'remplace': 'presence', 'couleur': 'couleur', 'grand': 'taille', 'petit': 'taille',
+           'retourne': 'orientation', 'penche': 'orientation', 'saute': 'position', 'detail': 'detail', 'decor': 'decor'}
+
+# ---------------------------------------------------------------- différences créatives (Ivan, 15 déc. : « sois créatif sur les
+# différences », ex. 3 boules de Noël sur le sapin ; jamais 2 fois la même différence dans une vidéo de 20 min)
+import accessoires as ACC
+# détails dessinés sur un personnage : (dessin, réglages en fraction de l'image du personnage) — placés à l'œil sur une planche
+DETAILS = {'noel': {
+    'baguette': [('lunettes', dict(yeux=[(0.37, 0.205), (0.62, 0.205)], r=0.095)), ('moustache', dict(u=0.48, v=0.245, w=0.36)),
+                 ('noeud', dict(u=0.47, v=0.62, w=0.45))],
+    'balai': [('lunettes', dict(yeux=[(0.29, 0.33), (0.51, 0.33)], r=0.13)), ('bonnet', dict(u=0.235, v=0.05, w=0.6, pente=-10, pad=0.14))],
+    'bonhomme_de_neige': [('lunettes', dict(yeux=[(0.42, 0.30), (0.61, 0.30)], r=0.075)), ('moustache', dict(u=0.50, v=0.395, w=0.30)),
+                          ('noeud', dict(u=0.47, v=0.105, w=0.36))],
+    'cadeau': [('lunettes', dict(yeux=[(0.38, 0.545), (0.64, 0.545)], r=0.085)), ('moustache', dict(u=0.51, v=0.615, w=0.36))],
+    'chaudron': [('lunettes', dict(yeux=[(0.355, 0.505), (0.645, 0.505)], r=0.08)), ('moustache', dict(u=0.5, v=0.585, w=0.26)),
+                 ('bonnet', dict(u=0.5, v=0.12, w=0.5, pente=-12, pad=0.22)), ('noeud', dict(u=0.5, v=0.215, w=0.36))],
+    'hibou': [('lunettes', dict(yeux=[(0.335, 0.255), (0.665, 0.255)], r=0.135)), ('moustache', dict(u=0.5, v=0.385, w=0.34)),
+              ('bonnet', dict(u=0.5, v=0.10, w=0.5, pente=-15, pad=0.2)), ('noeud', dict(u=0.5, v=0.07, w=0.36))],
+    'livre': [('lunettes', dict(yeux=[(0.455, 0.47), (0.715, 0.47)], r=0.08)), ('moustache', dict(u=0.585, v=0.53, w=0.28)),
+              ('bonnet', dict(u=0.52, v=0.15, w=0.45, pente=-18, pad=0.2)), ('noeud', dict(u=0.78, v=0.25, w=0.32))],
+    'sapin': [('lunettes', dict(yeux=[(0.40, 0.465), (0.60, 0.465)], r=0.07)), ('moustache', dict(u=0.5, v=0.525, w=0.28)),
+              ('boules', dict(pts=[(0.64, 0.38), (0.57, 0.70), (0.35, 0.87)], r=0.055))],
+}}
+# réserve approximative de différences par famille dans un monde créatif (Noël : 8 personnages, 3 décors)
+FAM_CAP = {'presence': 24, 'couleur': 14, 'taille': 8, 'orientation': 8, 'position': 6, 'detail': 19, 'decor': 11}
+DETAIL_MAX = {'lunettes': 5, 'moustache': 5}      # un même dessin au plus 4 fois par vidéo (variété)
+# une PARTIE du personnage change de couleur : (partie, règle du masque, (opération, valeurs), touche le bord de la silhouette)
+PARTIES = {'noel': {
+    'baguette': [('etoile', dict(h=(35, 65), smin=0.35), ('teinte', [150, 270]), True),
+                 ('manche', dict(h=(8, 42), smin=0.3, vmax=0.75, box=(0, 0.45, 1, 1)), ('teinte', [180, 120]), True)],
+    'balai': [('noeud', dict(h=(340, 15), smin=0.45), ('teinte', [220, 120]), False),
+              ('paille', dict(h=(30, 55), smin=0.30, box=(0, 0.45, 1, 1)), ('teinte', [170, 260]), True)],
+    'bonhomme_de_neige': [('echarpe', dict(h=(190, 230), smin=0.35), ('teinte', [150, 270]), False),
+                          ('chapeau', dict(h=(0, 360), smin=0.0, smax=0.3, vmax=0.42, box=(0.15, 0, 0.85, 0.2)), ('colorise', [0, 215]), True)],   # chapeau noir -> rouge
+    'cadeau': [('boite', dict(h=(345, 15), smin=0.45, vmin=0.5), ('teinte', [120, 220]), True),
+               ('ruban', dict(h=(32, 55), smin=0.40), ('teinte', [180, 270]), False)],
+    'chaudron': [('potion', dict(h=(255, 300), smin=0.25), ('teinte', [-160, 80]), False)],
+    'hibou': [('echarpe', dict(h=(345, 15), smin=0.45, box=(0, 0.38, 1, 0.9)), ('teinte', [120, 220]), False),
+              ('plumes', dict(h=(10, 45), smin=0.25, vmax=0.8, box=(0, 0, 1, 0.88)), ('teinte', [230, 180]), True)],      # hibou violet
+    'livre': [('couverture', dict(h=(255, 295), smin=0.35), ('teinte', [-65, 95]), True)],
+    'sapin': [('branches', dict(h=(75, 160), smin=0.30), ('teinte', [90, 180]), True),
+              ('etoile', dict(h=(35, 65), smin=0.4, box=(0.3, 0, 0.7, 0.13)), ('teinte', [150, 270]), True)],
+}}
+# un élément du DÉCOR change : (nom, boîte dans la scène 1600x900, règle du masque, opération). Même nom = même différence.
+DECOR_EL = {'noel': {
+    'decor_chanson.png': [
+        ('feu', (345, 555, 482, 662), dict(h=(8, 62), smin=0.45, vmin=0.86), ('teinte', 190)),
+        ('fauteuil', (60, 560, 345, 845), dict(h=(5, 45), smin=0.25, vmin=0.12, poly=[(80, 600), (130, 568), (215, 575), (255, 600), (262, 672), (318, 680), (340, 712), (300, 760), (240, 790), (205, 835), (150, 840), (110, 800), (88, 740)]), ('teinte', 200)),
+        ('chaussettes', (280, 420, 565, 530), dict(h=(345, 12), smin=0.45, vmin=0.3), ('teinte', 120)),
+        ('paquets', (1320, 770, 1595, 880), dict(h=(345, 12), smin=0.45, vmin=0.2), ('teinte', 220)),
+        ('potions', (40, 370, 130, 545), dict(h=(290, 20), smin=0.45, vmin=0.3), ('teinte', 140)),
+        ('tapis', (395, 685, 765, 815), dict(h=(15, 50), smin=0.15, vmin=0.2, poly=[(402, 745), (440, 712), (600, 700), (690, 712), (758, 742), (700, 770), (560, 800), (430, 808)]), ('teinte', 180)),
+        ('couronne', (340, 195, 485, 340), dict(h=(60, 170), smin=0.2, vmin=0.12), ('teinte', 150)),
+        ('sapin_du_fond', (1320, 355, 1600, 790), dict(h=(60, 170), smin=0.2, vmin=0.12), ('teinte', 170)),
+        ('fenetre', (950, 220, 1295, 565), dict(h=(195, 250), smin=0.2, vmin=0.12), ('teinte', 120))],
+    'decor_quiz.png': [
+        ('paquets', (25, 405, 370, 650), dict(h=(345, 15), smin=0.4, vmin=0.2), ('teinte', 220)),
+        ('tapis', (850, 620, 1350, 900), dict(h=(345, 40), smin=0.2, vmin=0.2, poly=[(862, 640), (1060, 622), (1270, 612), (1340, 900), (900, 900), (888, 760), (965, 710), (940, 650)]), ('teinte', 200)),
+        ('sapin_du_fond', (1190, 30, 1570, 610), dict(h=(70, 170), smin=0.2, vmin=0.15), ('teinte', 170)),
+        ('fenetre', (985, 125, 1272, 378), dict(h=(195, 250), smin=0.15, vmin=0.12), ('teinte', 120))],
+    'decor_ombres.png': [
+        ('lune', (920, 95, 1080, 255), dict(h=(0, 360), smin=0.0, smax=0.25, vmin=0.6), ('colorise', 45, 0.65)),
+        ('etoiles', (560, 40, 900, 230), None, ('etoiles', 3))],
+}}
 MIN_DIST = 470          # distance mini entre 2 différences (centres, px de la scène 1600x900)
 CERCLE_PAD = 18         # marge des cercles de réponse (= 10 px du panneau 900 px)
 GRAND = 1.5             # « nettement plus grand »
@@ -159,35 +228,164 @@ def best_hue(P, name, fonds):
         if best is None or sc > best[0]: best = (sc, deg, s)
     return best
 
+# ---------------------------------------------------------------- modifications créatives (images)
+_pm = {}; _im = {}; _dm = {}
+def part_spec(monde, name, part):
+    return next(x for x in PARTIES[monde][name] if x[0] == part)
+
+def part_mask(monde, name, part):
+    k = (monde, name, part)
+    if k not in _pm:
+        im = perso(monde)[name]['img']; a = np.asarray(im); rule = dict(part_spec(monde, name, part)[1])
+        bx = rule.pop('box', None)
+        if bx: bx = (int(bx[0] * im.width), int(bx[1] * im.height), int(bx[2] * im.width), int(bx[3] * im.height))
+        _pm[k] = ACC.masque_teinte(a[..., :3], a[..., 3], box=bx, **rule)
+    return _pm[k]
+
+def detail_spec(monde, name, acc):
+    return next(x for x in DETAILS[monde][name] if x[0] == acc)
+
+def img_mod(monde, it):
+    """Image du personnage avec sa partie recolorée et/ou son détail dessiné. Renvoie (image, marge du haut)."""
+    name = it['name']; part = tuple(it['part']) if it.get('part') else None; det = it.get('det')
+    k = (monde, name, part, det)
+    if k not in _im:
+        if len(_im) > 60: _im.clear()
+        im = perso(monde)[name]['img']; pad = 0
+        if part:
+            a = np.asarray(im); m = part_mask(monde, name, part[0]); op = part_spec(monde, name, part[0])[2][0]
+            rgb = ACC.teinte(a[..., :3], m, part[1]) if op == 'teinte' else ACC.colorise(a[..., :3], m, part[1], 0.8, vmin=0.45)
+            im = Image.fromarray(np.dstack([rgb, a[..., 3]]), 'RGBA')
+        if det:
+            spec = detail_spec(monde, name, det); pad = spec[1].get('pad', 0); im = ACC.ajoute(im, spec)
+        _im[k] = (im, pad)
+    return _im[k]
+
+def decor_mod(monde, dec, el):
+    """Décor (1600x900, PIL) avec l'élément `el` changé."""
+    k = (monde, dec, el)
+    if k not in _dm:
+        base = decor_arr(monde, dec); nom, box, rule, op = next(x for x in DECOR_EL[monde][dec] if x[0] == el)
+        if op[0] == 'etoiles': out = ACC.etoiles(base, box, op[1])
+        else:
+            r = dict(rule); m = ACC.masque_teinte(base, None, box=box, **r)
+            out = ACC.teinte(base, m, op[1]) if op[0] == 'teinte' else ACC.colorise(base, m, op[1], op[2])
+        _dm[k] = Image.fromarray(out)
+    return _dm[k]
+
+def decor_box(monde, dec, el):
+    return next(x for x in DECOR_EL[monde][dec] if x[0] == el)[1]
+
+def box_item(P, it, monde=None):
+    """Boîte réelle d'un personnage dans la scène (marge du bonnet, penché, saut compris) : comme render_scene la dessine."""
+    im = P[it['name']]['img']; pad = 0
+    if it.get('det') and monde: pad = detail_spec(monde, it['name'], it['det'])[1].get('pad', 0)
+    h = it['h'] * (1 + pad); w = im.width * it['h'] / im.height
+    if it.get('rot'):
+        t = np.radians(abs(it['rot'])); w, h = w * np.cos(t) + h * np.sin(t), w * np.sin(t) + h * np.cos(t)
+    lift = it.get('lift', 0)
+    return (it['x'] - w / 2, it['y'] - h - lift, it['x'] + w / 2, it['y'] - lift)
+
+def part_val(monde, dec, P, it, part, fonds=None):
+    """Valeur (décalage de teinte / teinte imposée) la plus visible pour cette partie ; None si rien ne se voit bien."""
+    spec = part_spec(monde, it['name'], part); op, vals = spec[2]; bord = spec[3]
+    if not bord: return vals[0]
+    fonds = fonds or fond_autour(monde, dec, P, it); m = part_mask(monde, it['name'], part) > 0.5
+    a = np.asarray(P[it['name']]['img'])
+    for v in vals:
+        rgb = ACC.teinte(a[..., :3], m.astype(np.float32), v) if op == 'teinte' else ACC.colorise(a[..., :3], m.astype(np.float32), v, 0.8, vmin=0.45)
+        px = to_lab(rgb)[m]
+        if len(px) < 50: return None
+        px = px[np.random.default_rng(0).choice(len(px), min(4000, len(px)), replace=False)]
+        dmin = np.full(len(px), 1e9)
+        for bg, _p in fonds: dmin = np.minimum(dmin, np.linalg.norm(px - bg, axis=1))
+        if float(dmin.mean()) >= 38: return v
+    return None
+
+def cle(g, d):
+    """Identité d'une différence (règle d'Ivan : jamais 2 fois la même dans une vidéo)."""
+    k = d['kind']
+    if k == 'decor': return ('decor', d['el'])
+    nm = g['A'][d['idx']]['name']
+    if k == 'couleur' and d.get('part'): return ('couleur', nm, d['part'])
+    if k == 'detail': return ('detail', nm, d['acc'])
+    return (k, nm)
+
+def etiquette(g, d):
+    """Texte court d'une différence (planches, journal)."""
+    c = cle(g, d); return ' '.join(str(x) for x in c)
+
+def sorte(d):
+    """Sorte de différence (pour varier : un même dessin au plus DETAIL_MAX fois par vidéo)."""
+    return 'detail:' + d['acc'] if d['kind'] == 'detail' else d['kind']
+
 # ---------------------------------------------------------------- jeu
-def _eligible(monde, dec, P, items, boxes, n, xtra, difficile):
-    """Pour chaque personnage : les différences possibles (type, réglage, boîte du cercle)."""
-    opts = []
+def _eligible(monde, dec, P, items, boxes, n, xtra, difficile, rempl=None, rng=None):
+    """Pour chaque personnage : les différences possibles (dict : i, kind, val, box + réglages)."""
+    cfg = MONDES[monde]; opts = []; crea = cfg.get('creatif')
+    def add(i, kind, box, val=None, **kw): opts.append(dict(i=i, kind=kind, val=val, box=box, **kw))
+    def libre(bb, i, marge=10):
+        return bb[0] >= 20 and bb[2] <= W - 20 and bb[1] >= 20 and bb[3] <= H - 5 and not any(overlap(bb, c, marge) for j, c in enumerate(boxes) if j != i)
     for i in range(n):
-        it = items[i]; pp = P[it['name']]; b = boxes[i]
-        opts.append((i, 'cache', None, b))
-        if pp['sat'] >= SAT_MIN:
-            bh = best_hue(P, it['name'], fond_autour(monde, dec, P, it))
-            if bh: opts.append((i, 'couleur', bh[1], b))
-        if pp['asym'] >= ASYM_MIN and it['name'] not in MONDES[monde].get('pas_retourne', []): opts.append((i, 'retourne', None, b))
+        it = items[i]; nm = it['name']; pp = P[nm]; b = boxes[i]
+        add(i, 'cache', b)
+        if nm in PARTIES.get(monde, {}):
+            fonds = fond_autour(monde, dec, P, it)
+            for part, *_r in PARTIES[monde][nm]:
+                v = part_val(monde, dec, P, it, part, fonds)
+                if v is not None: add(i, 'couleur', b, v, part=part)
+        elif pp['sat'] >= SAT_MIN:
+            bh = best_hue(P, nm, fond_autour(monde, dec, P, it))
+            if bh: add(i, 'couleur', b, bh[1])
+        if pp['asym'] >= ASYM_MIN and nm not in cfg.get('pas_retourne', []): add(i, 'retourne', b)
         bg = box_of(P, it, it['h'] * GRAND)
-        if bg[0] >= 20 and bg[2] <= W - 20 and bg[1] >= 20 and not any(overlap(bg, c, 10) for j, c in enumerate(boxes) if j != i):
-            opts.append((i, 'grand', None, union(b, bg)))
-        if difficile: opts.append((i, 'petit', None, b))
-    if xtra is not None: opts.append((n, 'ajout', None, boxes[n]))
+        if libre(bg, i): add(i, 'grand', union(b, bg))
+        if difficile: add(i, 'petit', b)
+        if crea:
+            ang = 22 if (i + int(it['x'])) % 2 else -22
+            rb = box_item(P, dict(it, rot=ang))
+            if libre(rb, i): add(i, 'penche', union(b, rb), ang)
+            if nm not in cfg.get('volants', []):
+                lb = box_item(P, dict(it, lift=it['h'] * 0.25))
+                if libre(lb, i): add(i, 'saute', union(b, lb), it['h'] * 0.25)
+            for acc, _kw in DETAILS.get(monde, {}).get(nm, []):
+                db = box_item(P, dict(it, det=acc), monde)
+                if libre(db, i): add(i, 'detail', union(b, db), acc=acc)
+    if xtra is not None: add(n, 'ajout', boxes[n])
+    if crea and rempl is not None:
+        vol = cfg.get('volants', [])
+        for i in range(n):
+            if (items[i]['name'] in vol) != (rempl in vol): continue      # un volant remplacé par un volant, un posé par un posé
+            im = P[rempl]['img']; bw, bh = boxes[i][2] - boxes[i][0], boxes[i][3] - boxes[i][1]
+            h = size_for(im, bw * bh); rbox = box_of(P, dict(items[i], name=rempl, h=h))
+            if libre(rbox, i): add(i, 'remplace', union(boxes[i], rbox), h, rname=rempl)
+    if crea:
+        for el, box, *_r in DECOR_EL.get(monde, {}).get(dec, []):
+            if not any(overlap(box, c, 12) for c in boxes): add(None, 'decor', tuple(box), el=el)
     return opts
 
-def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=(), interdits=(), tours=400):
-    """types : 3 familles ou types imposés (ex. ['presence', 'couleur', 'taille'] ou ['ajout', 'retourne', 'couleur']) ; deja : scènes à ne pas refaire
-    (ensemble de cle_scene(g) des vidéos déjà faites) ; interdits : différences (type, personnage) déjà utilisées dans la vidéo
-    (règle du 4 déc. : jamais 2 fois la même, ex. « retourne dauphin »)."""
-    cfg = MONDES[monde]; P = perso(monde); names = list(P)
+def _cle_opt(items, o):
+    if o['kind'] == 'decor': return ('decor', o['el'])
+    nm = items[o['i']]['name']
+    if o['kind'] == 'couleur' and o.get('part'): return ('couleur', nm, o['part'])
+    if o['kind'] == 'detail': return ('detail', nm, o['acc'])
+    return (o['kind'], nm)
+
+def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=(), interdits=(), tours=400, usage=None):
+    """types : 3 familles ou types imposés ; deja : scènes à ne pas refaire ; interdits : différences déjà utilisées dans la vidéo
+    (jamais 2 fois la même) ; usage : sortes déjà utilisées (Counter) pour varier et plafonner les dessins (DETAIL_MAX)."""
+    cfg = MONDES[monde]; P = perso(monde); names = list(P); usage = usage or {}
     for _ in range(tours):
         rng.shuffle(names); pick = names[:n]; extra = names[n] if len(names) > n else None
+        rempl = names[n + 1] if len(names) > n + 1 else None
         dec = decor or rng.choice(cfg['decors'])
         if (monde, dec, frozenset(pick + ([extra] if extra else []))) in deja: continue
         area = {3: 115000, 4: 102000, 5: 84000, 6: 70000}[n] * cfg.get('k', 1.0)
         items, boxes = [], []
+        reserve = []                   # mode créatif : 2 fois sur 3, on garde libre un élément du décor pas encore utilisé
+        if cfg.get('creatif') and rng.random() < 0.67:
+            libres = [x[1] for x in DECOR_EL.get(monde, {}).get(dec, []) if ('decor', x[0]) not in interdits]
+            if libres: reserve = [tuple(libres[rng.randrange(len(libres))])]
         ok = True
         for nm in pick + ([extra] if extra else []):
             im = P[nm]['img']; h = size_for(im, area * rng.uniform(0.85, 1.2)); w = int(im.width * h / im.height)
@@ -198,39 +396,50 @@ def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=(),
                 else: y = rng.uniform(*cfg['sol'])
                 if y - h < cfg['ymin']: continue
                 bb = (x - w / 2, y - h, x + w / 2, y)
-                if all(not overlap(bb, c) for c in boxes): break
+                if all(not overlap(bb, c) for c in boxes) and all(not overlap(bb, c, 14) for c in reserve): break
             else:
                 ok = False; break
             boxes.append(bb); items.append(dict(name=nm, x=x, y=y, h=h))
         if not ok: continue
         xtra = items[n] if extra else None
-        opts = _eligible(monde, dec, P, items, boxes, n, xtra, difficile)
-        if interdits: opts = [o for o in opts if (o[1], items[o[0]]['name']) not in interdits]
-        # tous les trios valides : 3 personnages différents, 3 familles différentes, zones séparées
+        opts = _eligible(monde, dec, P, items, boxes, n, xtra, difficile, rempl, rng)
+        opts = [o for o in opts if _cle_opt(items, o) not in interdits]
+        opts = [o for o in opts if not (o['kind'] == 'detail' and usage.get('detail:' + o['acc'], 0) >= DETAIL_MAX.get(o['acc'], 99))]
         trios = []
         for t in itertools.combinations(opts, 3):
-            if len({o[0] for o in t}) < 3: continue
-            fam = [FAMILLE[o[1]] for o in t]
+            if len({('d' if o['i'] is None else o['i']) for o in t}) < 3: continue
+            fam = [FAMILLE[o['kind']] for o in t]
             if len(set(fam)) < 3: continue
-            if types and sorted(o[1] if o[1] in types else FAMILLE[o[1]] for o in t) != sorted(types): continue
-            if difficile is False and any(o[1] == 'petit' for o in t): continue
-            okz, dmin = zones_ok([cercle(o[3]) for o in t])
-            if okz: trios.append((dmin, t))
+            if types and sorted(o['kind'] if o['kind'] in types else FAMILLE[o['kind']] for o in t) != sorted(types): continue
+            if difficile is False and any(o['kind'] == 'petit' for o in t): continue
+            okz, dmin = zones_ok([cercle(o['box']) for o in t])
+            if okz:
+                # familles les moins entamées (par rapport à leur réserve) : la vidéo garde des différences pour la fin
+                deja_vu = sum(usage.get('fam:' + FAMILLE[o['kind']], 0) / FAM_CAP.get(FAMILLE[o['kind']], 8) for o in t)
+                trios.append((deja_vu, -dmin, t))
         if not trios: continue
-        trios.sort(key=lambda z: -z[0]); trios = trios[:max(3, len(trios) // 3)]      # garder les mieux répartis
-        _, chosen = rng.choice(trios)
+        trios.sort(key=lambda z: (round(z[0], 2), z[1])); trios = trios[:max(3, len(trios) // 6)]      # sortes les moins utilisées, bien réparties
+        _, _, chosen = rng.choice(trios)
         A = [dict(it) for it in items]; B = [dict(it) for it in items]
         if xtra is not None: A[n]['hidden'] = True; B[n]['hidden'] = True
         diffs = []
-        for i, k, val, _b in chosen:
-            side = rng.choice(['A', 'B'])
-            if k == 'cache': (B if side == 'B' else A)[i]['hidden'] = True
-            elif k == 'ajout': (B if side == 'B' else A)[i]['hidden'] = False
-            elif k == 'couleur': B[i]['hue'] = val
+        for o in chosen:
+            i, k, val = o['i'], o['kind'], o['val']; side = rng.choice(['A', 'B']); S = B if side == 'B' else A
+            d = dict(kind=k, idx=i)
+            if k == 'cache': S[i]['hidden'] = True
+            elif k == 'ajout': S[i]['hidden'] = False
+            elif k == 'couleur':
+                if o.get('part'): B[i]['part'] = [o['part'], val]; d['part'] = o['part']
+                else: B[i]['hue'] = val
             elif k == 'grand': B[i]['h'] = items[i]['h'] * GRAND
             elif k == 'petit': B[i]['h'] = items[i]['h'] * 0.62
             elif k == 'retourne': B[i]['flip'] = True
-            diffs.append(dict(kind=k, idx=i))
+            elif k == 'penche': B[i]['rot'] = val
+            elif k == 'saute': B[i]['lift'] = val
+            elif k == 'detail': S[i]['det'] = o['acc']; d['acc'] = o['acc']
+            elif k == 'remplace': B[i] = dict(items[i], name=o['rname'], h=val)
+            elif k == 'decor': d['el'] = o['el']; d['side'] = side
+            diffs.append(d)
         g = dict(monde=monde, decor=dec, A=A, B=B, diffs=diffs)
         pb = controle(g)
         if pb: continue
@@ -241,6 +450,11 @@ def cle_scene(g):
     """Identité d'une scène : même décor + mêmes personnages = même scène (à ne pas refaire d'une vidéo à l'autre)."""
     return (g['monde'], g['decor'], frozenset(it['name'] for it in g['A']))
 
+def boite_diff(g, d):
+    P = perso(g['monde'])
+    if d['kind'] == 'decor': return tuple(decor_box(g['monde'], g['decor'], d['el']))
+    return union(box_item(P, g['A'][d['idx']], g['monde']), box_item(P, g['B'][d['idx']], g['monde']))
+
 def controle(g):
     """Revérifie un jeu selon les règles d'Ivan. Renvoie la liste des problèmes (vide = OK)."""
     P = perso(g['monde']); pb = []
@@ -249,24 +463,40 @@ def controle(g):
     if len(set(fams)) < len(fams): pb.append('2 différences du même type : ' + ', '.join(d['kind'] for d in g['diffs']))
     circ = []
     for d in g['diffs']:
-        a, b = g['A'][d['idx']], g['B'][d['idx']]
-        circ.append(cercle(union(box_of(P, a), box_of(P, b))))
-        if d['kind'] == 'couleur':
+        circ.append(cercle(boite_diff(g, d)))
+        if d['kind'] == 'couleur' and not d.get('part'):
+            a, b = g['A'][d['idx']], g['B'][d['idx']]
             hue = b.get('hue') or a.get('hue')
             s = couleur_score(P[a['name']]['small'], hue, fond_autour(g['monde'], g['decor'], P, a))
             if not couleur_ok(s): pb.append(f"couleur peu visible ({a['name']} {hue}° : {s})")
+        if d['kind'] == 'decor':        # aucun personnage ne cache l'élément du décor qui change
+            bx = decor_box(g['monde'], g['decor'], d['el'])
+            for L in (g['A'], g['B']):
+                if any(not it.get('hidden') and overlap(box_item(P, it, g['monde']), bx, 8) for it in L): pb.append(f"décor {d['el']} caché par un personnage")
+    vis = [[box_item(P, it, g['monde']) for it in L if not it.get('hidden')] for L in (g['A'], g['B'])]
+    for bs in vis:                      # personnages qui se chevauchent (agrandi, penché, bonnet…)
+        if any(overlap(p, q, -4) for p, q in itertools.combinations(bs, 2)): pb.append('personnages qui se chevauchent'); break
     okz, dmin = zones_ok(circ)
     if not okz: pb.append(f'différences trop proches (distance mini {dmin:.0f} px < {MIN_DIST} ou cercles qui se touchent)')
     return pb
 
 def render_game(g):
-    P = perso(g['monde']); dimg = Image.open(EL + g['monde'] + '/' + g['decor'])
-    cfg = MONDES[g['monde']]; sh = not cfg['flottant']
-    def items(L): return [dict(img=P[it['name']]['img'], x=it['x'], y=it['y'], h=it['h'], hue=it.get('hue'), flip=it.get('flip'), hidden=it.get('hidden'),
-                               shadow=sh and it['name'] not in cfg.get('volants', [])) for it in L]
-    sa, ba = render_scene(dimg, items(g['A']), shadow=sh); sb, bb = render_scene(dimg, items(g['B']), shadow=sh)
+    P = perso(g['monde']); M = g['monde']; dimg = Image.open(EL + M + '/' + g['decor'])
+    cfg = MONDES[M]; sh = not cfg['flottant']
+    def items(L):
+        out = []
+        for it in L:
+            img, pad = img_mod(M, it)
+            out.append(dict(img=img, x=it['x'], y=it['y'], h=it['h'] * (1 + pad), hue=it.get('hue'), flip=it.get('flip'), hidden=it.get('hidden'),
+                            rot=it.get('rot'), lift=it.get('lift', 0), shadow=sh and it['name'] not in cfg.get('volants', [])))
+        return out
+    decs = {'A': dimg, 'B': dimg}
+    for d in g['diffs']:
+        if d['kind'] == 'decor': decs[d['side']] = decor_mod(M, g['decor'], d['el'])
+    sa, ba = render_scene(decs['A'], items(g['A']), shadow=sh); sb, bb = render_scene(decs['B'], items(g['B']), shadow=sh)
     circles = []
     for d in g['diffs']:
+        if d['kind'] == 'decor': circles.append(tuple(decor_box(M, g['decor'], d['el']))); continue
         a, b = ba[d['idx']], bb[d['idx']]
         circles.append((min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])))
     return sa, sb, circles

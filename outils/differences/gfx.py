@@ -40,12 +40,14 @@ def render_scene(decor, items, W=1600, H=900, shadow=True):
         if it.get('hue'): im = hue_shift(im, it['hue'])
         if it.get('flip'): im = im.transpose(Image.FLIP_LEFT_RIGHT)
         h = int(it['h']); w = int(im.width * h / im.height); im = im.resize((w, h), Image.LANCZOS)
-        x, y = int(it['x'] - w / 2), int(it['y'] - h)
-        boxes.append((x, y, x + w, y + h))
+        if it.get('rot'): im = im.rotate(it['rot'], resample=Image.BICUBIC, expand=True)      # penché (15 déc.)
+        w2, h2 = im.size; lift = int(it.get('lift') or 0)                                      # saute (15 déc.)
+        x, y = int(it['x'] - w2 / 2), int(it['y'] - h2 - lift)
+        boxes.append((x, y, x + w2, y + h2))
         if not it.get('hidden'):
             if it.get('shadow', shadow):
               sh = Image.new('RGBA', (w, h // 6), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((w * .15, 0, w * .85, h // 6 - 1), fill=(0, 20, 50, 70))
-              sc.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (x, y + h - h // 12))
+              sc.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (int(it['x'] - w / 2), int(it['y']) - h // 12))
             sc.alpha_composite(im, (x, y))
     return sc, boxes
 
