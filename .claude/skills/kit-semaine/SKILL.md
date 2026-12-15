@@ -17,7 +17,7 @@ Structure ~2 min 20, en français simple pour 2-6 ans :
 - `[Chorus]` 4 lignes sur Loulou (« Vole, vole avec Loulou, … »).
 - `[Verse 1]` à `[Verse 4]` : **8 personnages, 2 par couplet**. Chaque personnage = 2 lignes : *adjectif + action* puis *un détail amusant ou étonnant sur lui, qui colle au thème + fin de rime*. **Jamais de cri d'animal ni d'onomatopée** (règle d'Ivan du 12 déc. : chantés par une voix humaine, c'est très mal fait). Structure : « <Personnage> est <adjectif>, il <action>, / <un détail amusant sur lui, qui rime> ! »
 - `[Chorus]` entre les couplets 2 et 3.
-- `[Bridge]` « Tout le monde compte : 5, 4, 3, 2, 1 ! / Tout le monde [action] … / Et maintenant… on chante ! »
+- `[Bridge]` « Tout le monde [action] … / Et maintenant… on chante ! » (**jamais de compte à rebours**, ni au début ni au milieu : Ivan, 12 et 15 déc.)
 - `[Final Chorus]` 2 lignes du refrain + « Maintenant, petit malin, / Réponds aux questions de Loulou, à la fin ! »
 - Terminer par `[Instrumental outro]` (≈15 s sans voix = musique de fond du quiz).
 - Écrire **Loulou** (sans p). Vérifier que chaque personnage a bien adjectif, action et détail (le quiz en dépend).
@@ -57,13 +57,13 @@ Note dans `kit.md` la liste des 8 questions avec les 3 choix en images et la bon
 1. Suno : coller les paroles, le style, le titre ; choisir la meilleure version ; télécharger le MP3.
 2. Images : générer Louloup, le(s) décor(s), les 8 personnages (un par un, avec les textes).
 3. ElevenLabs : coller le texte de la voix off, générer UNE fois, télécharger le MP3.
-4. Déposer sur GitHub, dans `comptines/<theme>/depot/` (navigateur web, bouton « Add file » → « Upload files ») :
+4. **M'envoyer chaque fichier dans la conversation, dès qu'il est prêt** (Ivan, 15 déc. : même un seul ; je le renomme et le mets sur GitHub tout de suite, dans `comptines/<theme>/depot/`) :
    - `chanson.mp3`, `voix_off.mp3`
    - `louloup.png` (fond vert)
    - `decor_chanson.png` (+ `decor_quiz.png` et `decor_ombres.png` s'il les fait)
    - `1_<nom>.png` … `8_<nom>.png` dans l'ordre de la chanson (fond vert)
-   Lien direct : `https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/<theme>/depot`
-5. Dès que Louloup + les 8 personnages sont déposés, l'agent lance Kaggle tout seul. Tout doit être déposé **avant samedi 13 h**.
+   (Plan B s'il préfère : `https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/<theme>/depot`, mais personne ne surveille GitHub : c'est vu le samedi.)
+5. Dès que Louloup + les 8 personnages sont reçus, l'agent lance Kaggle ; dès que tout est là, il monte les 15 vidéos, puis **une seule notification** quand elles sont prêtes. Tout envoyer **avant samedi 13 h**.
 
 ## 7. Écrire aussi
 - `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage = sa 1re ligne, sans parler du fond), **`extras` = la 2e action de chaque personnage** (règle d'Ivan : 2 actions par personnage, moins répétitif) : `"<n>_<nom>_b": ["<n>_<nom>", "<action 2 = le détail de sa 2e ligne>. Then it comes back to the exact same pose as the first frame."]` (modèle : `comptines/super-heros/theme.json`), `quiz` (8 × [question, [3 choix : couleurs hex | personnages | nombres], 'couleur'|'img'|'combien', personnage montré, index bonne réponse] — format Sous la mer, tranché le 12 déc. ; modèle : `comptines/sous-la-mer/theme.json`), `ombres_ordre`.
@@ -71,4 +71,4 @@ Note dans `kit.md` la liste des 8 questions avec les 3 choix en images et la bon
 - Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
 
 ## 8. Envoyer
-Commit + push. Notification à Ivan : « Le kit <thème> est prêt » + lien vers `comptines/<theme>/kit.md` sur GitHub. Le kit lui-même doit avoir chaque texte à coller dans son propre bloc de code, avec au-dessus le nom du champ où le coller.
+Commit + push. Message à Ivan dans la conversation (**pas de notification** : la seule notification de la semaine, c'est « les 15 vidéos sont prêtes ») : « Le kit <thème> est prêt » + lien vers `comptines/<theme>/kit.md` sur GitHub. Le kit lui-même doit avoir chaque texte à coller dans son propre bloc de code, avec au-dessus le nom du champ où le coller.

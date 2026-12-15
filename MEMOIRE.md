@@ -7,10 +7,10 @@ Mise à jour : 15 déc. 2026 (soir).
 - **Sous la mer** : ✅ TERMINÉ (ne rien refaire). Livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : ✅ TERMINÉ (ne rien refaire). **Refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
 - **Noël** : ✅ TERMINÉ (ne rien refaire). **Livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. 14 déc. : musique « parfaite » ; 2e animation du balai retirée + synchro du début refaite (Chanson seule, Chanson + quiz), renvoyées le 14 déc. dans les 2 ZIP complets (longues 361 Mio / Shorts 76 Mio). **15 déc. : chanson « vraiment parfait, bravo » (validée).** 15 déc. : 3 différences (03/04/09/10) refaites tout Noël et renvoyées dans les 2 ZIP. Reste : avis d'Ivan sur le reste.
-- **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
+- **Nouvel An** (26 déc., publ. 31 déc. → 6 janv.) : **orchestre refusé et retiré** (Ivan, 15 déc.) ; 2 thèmes de Nouvel An proposés, Ivan choisit, puis kit. **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
 - **3 différences** : vidéos 1 à 3 publiées/programmées ; 6/7 (Noël) **refaites le 15 déc.** (tout Noël, 25 jeux créatifs, 0 répétition, outil par semaine `DIFF_THEME`). 4/5 (super-héros, publ. 18 et 21 déc.) ont la même erreur (Louloup plongeur + anciens mondes) mais **Ivan, 15 déc. : on ne refait rien de ce qui est déjà publié ou programmé** (super-héros gardé tel quel). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
-- Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; prochain thème à recevoir : orchestre (kit à réécrire avant).
+- Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; prochain thème : Nouvel An (production sam. 26 déc.), thème à choisir par Ivan puis kit.
 
 ## 2. RÈGLES AJOUTÉES EN CHEMIN (pas dans CLAUDE.md ; détail dans LECONS.md)
 - 4 et 12 déc. : monter dès que tous les fichiers sont là et validés, sans attendre le samedi.
@@ -42,9 +42,12 @@ Mise à jour : 15 déc. 2026 (soir).
 - 14 déc. : regarder chaque 2e action de personnage (« _b ») image par image avant de l'utiliser ; si l'objet se déforme ou vole dans tous les sens (balai de Noël), garder l'action 1.
 - 15 déc. : **production = les 15 vidéos le samedi dès que j'ai tous les documents (ou avant samedi si tout est déjà là). Rien d'autre d'automatique** : copie de 9 h 23 sur le PC annulée (Ivan ne l'avait jamais demandée) ; ne jamais créer de tâche automatique qu'Ivan n'a pas demandée.
 - 15 déc. : **déjà publié ou programmé sur YouTube = on n'y touche plus** ; on ne corrige que ce qui n'est pas encore programmé.
+- 15 déc. : **fichiers d'Ivan** : il les envoie dans la conversation ; je les mets sur GitHub tout de suite (même un seul fichier), j'amasse ; Louloup + 8 personnages → Kaggle ; tout est là → montage des 15 vidéos ; **une seule notification par semaine, quand les 15 vidéos sont prêtes** (rien d'autre).
+- 15 déc. : **plus aucun compte à rebours dans les chansons** (ni « 3, 2, 1 » au début, ni « 5, 4, 3, 2, 1 » au milieu).
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 15 déc. : nœuds tranchés : plus de compte à rebours dans les chansons ; 1 notification quand les 15 vidéos sont prêtes ; fichiers envoyés dans la conversation → GitHub tout de suite ; orchestre retiré (Nouvel An à choisir) ; semaines finies cochées TERMINÉ.
 - 15 déc. : vérification des consignes (textes périmés corrigés) ; copie automatique de 9 h 23 sur le PC annulée par Ivan (elle avait copié les anciennes 3 différences Noël dans `2_videos_pretes` du PC) ; production du samedi corrigée (15 vidéos, jamais une semaine déjà livrée).
 - 15 déc. : Ivan : rien à refaire dans ce qui est déjà publié/programmé (super-héros gardé) ; les 15 vidéos + 15 miniatures de Noël revérifiées : plus aucun Louloup plongeur ni super-héros.
 - 15 déc. : 3 différences Noël refaites (différences créatives, Louloup et amis de Noël partout, 50 jeux vérifiés) et renvoyées en 2 ZIP ; outil rendu « par semaine » (`DIFF_THEME`).
@@ -59,6 +62,5 @@ Mise à jour : 15 déc. 2026 (soir).
 - 12 déc. : résumés toujours copiables ; copie sur le PC d'Ivan via une session lancée sur son PC.
 - 9 → 12 déc. : super-héros (chanson v1 → v9, livré le 10 et le 11 déc.), règles démêlées le 12 déc., mémoire partagée automatique (hooks).
 - 5 → 12 déc. (« Prochaines étapes Loulou sous la mer ») : Sous la mer livrée, super-héros, 3 différences vidéos 4-5 en cours.
-- 2 → 5 déc. (« Jeu des 3 différences vidéos ») : 3 différences 1-3, Sous la mer J1 V10, 15 publications, ZIP, logo et bannière.
 
 À vérifier : rien pour l'instant (voir « Questions pour Ivan » dans STATUT.md).
