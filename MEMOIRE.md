@@ -40,10 +40,12 @@ Mise à jour : 15 déc. 2026 (soir).
 
 - 15 déc. : 3 différences = **20 min, jamais 2 fois la même différence dans une vidéo** ; être créatif (bonnet, lunettes, 3 boules, une partie qui change de couleur, décor qui change, penché, saute, remplacé).
 - 14 déc. : regarder chaque 2e action de personnage (« _b ») image par image avant de l'utiliser ; si l'objet se déforme ou vole dans tous les sens (balai de Noël), garder l'action 1.
+- 15 déc. : **production = les 15 vidéos le samedi dès que j'ai tous les documents (ou avant samedi si tout est déjà là). Rien d'autre d'automatique** : copie de 9 h 23 sur le PC annulée (Ivan ne l'avait jamais demandée) ; ne jamais créer de tâche automatique qu'Ivan n'a pas demandée.
 - 15 déc. : **déjà publié ou programmé sur YouTube = on n'y touche plus** ; on ne corrige que ce qui n'est pas encore programmé.
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 15 déc. : vérification des consignes (textes périmés corrigés) ; copie automatique de 9 h 23 sur le PC annulée par Ivan (elle avait copié les anciennes 3 différences Noël dans `2_videos_pretes` du PC) ; production du samedi corrigée (15 vidéos, jamais une semaine déjà livrée).
 - 15 déc. : Ivan : rien à refaire dans ce qui est déjà publié/programmé (super-héros gardé) ; les 15 vidéos + 15 miniatures de Noël revérifiées : plus aucun Louloup plongeur ni super-héros.
 - 15 déc. : 3 différences Noël refaites (différences créatives, Louloup et amis de Noël partout, 50 jeux vérifiés) et renvoyées en 2 ZIP ; outil rendu « par semaine » (`DIFF_THEME`).
 - 15 déc. : erreur trouvée par Ivan : 3 différences Noël avec Louloup plongeur et les anciens mondes (poisson, pieuvre) ; causes notées dans LECONS ; règle « tout de la semaine, partout ».
@@ -58,6 +60,5 @@ Mise à jour : 15 déc. 2026 (soir).
 - 9 → 12 déc. : super-héros (chanson v1 → v9, livré le 10 et le 11 déc.), règles démêlées le 12 déc., mémoire partagée automatique (hooks).
 - 5 → 12 déc. (« Prochaines étapes Loulou sous la mer ») : Sous la mer livrée, super-héros, 3 différences vidéos 4-5 en cours.
 - 2 → 5 déc. (« Jeu des 3 différences vidéos ») : 3 différences 1-3, Sous la mer J1 V10, 15 publications, ZIP, logo et bannière.
-- 1er déc. : temps de la chanson dans config.py ; liste des skills ; point sur les comptines ; répétition générale ferme / jungle / espace (29 nov. → 1er déc.).
 
 À vérifier : rien pour l'instant (voir « Questions pour Ivan » dans STATUT.md).
