@@ -43,17 +43,17 @@ Pour les enfants de 2 à 6 ans.
 ## 03 · J2 (vendredi 25 déc.) · 9 h — 03_J2_3_differences_1.mp4
 Titre
 ```
-Trouve les 3 différences avec Louloup 🔍 25 jeux de Noël et d'aventure pour les enfants (20 min)
+Trouve les 3 différences avec Louloup 🔍 25 jeux de Noël pour les enfants (20 min)
 ```
 Description
 ```
-Ouvre grand tes yeux ! 👀 Avec Louloup, trouve les 3 différences entre les deux images : un personnage a changé de couleur, un autre a grandi, un autre a disparu… 25 jeux dans la maison de Noël, sous la mer, avec les super-héros et dans l'espace ! 🎄🐠🦸🚀
+Ouvre grand tes yeux ! 👀 Avec Louloup, trouve les 3 différences entre les deux images de Noël : le hibou a mis un bonnet, le sapin a 3 boules en plus, la lune est devenue jaune… 25 jeux avec le bonhomme de neige, le sapin, le hibou, le cadeau, le chaudron, le livre, le balai et la baguette magique ! 🎄⛄🦉🎁
 Pour les enfants de 2 à 6 ans : on cherche, on montre du doigt, puis Louloup donne les réponses.
 
-0:00 Le Noël magique
-4:48 Sous la mer
-10:21 Les super-héros
-15:06 Dans l'espace
+0:00 Jeux 1 à 6 ⭐ facile
+4:35 Jeux 7 à 11 ⭐⭐
+8:21 Jeux 12 à 19 ⭐⭐⭐
+14:24 Jeux 20 à 25 ⭐⭐⭐⭐ les plus durs
 
 #jeuenfants #3differences #Louloup #noel
 ```
@@ -61,11 +61,11 @@ Pour les enfants de 2 à 6 ans : on cherche, on montre du doigt, puis Louloup do
 ## 04 · J2 (vendredi 25 déc.) · 13 h — 04_J2_Short_differences_1.mp4
 Titre
 ```
-Trouve les 3 différences ! 🔍 Noël et sous la mer
+Trouve les 3 différences ! 🔍 Spécial Noël 🎄
 ```
 Description
 ```
-2 jeux avec Louloup : regarde bien les deux images et trouve les 3 différences ! 🎄🐠
+2 jeux de Noël avec Louloup : regarde bien les deux images et trouve les 3 différences ! 🎄⛄
 Pour les enfants de 2 à 6 ans.
 #Shorts #3differences #Louloup
 ```
@@ -138,17 +138,17 @@ Pour les enfants de 2 à 6 ans.
 ## 09 · J5 (lundi 28 déc.) · 9 h — 09_J5_3_differences_2.mp4
 Titre
 ```
-Trouve les 3 différences avec Louloup 🔍 25 jeux magiques pour les enfants (20 min)
+Trouve les 3 différences avec Louloup 🔍 25 nouveaux jeux de Noël pour les enfants (20 min)
 ```
 Description
 ```
-Ouvre grand tes yeux ! 👀 Avec Louloup, trouve les 3 différences entre les deux images : un personnage a changé de couleur, un autre a grandi, un autre a disparu… 25 jeux dans la maison de Noël, sous la mer, dans la jungle et avec les super-héros ! 🎄🐙🦜🦸
+Ouvre grand tes yeux ! 👀 Avec Louloup, trouve les 3 différences entre les deux images de Noël : le hibou est devenu violet, le livre est devenu géant, le balai a mis un bonnet… 25 nouveaux jeux avec le bonhomme de neige, le sapin, le hibou, le cadeau, le chaudron, le livre, le balai et la baguette magique ! 🎄⛄🦉🎁
 Pour les enfants de 2 à 6 ans : on cherche, on montre du doigt, puis Louloup donne les réponses.
 
-0:00 Le Noël magique
-4:48 Sous la mer
-10:21 Dans la jungle
-15:08 Les super-héros
+0:00 Jeux 1 à 5 ⭐ facile
+3:49 Jeux 6 à 11 ⭐⭐
+8:21 Jeux 12 à 22 ⭐⭐⭐
+16:40 Jeux 23 à 25 ⭐⭐⭐⭐ les plus durs
 
 #jeuenfants #3differences #Louloup #noel
 ```
@@ -156,11 +156,11 @@ Pour les enfants de 2 à 6 ans : on cherche, on montre du doigt, puis Louloup do
 ## 10 · J5 (lundi 28 déc.) · 13 h — 10_J5_Short_differences_2.mp4
 Titre
 ```
-Trouve les 3 différences ! 🔍 Noël et dans la jungle
+Trouve les 3 différences ! 🔍 Noël magique ✨
 ```
 Description
 ```
-2 jeux avec Louloup : regarde bien les deux images et trouve les 3 différences ! 🎄🦜
+2 jeux de Noël avec Louloup : regarde bien les deux images et trouve les 3 différences ! 🎄🧹
 Pour les enfants de 2 à 6 ans.
 #Shorts #3differences #Louloup
 ```
