@@ -6,9 +6,9 @@ Mise à jour : 15 déc. 2026.
 ## 1. OÙ J'EN SUIS
 - **Sous la mer** : livré le 5 déc. (15 publications numérotées 01 → 15, ZIP envoyé). Publication du jeu. 10 au mer. 16 déc. Reste : avis d'Ivan sur J3, J5, Shorts J4-J7, miniatures.
 - **Super-héros** : **refait le 12 déc. avec les règles officielles et livré** (15/15, renvoyé le 12 déc. en 2 ZIP longues / Shorts dans le nouvel ordre, `louloup-videos/super-heros/2_videos_pretes/`). Publication du jeu. 17 au mer. 23 déc. Chanson gardée telle quelle (« 3, 2, 1 » et « Roaaar » : exception décidée par Ivan le 12 déc., seulement pour super-héros).
-- **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. 14 déc. : musique « parfaite » ; 2e animation du balai retirée + synchro du début refaite (Chanson seule, Chanson + quiz), renvoyées le 14 déc. dans les 2 ZIP complets (longues 361 Mio / Shorts 76 Mio). **15 déc. : chanson « vraiment parfait, bravo » (validée).** Reste : avis d'Ivan sur le reste.
+- **Noël** : **livré le 12 déc. au soir** (15/15, 2 ZIP envoyés, `louloup-videos/noel/2_videos_pretes/`). Publication jeu. 24 → mer. 30 déc. 14 déc. : musique « parfaite » ; 2e animation du balai retirée + synchro du début refaite (Chanson seule, Chanson + quiz), renvoyées le 14 déc. dans les 2 ZIP complets (longues 361 Mio / Shorts 76 Mio). **15 déc. : chanson « vraiment parfait, bravo » (validée).** 15 déc. : 3 différences (03/04/09/10) refaites tout Noël et renvoyées dans les 2 ZIP. Reste : avis d'Ivan sur le reste.
 - **Orchestre** (26 déc.), **Météo** (2 janv.), **Cuisine** (9 janv.), **Maison** (16 janv.) : kits prêts, rien reçu. **À réécrire avant de les donner** (paroles + voix off) : tous ont encore « 3, 2, 1 », des cris et l'ancien quiz.
-- **3 différences** : vidéos 1 à 3 publiées/programmées ; 4/5 (super-héros) et 6/7 (Noël) **à refaire** (15 déc.) : Louloup plongeur + anciens mondes au lieu de tout en Noël / super-héros. Question à Ivan : 20 min avec différences qui reviennent, ou ~10 jeux sans répétition ; refaire aussi super-héros ? 2 longues + 2 Shorts par semaine.
+- **3 différences** : vidéos 1 à 3 publiées/programmées ; 6/7 (Noël) **refaites le 15 déc.** (tout Noël, 25 jeux créatifs, 0 répétition, outil par semaine `DIFF_THEME`). 4/5 (super-héros, publ. 18 et 21 déc.) ont la même erreur (Louloup plongeur + anciens mondes) : **question à Ivan : les refaire ?** (pas encore de réponse). 2 longues + 2 Shorts par semaine.
 - **Chaîne** : logo et bannière terminés (5 déc.).
 - Dates à ne pas rater : chaque jeudi = début d'une semaine de publication ; prochain thème à recevoir : orchestre (kit à réécrire avant).
 
@@ -38,10 +38,12 @@ Mise à jour : 15 déc. 2026.
 - 12 déc. : **heures** : vidéo longue toujours 9 h ; un seul Short → 13 h ; 2 Shorts (J3) → 12 h et 16 h ; 3 Shorts (J7) → 9 h, 12 h et 16 h.
 - 12 déc. : **toutes les semaines, 2 ZIP (vidéos longues / Shorts)** comme pour super-héros (« c'est parfait ») ; plus d'envoi vidéo par vidéo (une vidéo seule seulement pour avoir l'avis d'Ivan).
 
+- 15 déc. : 3 différences = **20 min, jamais 2 fois la même différence dans une vidéo** ; être créatif (bonnet, lunettes, 3 boules, une partie qui change de couleur, décor qui change, penché, saute, remplacé).
 - 14 déc. : regarder chaque 2e action de personnage (« _b ») image par image avant de l'utiliser ; si l'objet se déforme ou vole dans tous les sens (balai de Noël), garder l'action 1.
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
+- 15 déc. : 3 différences Noël refaites (différences créatives, Louloup et amis de Noël partout, 50 jeux vérifiés) et renvoyées en 2 ZIP ; outil rendu « par semaine » (`DIFF_THEME`).
 - 15 déc. : erreur trouvée par Ivan : 3 différences Noël avec Louloup plongeur et les anciens mondes (poisson, pieuvre) ; causes notées dans LECONS ; règle « tout de la semaine, partout ».
 - 15 déc. : Ivan valide la chanson de Noël corrigée (« vraiment parfait, bravo ») ; synchro du début `seq3` validée.
 - 14 déc. : Noël : 2e animation du balai retirée et synchro du début refaite (Chanson seule + Chanson + quiz), remplacées dans louloup-videos ; accès au PC refusé (carte), renvoi des 2 ZIP complets.
