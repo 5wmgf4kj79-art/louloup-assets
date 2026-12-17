@@ -16,7 +16,9 @@ Ivan peut préparer plusieurs thèmes d'avance (ex. les 6 tenues de Louloup en u
 Légende Kaggle : — / lancé (date) / fini (release) / à relancer. Montage : — / en cours / livré (date).
 
 ## À faire
-- Nouvel An (26 déc.) : Ivan choisit entre 2 propositions, puis kit complet aux règles du 12 et 15 déc.
+- Nouvel An (26 déc.) : Ivan choisit entre 2 propositions (envoyées le 15 déc., redemandées le 17 déc.), puis kit complet aux règles du 12 et 15 déc. :
+  1. **La fête du Nouvel An de Louloup** (recommandé) : Louloup en tenue de fête (chapeau pointu brillant, veste à paillettes dorées) ; amis : horloge impatiente, feu d'artifice, ballon, trompette de fête, boule à facettes, chapeau de fête, serpentin, lampion. Garde vraie la phrase du quiz de Noël « la semaine prochaine, on fait de la musique ».
+  2. **Le Nouvel An sur la banquise** : Louloup explorateur polaire (anorak, bonnet) ; amis : pingouin, ours polaire, phoque, morse, renard polaire, chouette des neiges, béluga, lièvre arctique ; feux d'artifice et aurores polaires.
 - Météo, cuisine, maison : à refaire avant de les donner (« 3, 2, 1 » au début, compte « 5, 4, 3, 2, 1 » du pont, cris, ancien quiz).
 - Avant de donner les kits météo, cuisine, maison : retravailler les paroles avec plus d'imagination (consigne d'Ivan du 6 déc.).
 
