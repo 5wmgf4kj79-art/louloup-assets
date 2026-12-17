@@ -184,7 +184,7 @@ Use the attached image (the grey wolf in a party outfit on green background) ONL
 
 [excited] Bravo ! Tu es un champion !
 [happy] Bonne année, les amis !
-[cheerful] La semaine prochaine, on découvre la météo avec Loulou !
+[cheerful] La semaine prochaine, on part à la montagne avec Loulou !
 [warm] À très bientôt !
 
 [excited] Coucou les amis !
