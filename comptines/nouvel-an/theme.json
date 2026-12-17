@@ -1,0 +1,170 @@
+{
+ "theme": "nouvel-an",
+ "titre": "La fête du Nouvel An de Louloup",
+ "dossier_pc": "Louloup fête du Nouvel An",
+ "personnages": [
+  "1_lampion",
+  "2_ballon",
+  "3_chapeau",
+  "4_serpentin",
+  "5_trompette",
+  "6_boule_a_facettes",
+  "7_horloge",
+  "8_feu_d_artifice"
+ ],
+ "suivant": "la météo (Quel temps fait-il ?)",
+ "tenue_en": "a New Year's Eve party outfit: a shiny golden sequin jacket over a plain white t-shirt, a small shiny golden pointy party hat, and black glasses",
+ "actions": {
+  "1_lampion": "The round paper lantern slowly lights up with a soft warm glow and sways gently from side to side, it smiles and blinks.",
+  "2_ballon": "The balloon floats gently up and down in the air, its little curly string wiggles, it smiles and blinks.",
+  "3_chapeau": "The party hat hops up and down happily on its little feet, its fluffy pompom bounces, it smiles and blinks.",
+  "4_serpentin": "The curly party streamer wiggles and twists happily like a soft spring, it smiles and blinks.",
+  "5_trompette": "The trumpet sways to the rhythm as if playing a happy tune, a few little music notes float out of its bell, it smiles and blinks.",
+  "6_boule_a_facettes": "The disco ball gently rocks from side to side as small light reflections twinkle on its mirror tiles, it smiles and blinks.",
+  "7_horloge": "The pendulum clock taps one little foot impatiently while its golden pendulum swings left and right, it smiles and blinks.",
+  "8_feu_d_artifice": "The firework rocket bounces up a little on the spot while its fuse sparkles with small golden sparks, it smiles and blinks."
+ },
+ "extras": {
+  "1_lampion_b": [
+   "1_lampion",
+   "The paper lantern wobbles and jiggles happily like a jelly, as if dancing, and giggles. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "2_ballon_b": [
+   "2_ballon",
+   "The balloon tilts to one side, waves hello with a little bounce and laughs. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "3_chapeau_b": [
+   "3_chapeau",
+   "The party hat makes a big jump straight up and lands softly back in the same place. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "4_serpentin_b": [
+   "4_serpentin",
+   "The curly streamer giggles and curls up tighter as if being tickled, then relaxes. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "5_trompette_b": [
+   "5_trompette",
+   "The trumpet takes a deep breath, puffs up its cheeks and blows one big happy note, leaning back a little. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "6_boule_a_facettes_b": [
+   "6_boule_a_facettes",
+   "The disco ball shines brighter and many little light sparkles flash all around it, then it winks. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "7_horloge_b": [
+   "7_horloge",
+   "The clock jumps with joy and hugs itself with its little arms, smiling very happily. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "8_feu_d_artifice_b": [
+   "8_feu_d_artifice",
+   "Small golden star-shaped sparkles burst all around the firework rocket like a little firework, and it laughs happily. Then it comes back to the exact same pose as the first frame. It smiles."
+  ]
+ },
+ "quiz": [
+  [
+   "De quelle couleur est le ballon ?",
+   [
+    "#2F7FD8",
+    "#E8413C",
+    "#FFD23F"
+   ],
+   "couleur",
+   "2_ballon",
+   1
+  ],
+  [
+   "Où est la trompette ?",
+   [
+    "2_ballon",
+    "7_horloge",
+    "5_trompette"
+   ],
+   "img",
+   null,
+   2
+  ],
+  [
+   "Combien de chapeaux de fête ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "3_chapeau",
+   2
+  ],
+  [
+   "De quelle couleur est l'horloge ?",
+   [
+    "#2F7FD8",
+    "#FFD23F",
+    "#E8413C"
+   ],
+   "couleur",
+   "7_horloge",
+   0
+  ],
+  [
+   "Où est la boule à facettes ?",
+   [
+    "3_chapeau",
+    "6_boule_a_facettes",
+    "5_trompette"
+   ],
+   "img",
+   null,
+   1
+  ],
+  [
+   "Combien de serpentins ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "4_serpentin",
+   1
+  ],
+  [
+   "De quelle couleur est le lampion ?",
+   [
+    "#9B59D0",
+    "#2F7FD8",
+    "#FF8C1A"
+   ],
+   "couleur",
+   "1_lampion",
+   2
+  ],
+  [
+   "Où est le feu d'artifice ?",
+   [
+    "8_feu_d_artifice",
+    "1_lampion",
+    "4_serpentin"
+   ],
+   "img",
+   null,
+   0
+  ]
+ ],
+ "quiz_format": "question, choix (couleurs hex | personnages | nombres), type couleur|img|combien, personnage montré, index bonne réponse. Toujours 3 choix en IMAGES (règle d'Ivan, 12 déc.). Couleurs à vérifier sur les images d'Ivan.",
+ "ombres_ordre": [
+  "1_lampion",
+  "5_trompette",
+  "8_feu_d_artifice",
+  "7_horloge",
+  "3_chapeau",
+  "2_ballon",
+  "4_serpentin",
+  "6_boule_a_facettes"
+ ],
+ "ressemblants": [
+  [
+   "1_lampion",
+   "2_ballon",
+   "6_boule_a_facettes"
+  ]
+ ],
+ "ressemblants_note": "Formes rondes : jamais 2 d'entre eux dans les 3 choix d'une même question (quiz, ombres, Shorts)."
+}
