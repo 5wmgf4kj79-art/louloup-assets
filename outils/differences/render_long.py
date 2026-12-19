@@ -15,7 +15,7 @@ R = '/home/user/louloup-assets/'
 THEME = os.environ.get('DIFF_THEME', 'sous-la-mer')
 CLIPS = R + f'comptines/{THEME}/anim/louloup/'
 # clip où Louloup parle + images où sa bouche bouge. Noël : 7_parle_ecoute a la bouche fermée au milieu (51-63) -> 5_chante 14-88
-PARLE = {'noel': ('5_chante', 14, 88)}.get(THEME, ('7_parle_ecoute', 33, 90))
+PARLE = {'noel': ('5_chante', 14, 88), 'nouvel-an': ('5_chante', 14, 88)}.get(THEME, ('7_parle_ecoute', 33, 90))
 VOIX = R + 'comptines/3-differences/voix/voix_off.mp3'
 PHR = json.load(open(R + 'comptines/3-differences/voix/phrases.json'))
 MUS = R + 'comptines/3-differences/musiques/'

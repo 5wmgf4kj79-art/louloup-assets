@@ -33,10 +33,14 @@ MONDES = {
     'noel': dict(decors=['decor_chanson.png', 'decor_quiz.png', 'decor_ombres.png'], flottant=False, sol=(665, 885), volants=['balai', 'baguette'],
                  ymin=60, ymax=885, k=0.9, creatif=True,
                  pas_retourne=['baguette', 'balai', 'bonhomme_de_neige', 'cadeau', 'chaudron', 'hibou', 'livre', 'sapin']),
+    # Nouvel An (19 déc.) : salle de fête / salon / jardin la nuit ; personnages de face -> jamais retourné ; ballon qui flotte
+    'nouvel-an': dict(decors=['decor_chanson.png', 'decor_quiz.png', 'decor_ombres.png'], flottant=False, sol=(665, 885), volants=['ballon'],
+                      ymin=60, ymax=885, k=0.9, creatif=True,
+                      pas_retourne=['ballon', 'boule_a_facettes', 'chapeau', 'feu_d_artifice', 'horloge', 'lampion', 'serpentin', 'trompette']),
 }
 # amis de l'écran titre / de fin : 2 par monde de la vidéo (rangée 1 = le 1er de chaque monde, rangée 2 = le 2e)
 AMIS = {'sous-la-mer': ('poisson_clown', 'pieuvre'), 'dans-la-jungle': ('singe', 'perroquet'), 'a-la-ferme': ('cochon', 'poule'),
-        'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion'), 'noel': ('bonhomme_de_neige', 'cadeau')}
+        'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion'), 'noel': ('bonhomme_de_neige', 'cadeau'), 'nouvel-an': ('lampion', 'ballon')}
 def amis(mondes):
     """8 amis (monde, nom) pour l'écran de début / de fin. Règle d'Ivan (15 déc.) : vidéo d'un seul monde (celui de la
     semaine) -> ses 8 personnages, jamais ceux des autres semaines. Ancien mode (plusieurs mondes) : 2 par monde."""
@@ -71,6 +75,23 @@ DETAILS = {'noel': {
               ('bonnet', dict(u=0.52, v=0.15, w=0.45, pente=-18, pad=0.2)), ('noeud', dict(u=0.78, v=0.25, w=0.32))],
     'sapin': [('lunettes', dict(yeux=[(0.40, 0.465), (0.60, 0.465)], r=0.07)), ('moustache', dict(u=0.5, v=0.525, w=0.28)),
               ('boules', dict(pts=[(0.64, 0.38), (0.57, 0.70), (0.35, 0.87)], r=0.055))],
+},
+'nouvel-an': {
+    'ballon': [('lunettes', dict(yeux=[(0.36, 0.30), (0.645, 0.30)], r=0.085)), ('moustache', dict(u=0.5, v=0.385, w=0.32)),
+               ('chapeau_fete', dict(u=0.5, v=0.07, w=0.5, pad=0.3)), ('noeud', dict(u=0.42, v=0.63, w=0.30))],
+    'boule_a_facettes': [('lunettes', dict(yeux=[(0.375, 0.34), (0.62, 0.34)], r=0.075)), ('moustache', dict(u=0.5, v=0.46, w=0.26)),
+                         ('chapeau_fete', dict(u=0.5, v=0.07, w=0.42, pad=0.3)), ('noeud', dict(u=0.5, v=0.66, w=0.30))],
+    'chapeau': [('lunettes', dict(yeux=[(0.38, 0.555), (0.60, 0.555)], r=0.07)), ('moustache', dict(u=0.49, v=0.635, w=0.28)),
+                ('noeud', dict(u=0.5, v=0.79, w=0.30))],
+    'feu_d_artifice': [('lunettes', dict(yeux=[(0.35, 0.456), (0.64, 0.456)], r=0.095)), ('moustache', dict(u=0.5, v=0.52, w=0.34)),
+                       ('noeud', dict(u=0.5, v=0.62, w=0.42))],
+    'horloge': [('lunettes', dict(yeux=[(0.41, 0.215), (0.585, 0.215)], r=0.06)), ('moustache', dict(u=0.5, v=0.275, w=0.24)),
+                ('noeud', dict(u=0.5, v=0.37, w=0.36)), ('chapeau_fete', dict(u=0.5, v=0.04, w=0.62, pad=0.25))],
+    'lampion': [('lunettes', dict(yeux=[(0.38, 0.457), (0.65, 0.457)], r=0.08)), ('moustache', dict(u=0.515, v=0.56, w=0.26)),
+                ('noeud', dict(u=0.5, v=0.80, w=0.30))],
+    'serpentin': [('lunettes', dict(yeux=[(0.39, 0.27), (0.645, 0.27)], r=0.085)), ('moustache', dict(u=0.52, v=0.33, w=0.30)),
+                  ('chapeau_fete', dict(u=0.44, v=0.05, w=0.55, pad=0.3))],
+    'trompette': [('lunettes', dict(yeux=[(0.46, 0.343), (0.68, 0.343)], r=0.08)), ('moustache', dict(u=0.57, v=0.415, w=0.26))],
 }}
 # réserve approximative de différences par famille dans un monde créatif (Noël : 8 personnages, 3 décors)
 FAM_CAP = {'presence': 24, 'couleur': 14, 'taille': 8, 'orientation': 8, 'position': 6, 'detail': 19, 'decor': 11}
@@ -91,6 +112,17 @@ PARTIES = {'noel': {
     'livre': [('couverture', dict(h=(255, 295), smin=0.35), ('teinte', [-65, 95]), True)],
     'sapin': [('branches', dict(h=(75, 160), smin=0.30), ('teinte', [90, 180]), True),
               ('etoile', dict(h=(35, 65), smin=0.4, box=(0.3, 0, 0.7, 0.13)), ('teinte', [150, 270]), True)],
+},
+'nouvel-an': {
+    'trompette': [('noeud', dict(h=(340, 20), smin=0.45, box=(0.45, 0.46, 1, 0.64)), ('teinte', [210, 120]), False),
+                  ('corps', dict(h=(36, 62), smin=0.35, vmin=0.45), ('teinte', [290, 170]), True)],
+    'feu_d_artifice': [('etoiles', dict(h=(38, 65), smin=0.4), ('teinte', [150, 300]), False),
+                       ('fusee', dict(h=(250, 300), smin=0.3), ('teinte', [-120, -60]), True)],
+    'chapeau': [('pois', dict(h=(38, 65), smin=0.4), ('teinte', [170, 140]), False),
+                ('corps', dict(h=(320, 360), smin=0.3, vmin=0.4, box=(0.1, 0, 0.9, 0.85)), ('teinte', [-130, 150]), True)],
+    'horloge': [('balancier', dict(h=(35, 60), smin=0.4, box=(0, 0.4, 1, 0.95)), ('teinte', [-40, 300]), False),
+                ('caisse', dict(h=(195, 230), smin=0.3, vmin=0.2), ('teinte', [140, 100]), True)],
+    'serpentin': [('bandes_roses', dict(h=(320, 360), smin=0.15), ('teinte', [120, 200]), False)],
 }}
 # un élément du DÉCOR change : (nom, boîte dans la scène 1600x900, règle du masque, opération). Même nom = même différence.
 DECOR_EL = {'noel': {
@@ -112,6 +144,23 @@ DECOR_EL = {'noel': {
     'decor_ombres.png': [
         ('lune', (920, 95, 1080, 255), dict(h=(0, 360), smin=0.0, smax=0.25, vmin=0.6), ('colorise', 45, 0.65)),
         ('etoiles', (560, 40, 900, 230), None, ('etoiles', 3))],
+},
+'nouvel-an': {      # réglés à l'œil le 19 déc. (gâteau, pots, coussin, fleurs refusés : rien ne se voit ou rectangle visible)
+    'decor_chanson.png': [
+        ('plante', (90, 405, 240, 600), dict(h=(45, 170), smin=0.1, vmin=0.08), ('teinte', 220)),
+        ('plante_droite', (860, 430, 1000, 565), dict(h=(45, 170), smin=0.1, vmin=0.08), ('teinte', 220)),
+        ('feu_rose', (325, 330, 435, 435), dict(h=(315, 30), smin=0.3, vmin=0.3), ('teinte', 130)),
+        ('punch', (1280, 505, 1345, 562), dict(h=(340, 25), smin=0.35, vmin=0.3), ('teinte', 200)),
+        ('etoiles', (600, 225, 820, 330), None, ('etoiles', 3))],
+    'decor_quiz.png': [
+        ('plante', (680, 320, 830, 545), dict(h=(45, 170), smin=0.1, vmin=0.08), ('teinte', 220)),
+        ('guirlande', (585, 100, 770, 300), dict(h=(35, 62), smin=0.6, vmin=0.5), ('teinte', 300)),
+        ('guirlande_gauche', (0, 60, 350, 290), dict(h=(35, 62), smin=0.5, vmin=0.5), ('teinte', 300)),
+        ('etoiles', (945, 195, 1280, 325), None, ('etoiles', 3))],
+    'decor_ombres.png': [
+        ('lune', (940, 88, 1058, 198), dict(h=(0, 360), smin=0.0, smax=0.35, vmin=0.6), ('colorise', 25, 0.7)),
+        ('feu_rouge', (772, 305, 852, 392), dict(h=(320, 25), smin=0.3, vmin=0.3), ('teinte', 130)),
+        ('etoiles', (500, 25, 880, 180), None, ('etoiles', 3))],
 }}
 MIN_DIST = 470          # distance mini entre 2 différences (centres, px de la scène 1600x900)
 CERCLE_PAD = 18         # marge des cercles de réponse (= 10 px du panneau 900 px)

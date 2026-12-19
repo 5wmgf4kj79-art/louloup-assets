@@ -81,6 +81,21 @@ def boules(im, pts, r, couleurs=((236, 72, 153), (147, 51, 234), (250, 250, 250)
 
 DESSINS = {'lunettes': lunettes, 'moustache': moustache, 'bonnet': bonnet, 'noeud': noeud, 'boules': boules}
 
+def chapeau_fete(im, u, v, w, pente=-12, couleur=(60, 150, 235, 255)):
+    """Petit chapeau de fête pointu (Nouvel An, 19 déc.) : cône de couleur à pois blancs + pompon jaune, bas centré en (u, v), largeur w."""
+    B = Image.new('RGBA', (700, 900), (0, 0, 0, 0)); d = ImageDraw.Draw(B); lw = 18
+    d.polygon([(90, 800), (610, 800), (350, 140)], fill=couleur, outline=CONTOUR)
+    for (x, y) in [(260, 620), (420, 560), (330, 420), (300, 730), (480, 720), (360, 280)]:
+        d.ellipse((x - 30, y - 30, x + 30, y + 30), fill=(255, 255, 255, 255))
+    d.line([(90, 800), (350, 140), (610, 800)], fill=CONTOUR, width=lw, joint='curve')
+    d.rounded_rectangle((60, 760, 640, 850), 40, fill=(255, 214, 64, 255), outline=CONTOUR, width=lw)
+    d.ellipse((270, 40, 430, 200), fill=(255, 214, 64, 255), outline=CONTOUR, width=lw)
+    B = B.rotate(pente, resample=Image.BICUBIC, expand=True)
+    L = _canvas(im); W, H = L.size; bw = int(w * W); bh = int(B.height * bw / B.width); B = B.resize((bw, bh), Image.LANCZOS)
+    L.alpha_composite(B, (int(u * W - bw / 2), int(v * H - bh * 0.92)))
+    return _finish(im, L)
+DESSINS['chapeau_fete'] = chapeau_fete
+
 def ajoute(im, det):
     """det = (nom, paramètres) -> image du personnage avec le détail. Paramètre `pad` (fraction de la hauteur) :
     marge transparente ajoutée en haut quand le détail dépasse (bonnet) ; l'image rendue est alors (1 + pad) fois plus haute."""
