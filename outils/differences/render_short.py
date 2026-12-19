@@ -199,7 +199,7 @@ if __name__ == '__main__':
     elif cmd == 'video':
         print('durée', round(tl.total / FPS, 1), 's', len(GAMES), 'jeux')
         json.dump(GAMES, open(d + '/jeux.json', 'w'), ensure_ascii=False, indent=1)
-        RL.audio(tl, GAMES, d + '/audio.wav'); K = 2
+        RL.audio(tl, GAMES, d + '/audio.wav'); K = int(os.environ.get('DIFF_K', '2'))   # DIFF_K=1 sur une machine 2 CPU / 7 Go
         cuts = [int(tl.total * i / K) for i in range(K + 1)]
         ps = [subprocess.Popen(['python3', __file__, 'part', d, sys.argv[3], COL, str(cuts[i]), str(cuts[i + 1]), str(i)]) for i in range(K)]
         for p in ps: p.wait()

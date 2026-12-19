@@ -42,5 +42,17 @@
    "couleur": "violet",
    "miniature": "orange, étoiles, Louloup de Noël pouce en l'air (3_reflechit_pouce 85, miroir) en bas à gauche, ? rouge à droite"
   }
+ },
+ "nouvel-an (ven. 1er janv. / lun. 4 janv.)": {
+  "04_J2_Short_differences_1": {
+   "jeux": "plan_video_08.json:13,plan_video_09.json:4",
+   "mondes": "nouvel-an",
+   "couleur": "bleu"
+  },
+  "10_J5_Short_differences_2": {
+   "jeux": "plan_video_09.json:15,plan_video_08.json:3",
+   "mondes": "nouvel-an",
+   "couleur": "violet"
+  }
  }
 }
