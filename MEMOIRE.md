@@ -44,10 +44,11 @@ Mise à jour : 17 déc. 2026.
 - 15 déc. : **déjà publié ou programmé sur YouTube = on n'y touche plus** ; on ne corrige que ce qui n'est pas encore programmé.
 - 15 déc. : **fichiers d'Ivan** : il les envoie dans la conversation ; je les mets sur GitHub tout de suite (même un seul fichier), j'amasse ; Louloup + 8 personnages → Kaggle ; tout est là → montage des 15 vidéos ; **une seule notification par semaine, quand les 15 vidéos sont prêtes** (rien d'autre).
 - 15 déc. : **plus aucun compte à rebours dans les chansons** (ni « 3, 2, 1 » au début, ni « 5, 4, 3, 2, 1 » au milieu).
+- 19 déc. : **musique seule = Louloup et les 8 amis dansent tous ensemble** (chaque ami a une animation `_danse` faite sur Kaggle, prévue dès le kit).
 - 14 déc. : **Ivan ne veut plus être spammé de notifications.** Rappel du lundi coupé, contrôle du soir supprimé (il lançait Kaggle : à refaire à la main ou au contrôle du vendredi si Ivan le confirme). Ne notifier Ivan que si c'est vraiment nécessaire.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
-- 19 déc. : Nouvel An : tous les fichiers d'Ivan reçus (12 images, chanson, voix off), vérifiés, sur GitHub ; Kaggle lancé ; montage = production du samedi.
+- 19 déc. : Nouvel An : tous les fichiers d'Ivan reçus (12 images, chanson, voix off), vérifiés, sur GitHub ; Kaggle lancé ; montage = production du samedi ; Ivan : tout le monde danse ensemble pendant la musique seule (8 animations `_danse`, 2e demande Kaggle).
 - 17 déc. : Nouvel An : Ivan choisit le thème 1 (fête, électro) ; kit complet écrit (paroles en histoire jusqu'à minuit sans compte à rebours, quiz 3 images, ombres, Shorts répartis par jour) ; Ivan : après le Nouvel An, la montagne (voix off mise à jour, météo / cuisine / maison décalées d'une semaine).
 - 15 déc. : nœuds tranchés : plus de compte à rebours dans les chansons ; 1 notification quand les 15 vidéos sont prêtes ; fichiers envoyés dans la conversation → GitHub tout de suite ; orchestre retiré (Nouvel An à choisir) ; semaines finies cochées TERMINÉ.
 - 15 déc. : vérification des consignes (textes périmés corrigés) ; copie automatique de 9 h 23 sur le PC annulée par Ivan (elle avait copié les anciennes 3 différences Noël dans `2_videos_pretes` du PC) ; production du samedi corrigée (15 vidéos, jamais une semaine déjà livrée).

@@ -56,6 +56,38 @@
   "8_feu_d_artifice_b": [
    "8_feu_d_artifice",
    "Small golden star-shaped sparkles burst all around the firework rocket like a little firework, and it laughs happily. Then it comes back to the exact same pose as the first frame. It smiles."
+  ],
+  "1_lampion_danse": [
+   "1_lampion",
+   "The paper lantern dances happily to the music: it sways its body left and right in rhythm and waves its little arms in the air. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "2_ballon_danse": [
+   "2_ballon",
+   "The balloon dances happily to the music: it bobs up and down in rhythm and waves its little arms left and right. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "3_chapeau_danse": [
+   "3_chapeau",
+   "The party hat dances happily to the music: it hops from one foot to the other in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "4_serpentin_danse": [
+   "4_serpentin",
+   "The curly streamer dances happily to the music: it bounces up and down like a soft spring in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "5_trompette_danse": [
+   "5_trompette",
+   "The trumpet dances happily to the music: it sways left and right in rhythm, stepping from one foot to the other, waving its little arms. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "6_boule_a_facettes_danse": [
+   "6_boule_a_facettes",
+   "The disco ball dances happily to the music: it bounces in rhythm on its little feet and waves its arms in the air. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "7_horloge_danse": [
+   "7_horloge",
+   "The pendulum clock dances happily to the music: it steps from one little foot to the other in rhythm and waves its little arms, its pendulum swinging. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
+  ],
+  "8_feu_d_artifice_danse": [
+   "8_feu_d_artifice",
+   "The firework rocket dances happily to the music: it bounces up and down in rhythm and waves its little arms in the air. Then it comes back to the exact same pose as the first frame. It smiles and blinks."
   ]
  },
  "quiz": [
@@ -167,5 +199,6 @@
   ]
  ],
  "ressemblants_note": "Formes rondes : jamais 2 d'entre eux dans les 3 choix d'une même question (quiz, ombres, Shorts).",
- "quiz_couleurs_note": "Couleurs mesurées sur les images d'Ivan le 19 déc. : ballon #EE4A45, horloge #4E7D9E, lampion #F2743C."
+ "quiz_couleurs_note": "Couleurs mesurées sur les images d'Ivan le 19 déc. : ballon #EE4A45, horloge #4E7D9E, lampion #F2743C.",
+ "danse_note": "Ivan, 19 déc. : pendant les moments de musique seule, Louloup et les 8 amis dansent TOUS ENSEMBLE (plan fête avec les animations <n>_danse)."
 }
