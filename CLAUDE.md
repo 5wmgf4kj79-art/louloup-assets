@@ -22,6 +22,7 @@ Ivan ouvre plusieurs conversations avec cet agent. Elles doivent toutes avoir **
    - `controle-qualite` : vérifier avant de livrer.
    - `livraison` : déposer, notifier, apprendre.
    - `jeu-differences` : les 2 vidéos longues « Le jeu des 3 différences » de la semaine.
+   - `statistiques-youtube` : relevé du mois, en lecture seule, chiffres seulement dans `louloup-videos`.
    - `lipsync-louloup` : faire chanter/parler Louloup avec des lèvres synchronisées et fluides (ce qu'Ivan a refusé + méthode validée).
 
 ## Où sont les choses

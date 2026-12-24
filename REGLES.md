@@ -8,7 +8,7 @@ Ces règles valent pour les prochaines vidéos : **ce qui est livré, publié ou
 1. 15 publications par semaine : Chanson seule, Chanson + quiz, « Qui se cache ? », 4 Shorts quiz, 4 Shorts ombres, 2 longues et 2 Shorts « 3 différences ». Plus 15 miniatures et les textes. Ordre, heures et noms : skill `miniatures-textes`.
 2. Production le samedi, ou avant dès que tous les fichiers sont là. Fichiers incomplets = on ne lance rien.
 3. Ivan envoie ses fichiers dans la conversation : sur GitHub tout de suite, même un seul. Louloup + 8 personnages reçus = Kaggle ; tout reçu = montage.
-4. **Une seule notification par semaine** : « les 15 vidéos sont prêtes ». Seule exception : la règle 5.
+4. **Une seule notification par semaine** : « les 15 vidéos sont prêtes ». Exceptions : la règle 5, et une question le premier lundi du mois pour les statistiques YouTube (skill `statistiques-youtube`), sans relance.
 5. **Défaut qui reste après 2 essais** (vidéo ou Kaggle) : la vidéo n'est pas livrée. Une notification dit **quelle vidéo, à quel moment (min:s) et pourquoi**. Les autres vidéos sont livrées normalement.
 6. Aucune tâche automatique, aucun ajout, aucune retouche qu'Ivan n'a pas demandés. Nouvel écran ou changement visible : maquette et accord avant.
 7. Livraison : 2 ZIP (5 longues / 10 Shorts), envoyés dans la conversation où Ivan écrit, et `louloup-videos` branche `main`.
