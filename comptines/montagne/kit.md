@@ -108,7 +108,7 @@ La montagne avec Louloup
 
 **Où coller :** champ du **style** (Styles)
 ```
-modern stomp-and-clap folk-pop, big punchy drums, foot stomps, hand claps, bright acoustic guitar, one solo lead voice, no choir, joyful, catchy chorus, 116 bpm, French lyrics, instrumental outro
+modern stomp-and-clap folk-pop, vocals start right away, punchy drums, foot stomps, hand claps, acoustic guitar, solo lead voice, no choir, catchy chorus, 116 bpm, French lyrics, instrumental outro
 ```
 
 **Où coller :** champ des **paroles** (Lyrics)
