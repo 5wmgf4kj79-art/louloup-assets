@@ -6,7 +6,7 @@ Ces règles valent pour les prochaines vidéos : **ce qui est livré, publié ou
 
 ## 1. Production
 1. 15 publications par semaine : Chanson seule, Chanson + quiz, « Qui se cache ? », 4 Shorts quiz, 4 Shorts ombres, 2 longues et 2 Shorts « 3 différences ». Plus 15 miniatures et les textes. Ordre, heures et noms : skill `miniatures-textes`.
-2. Production le samedi, ou avant dès que tous les fichiers sont là. Fichiers incomplets = on ne lance rien.
+2. **Dès que tout est reçu, la production part tout de suite** (Kaggle puis montage), n'importe quel jour, sans redemander à Ivan. Il peut tout envoyer en une fois. Le samedi n'est qu'un filet de sécurité. Fichiers incomplets = pas de montage. **Avant de lancer** : écrire « EN COURS » (date, conversation) sur la ligne du thème dans `STATUT.md` et pousser sur `main`, pour qu'une autre conversation ne la lance pas en double ; l'enlever si la production s'arrête.
 3. Ivan envoie ses fichiers dans la conversation : sur GitHub tout de suite, même un seul. Louloup + 8 personnages reçus = Kaggle ; tout reçu = montage.
 4. **Une seule notification par semaine** : « les 15 vidéos sont prêtes ». Exceptions : la règle 5, et une question le premier lundi du mois pour les statistiques YouTube (skill `statistiques-youtube`), sans relance.
 5. **Défaut qui reste après 2 essais** (vidéo ou Kaggle) : la vidéo n'est pas livrée. Une notification dit **quelle vidéo, à quel moment (min:s) et pourquoi**. Les autres vidéos sont livrées normalement.

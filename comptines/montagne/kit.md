@@ -3,8 +3,7 @@
 Validé par Ivan le 24 déc. (tenue + 8 amis). Publication : du jeudi 7 au mercredi 13 janvier.
 
 ## Quand envoyer
-- **Mercredi 30 décembre au soir** : Louloup + les 8 amis.
-- **Vendredi 1er janvier au soir** : décor(s), chanson, voix off. Dernier délai : samedi 2 janvier à 13 h.
+- **Tout en une fois**, quand tu es prêt. Dernier délai : samedi 2 janvier à 13 h. Dès que j'ai tout, je lance la production.
 
 Envoie chaque fichier **dans la conversation**, dès qu'il est prêt. Je m'occupe des noms, tu n'as rien à renommer.
 

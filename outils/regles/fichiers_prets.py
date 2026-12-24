@@ -13,8 +13,12 @@ def prochain():
         c = [x.strip() for x in l.split("|")]
         if len(c) > 7 and re.fullmatch(r"[a-z][a-z0-9-]+", c[1]) and "TERMINÉ" not in l: return c[1]
 
+def en_cours(t):
+    return any(re.match(rf"\|\s*{re.escape(t)}\s*\|", l) and "EN COURS" in l for l in (R / "STATUT.md").read_text().split("\n"))
+
 t = sys.argv[1] if len(sys.argv) > 1 else prochain()
 if not t: print("PAS PRET : aucun thème à produire"); sys.exit(1)
+if en_cours(t): print(f"PAS PRET : {t}, production déjà EN COURS dans une autre conversation (STATUT.md), ne pas la lancer 2 fois"); sys.exit(1)
 d = R / "comptines" / t; depot = d / "depot"; manque = []
 if not (d / "theme.json").exists(): manque.append("kit (theme.json)"); P = []
 else: P = json.loads((d / "theme.json").read_text())["personnages"]

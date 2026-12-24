@@ -16,12 +16,11 @@ Mise à jour : 24 déc. 2026. Détail des semaines passées : `historique/STATUT
 Légende : — / en cours / fini. Un thème « TERMINÉ » ne se refait jamais.
 
 ## À faire, dans l'ordre
-1. Montagne : recevoir les fichiers d'Ivan (Louloup + 8 amis le 30 déc. au soir, le reste le 1er janv. au soir). Dès les 9 images : vérifier les bouches fermées, puis Kaggle.
+1. Montagne : Ivan envoie tout en une fois, un vendredi ou un samedi (au plus tard sam. 2 janv. 13 h). À la réception : vérifier les bouches fermées, écrire EN COURS, puis lancer Kaggle et le montage tout de suite (règle 2).
 2. Essai « Louloup réfléchit en bougeant un peu » (règle 20) à montrer à Ivan avant le montage de la montagne.
 3. Kits météo, cuisine, maison : paroles, quiz et voix off à réécrire, personnages et styles gardés. **Ne pas les donner à Ivan avant.**
 4. Accepté par Ivan le 24 déc., pas encore fait : contrôle obligatoire avant livraison ; compteur de 2 essais (Kaggle et vidéos).
 
 ## Questions pour Ivan
-- Vidéos super-héros sans aucun chiffre dans YouTube Studio : sont-elles bien publiques ? (détail dans `louloup-videos/statistiques/`)
 - « Le défaut à traiter le jeudi » : aucune trace de cette règle ; demander à Ivan ce qu'il veut le jeudi.
 - Nouvel An (constaté à l'audit, rien n'a été touché) : `#quiseacache` à corriger en `#quisecache` dans le texte n° 11 au moment de le coller sur YouTube.
