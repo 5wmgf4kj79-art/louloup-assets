@@ -1,4 +1,4 @@
-# Montagne : proposition du 24 déc. 2026 (EN ATTENTE de l'accord d'Ivan, ne pas écrire le kit avant)
+# Montagne : proposition du 24 déc. 2026 (VALIDÉE par Ivan le 24 déc., avec 3 changements : guimauve qui reste dans la tasse, montagne sans skieurs, télécabine sans câble ; puis bouches fermées partout. Version à jour : `kit.md`)
 
 Titre provisoire : « La montagne avec Louloup ». Idée : Louloup grimpe jusqu'au sommet et réveille ses amis en chemin, pour danser tout en haut.
 Musique proposée : pop-folk moderne qui tape des mains et des pieds (différent de l'électro du Nouvel An et de l'afro-pop de la météo).

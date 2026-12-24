@@ -36,4 +36,4 @@ Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…
 - ComfyUI tué par l'arrêt d'une cellule : le lancer avec `start_new_session=True`.
 
 ## Après
-Mettre à jour `STATUT.md` (lancé à …, fini à …, résultats dans `comptines/<theme>/anim/`). Vérifier quelques images de chaque clip (planche) avant le montage : bon personnage, boucle sans saut, fond vert propre, et en pleine taille : visage entier, mains et pieds de la bonne couleur. Action ratée : la refaire une fois (`SEULEMENT`), sinon prendre sa danse (règle 21).
+Mettre à jour `STATUT.md` (lancé à …, fini à …, résultats dans `comptines/<theme>/anim/`). Vérifier quelques images de chaque clip (planche) avant le montage : bon personnage, boucle sans saut, fond vert propre, et en pleine taille : visage entier, mains et pieds de la bonne couleur. **Bouche de l'ami fermée du début à la fin (règle 40)** et rien de détaché (règle 41), sinon l'action est ratée. Action ratée : la refaire une fois (`SEULEMENT`), sinon prendre sa danse (règle 21).

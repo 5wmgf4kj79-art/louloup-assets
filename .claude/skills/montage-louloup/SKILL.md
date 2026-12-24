@@ -68,6 +68,7 @@ Script V10 : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `re
 | `C:<perso>` | couplet : animation du personnage incrustée sur le décor flouté, **lente avancée 1,00→1,06** | chaque couplet |
 - Cadrages de Louloup : seulement large (1,0) et moyen (1,25), en alternance ; lente avancée +5 % dans chaque plan. **Jamais de gros plan ×1,8** (flou). Clips HD (×4 Real-ESRGAN, `clips_hd/`).
 - Rythme : calme (chanson pour enfants) ; une coupe par phrase au plus, pas de montage rapide.
+- **Seul Louloup chante (règle 40)** : aucun ami à l'écran avec la bouche ouverte ou qui bouge pendant une voix (chanson, quiz, jeu, 3 différences).
 - **Aucun effet ne doit cacher la bouche** pendant un mot clé.
 
 **4.3 La bouche (`outils/lipsync/greffe/natif2.py`)**

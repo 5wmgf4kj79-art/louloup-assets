@@ -36,6 +36,10 @@ Ces règles valent pour les prochaines vidéos : **ce qui est livré, publié ou
 23. 2 personnages au plus par passage court (environ 2 s chacun).
 24. Même aspect du début à la fin ; seulement les personnages de la semaine, partout.
 
+## 4 bis. Bouche des amis (règle définitive d'Ivan, 24 déc.)
+40. **Seul Louloup chante.** Les amis ont un visage et une bouche, mais ils ne chantent et ne parlent **jamais**. Pendant qu'on entend une voix, ils dansent ou sourient, **bouche fermée**. Bâiller ou rigoler : seulement quand on n'entend pas la voix. À écrire dans chaque texte d'image et chaque demande d'animation, et à vérifier sur chaque clip puis sur la vidéo finie.
+41. Aucun petit élément détaché du personnage (guimauve qui saute, skieurs, câble, fumée, étincelles).
+
 ## 5. Quiz, jeux et Shorts
 25. Modèle : Sous la mer. Quiz toujours avec **3 images** à choisir : couleur, où est, combien. Jamais de mot à lire, jamais « Comment est… ? », jamais « Qui fait… ? ».
 26. « Qui se cache ? » : une ombre + 3 choix en images.

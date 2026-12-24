@@ -1,0 +1,203 @@
+{
+ "theme": "montagne",
+ "titre": "La montagne avec Louloup",
+ "dossier_pc": "Louloup à la montagne",
+ "personnages": [
+  "1_marmotte",
+  "2_bouquetin",
+  "3_renard",
+  "4_luge",
+  "5_telecabine",
+  "6_chocolat_chaud",
+  "7_chalet",
+  "8_montagne"
+ ],
+ "suivant": "la météo",
+ "tenue_en": "a royal blue puffer jacket, a yellow knitted beanie with a pompom and his ears sticking out, dark blue snow trousers, dark snow boots, no gloves, no scarf, and black glasses",
+ "actions": {
+  "1_marmotte": "The sleepy marmot slowly stretches its little arms up, then relaxes, and blinks with sleepy eyes. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "2_bouquetin": "The ibex makes small playful jumps up and down on the spot, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "3_renard": "The curious fox tilts its head to one side, then to the other side, looking closely, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "4_luge": "The sled wobbles impatiently from one foot to the other, eager to go, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "5_telecabine": "The gondola cabin gently rocks from side to side with a dreamy look, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "6_chocolat_chaud": "The mug waddles gently from one foot to the other, and blinks. The marshmallow stays stuck inside the mug. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "7_chalet": "The chalet shivers gently as if it were a little cold, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it.",
+  "8_montagne": "The giant mountain slowly stands up taller and straighter, then settles back, and blinks. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+ },
+ "extras": {
+  "1_marmotte_b": [
+   "1_marmotte",
+   "The marmot bends its knees and leans gently left and right with its arms out to the sides, as if it were skiing in a dream. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "2_bouquetin_b": [
+   "2_bouquetin",
+   "The ibex politely bows its head with its big horns to say hello, then stands up straight again. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "3_renard_b": [
+   "3_renard",
+   "The fox wiggles and wrinkles its nose as if it tickled, then gives a quick little shake of its head. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "4_luge_b": [
+   "4_luge",
+   "The sled bends its little knees and makes one soft jump straight up as if going over a bump, then lands gently in the same place. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "5_telecabine_b": [
+   "5_telecabine",
+   "The gondola cabin leans forward a little to look down and waves hello with one hand, then stands up straight again. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "6_chocolat_chaud_b": [
+   "6_chocolat_chaud",
+   "The marshmallow jiggles softly like jelly while staying stuck inside the mug the whole time, and the mug looks up at it with happy eyes. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "7_chalet_b": [
+   "7_chalet",
+   "The chalet wraps its little arms around itself in a warm hug and closes its eyes happily, then relaxes. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "8_montagne_b": [
+   "8_montagne",
+   "The mountain wiggles its whole body gently from side to side as if it were being tickled, with happy closed eyes. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "1_marmotte_danse": [
+   "1_marmotte",
+   "The marmot dances happily to the music: it sways left and right in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "2_bouquetin_danse": [
+   "2_bouquetin",
+   "The ibex dances happily to the music: it hops from one foot to the other in rhythm and waves its arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "3_renard_danse": [
+   "3_renard",
+   "The fox dances happily to the music: it steps left and right in rhythm, its thick tail swaying. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "4_luge_danse": [
+   "4_luge",
+   "The sled dances happily to the music: it bounces in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "5_telecabine_danse": [
+   "5_telecabine",
+   "The gondola cabin dances happily to the music: it sways left and right in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "6_chocolat_chaud_danse": [
+   "6_chocolat_chaud",
+   "The mug dances happily to the music: it sways in rhythm and waves its little arms. The marshmallow stays stuck inside the mug. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "7_chalet_danse": [
+   "7_chalet",
+   "The chalet dances happily to the music: it bounces from one foot to the other in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ],
+  "8_montagne_danse": [
+   "8_montagne",
+   "The mountain dances happily to the music: it sways heavily left and right in rhythm and waves its little arms. Then it comes back to the exact same pose as the first frame. The character keeps its mouth closed in a gentle smile the whole time, lips together: it never opens its mouth, never talks and never sings. Nothing appears around it, nothing comes off it."
+  ]
+ },
+ "quiz": [
+  [
+   "De quelle couleur est la luge ?",
+   [
+    "#2F7FD8",
+    "#FFC928",
+    "#E0353B"
+   ],
+   "couleur",
+   "4_luge",
+   2
+  ],
+  [
+   "Où est la marmotte ?",
+   [
+    "1_marmotte",
+    "5_telecabine",
+    "6_chocolat_chaud"
+   ],
+   "img",
+   null,
+   0
+  ],
+  [
+   "Combien de chalets ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "7_chalet",
+   2
+  ],
+  [
+   "De quelle couleur est le renard ?",
+   [
+    "#2F7FD8",
+    "#F28C28",
+    "#8E4FC0"
+   ],
+   "couleur",
+   "3_renard",
+   1
+  ],
+  [
+   "Où est le chocolat chaud ?",
+   [
+    "2_bouquetin",
+    "4_luge",
+    "6_chocolat_chaud"
+   ],
+   "img",
+   null,
+   2
+  ],
+  [
+   "Combien de bouquetins ?",
+   [
+    1,
+    2,
+    3
+   ],
+   "combien",
+   "2_bouquetin",
+   1
+  ],
+  [
+   "De quelle couleur est la télécabine ?",
+   [
+    "#FFC928",
+    "#E0353B",
+    "#2F7FD8"
+   ],
+   "couleur",
+   "5_telecabine",
+   0
+  ],
+  [
+   "Où est la montagne ?",
+   [
+    "3_renard",
+    "8_montagne",
+    "4_luge"
+   ],
+   "img",
+   null,
+   1
+  ]
+ ],
+ "ombres_ordre": [
+  "5_telecabine",
+  "1_marmotte",
+  "8_montagne",
+  "3_renard",
+  "2_bouquetin",
+  "4_luge",
+  "6_chocolat_chaud",
+  "7_chalet"
+ ],
+ "ressemblants": [
+  [
+   "7_chalet",
+   "8_montagne"
+  ],
+  [
+   "5_telecabine",
+   "7_chalet"
+  ]
+ ]
+}

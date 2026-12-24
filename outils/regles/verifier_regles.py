@@ -107,6 +107,12 @@ def kit(t):
     for suf, quoi in (("_b", "2e action (règle 21)"), ("_danse", "danse (règle 22)")):
         manque = [p for p in P if p + suf not in X]
         if manque: note(f, 1, f"{quoi} manquante pour {len(manque)} personnage(s)")
+    for nom, act in [*j.get("actions", {}).items(), *((k, v[1]) for k, v in X.items())]:
+        if not re.search(r"mouth closed", act, re.I): note(f, 1, f"{nom} : « bouche fermée » pas écrit (règle 40)")
+        if re.search(r"laugh|giggl|yawn|sneez|(?<!never )(?<!never talks and never )\b(sings?|talks?)\b|(?<!never )opens? its mouth", act, re.I):
+            note(f, 1, f"{nom} : action bouche ouverte (règle 40)", act)
+    n_img = len(re.findall(r"closed-mouth smile", (d / "kit.md").read_text()))
+    if n_img < len(P): note(f"comptines/{t}/kit.md", 1, f"bouche fermée écrite dans {n_img} texte(s) d'image pour {len(P)} amis (règle 40)")
     if re.search(r"holding", j.get("tenue_en", "")): note(f, 1, "objet dans la main de Louloup (règle 19)")
     Q = j.get("quiz", [])
     if len(Q) != 8: note(f, 1, f"{len(Q)} questions au lieu de 8")

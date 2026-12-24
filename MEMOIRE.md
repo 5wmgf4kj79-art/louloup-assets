@@ -5,7 +5,7 @@ Mise à jour : 24 déc. 2026.
 
 ## 1. OÙ J'EN SUIS
 - **Sous la mer, super-héros, Noël, Nouvel An : ✅ TERMINÉS, ne rien refaire.** Nouvel An : livré le 19 déc., à publier du jeu. 31 déc. au mer. 6 janv.
-- **Montagne** (production sam. 2 janv., publication 7 → 13 janv.) : tenue et 8 amis proposés le 24 déc., **attendre l'accord d'Ivan avant d'écrire le kit**.
+- **Montagne** (production sam. 2 janv., publication 7 → 13 janv.) : tenue et 8 amis validés, **kit complet prêt** (24 déc.) ; j'attends ses fichiers : images le 30 déc. au soir, le reste le 1er janv. au soir.
 - **Météo** (14 janv.), **cuisine** (21 janv.), **maison rigolote** (28 janv.) : kits à réécrire après la montagne ; rien reçu, rien généré.
 - **Audit du 24 déc.** : ménage des règles fait. Restent, acceptés par Ivan : contrôle obligatoire avant livraison, limite de 2 essais dans les scripts, essai « Louloup réfléchit en bougeant » à lui montrer.
 - **Production du samedi** : regarde d'abord si les fichiers sont là (`outils/regles/fichiers_prets.py`) ; sinon elle s'arrête tout de suite.
@@ -15,7 +15,7 @@ Mise à jour : 24 déc. 2026.
 Toutes dans `REGLES.md`. N'en écrire aucune ici.
 
 ## 3. JOURNAL (une ligne par conversation, la plus récente en haut, 15 max)
-- 24 déc. : audit de l'agent, 7 contradictions tranchées par Ivan, règles réunies dans `REGLES.md`, script `verifier_regles.py`, planning remis à jour, montagne proposée.
+- 24 déc. : audit de l'agent, 7 contradictions tranchées par Ivan, règles réunies dans `REGLES.md`, script `verifier_regles.py`, planning remis à jour, montagne validée et kit écrit ; nouvelle règle définitive 40 : seul Louloup chante, amis bouche fermée.
 - 20 déc. : Nouvel An revérifié (15/15 dans louloup-videos) : Ivan peut publier (il n'avait rien programmé ; « C'est fait, c'est bon » était une question mal comprise). Les 2 ZIP renvoyés dans cette conversation (ceux du 19 étaient dans la conversation de la production du samedi, Ivan ne les voyait pas). Prochaine étape : proposer la tenue et les 8 amis de la montagne quand il voudra.
 - 19 déc. (production du samedi) : Nouvel An monté et livré 15/15 (2 ZIP) ; danses Kaggle reçues à 15 h 15 UTC ; 1re fois : fêtes où tout le monde danse ensemble (musique seule) ; 3 différences : monde nouvel-an (chapeau de fête dessiné, couleurs, décor) ; 2 rendus lourds max à la fois (2 processus tués par manque de mémoire, refaits).
 - 19 déc. : Nouvel An : tous les fichiers d'Ivan reçus (12 images, chanson, voix off), vérifiés, sur GitHub ; Kaggle lancé ; montage = production du samedi ; Ivan : tout le monde danse ensemble pendant la musique seule (8 animations `_danse`, 2e demande Kaggle).
