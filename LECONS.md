@@ -301,3 +301,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-24 : montagne : paroles validées par Ivan (« c'est parfait pour la chanson »), il peut générer dans Suno.
 - 2026-12-24 : Ivan demande, le premier lundi du mois à partir du 4 janv., une question pour regarder ses statistiques YouTube (lecture seule, chiffres seulement dans `louloup-videos`, 3 conclusions, pas de relance).
 - 2026-12-24 : Ivan active le rappel mensuel des statistiques YouTube.
+- 2026-12-24 : premier relevé YouTube rapporté par Ivan (partiel), rangé et analysé dans `louloup-videos` ; test proposé pour les 3 différences de la montagne, en attente.

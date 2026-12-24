@@ -10,6 +10,7 @@ Mise à jour : 24 déc. 2026.
 - **Audit du 24 déc.** : ménage des règles fait. Restent, acceptés par Ivan : contrôle obligatoire avant livraison, limite de 2 essais dans les scripts, essai « Louloup réfléchit en bougeant » à lui montrer.
 - **Production du samedi** : regarde d'abord si les fichiers sont là (`outils/regles/fichiers_prets.py`) ; sinon elle s'arrête tout de suite.
 - **Statistiques YouTube** : skill `statistiques-youtube` prête, rappel du premier lundi du mois ACTIVÉ par Ivan le 24 déc. (1re fois : lundi 4 janv., 7 h 19 ; il se reprogramme lui-même chaque mois).
+- **Relevé de décembre** reçu le 24 déc. (partiel, 1-22), analysé dans `louloup-videos/statistiques/2026-12.md` ; à compléter le 4 janv. ; une amélioration proposée, attendre son oui.
 - **Chaîne** : logo et bannière terminés.
 
 ## 2. RÈGLES
