@@ -22,6 +22,5 @@ Légende : — / en cours / fini. Un thème « TERMINÉ » ne se refait jamais.
 4. Accepté par Ivan le 24 déc., pas encore fait : contrôle obligatoire avant livraison ; compteur de 2 essais (Kaggle et vidéos).
 
 ## Questions pour Ivan
-- Statistiques YouTube : la tâche du lundi est prête (premier lundi du mois, dès le 4 janv., 7 h 19) mais encore coupée : l'activer ?
 - « Le défaut à traiter le jeudi » : aucune trace de cette règle ; demander à Ivan ce qu'il veut le jeudi.
 - Nouvel An (constaté à l'audit, rien n'a été touché) : `#quiseacache` à corriger en `#quisecache` dans le texte n° 11 au moment de le coller sur YouTube.

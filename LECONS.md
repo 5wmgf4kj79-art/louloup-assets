@@ -300,3 +300,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-24 : montagne : Ivan valide la tenue et les 8 amis avec 3 changements (guimauve qui reste dans la tasse, montagne sans skieurs, télécabine sans câble). **Règle définitive : seul Louloup chante, les amis restent bouche fermée pendant la voix.** Trouvé en écrivant le kit : au Nouvel An, 7 images d'amis sur 8 avaient déjà la bouche ouverte ; la consigne est donc aussi dans les textes d'images et ajoutée par le robot Kaggle à chaque demande.
 - 2026-12-24 : montagne : paroles validées par Ivan (« c'est parfait pour la chanson »), il peut générer dans Suno.
 - 2026-12-24 : Ivan demande, le premier lundi du mois à partir du 4 janv., une question pour regarder ses statistiques YouTube (lecture seule, chiffres seulement dans `louloup-videos`, 3 conclusions, pas de relance).
+- 2026-12-24 : Ivan active le rappel mensuel des statistiques YouTube.

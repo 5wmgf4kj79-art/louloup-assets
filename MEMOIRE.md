@@ -9,7 +9,7 @@ Mise à jour : 24 déc. 2026.
 - **Météo** (14 janv.), **cuisine** (21 janv.), **maison rigolote** (28 janv.) : kits à réécrire après la montagne ; rien reçu, rien généré.
 - **Audit du 24 déc.** : ménage des règles fait. Restent, acceptés par Ivan : contrôle obligatoire avant livraison, limite de 2 essais dans les scripts, essai « Louloup réfléchit en bougeant » à lui montrer.
 - **Production du samedi** : regarde d'abord si les fichiers sont là (`outils/regles/fichiers_prets.py`) ; sinon elle s'arrête tout de suite.
-- **Statistiques YouTube** : skill `statistiques-youtube` prête, tâche du premier lundi du mois écrite mais pas activée (attendre le oui d'Ivan).
+- **Statistiques YouTube** : skill `statistiques-youtube` prête, rappel du premier lundi du mois ACTIVÉ par Ivan le 24 déc. (1re fois : lundi 4 janv., 7 h 19 ; il se reprogramme lui-même chaque mois).
 - **Chaîne** : logo et bannière terminés.
 
 ## 2. RÈGLES
