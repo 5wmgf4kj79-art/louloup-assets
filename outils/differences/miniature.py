@@ -19,9 +19,9 @@ d = ImageDraw.Draw(im)
 sc = pw / 1600; b = circ[0]; circle(d, b, sc, (W - 40 - pb.width + 12, y + 12), width=12)
 txt(d, (W // 2, 120), 'Trouve les 3 différences !', 128, fill='white', sw=12)
 d.text((W // 2, 120), 'Trouve les 3 différences !', font=font(128), fill=JAUNE, anchor='mm', stroke_width=12, stroke_fill=BLEU)
-# badge 20 min
+# badge : environ 18 min depuis la règle 42
 d.rounded_rectangle((W - 420, H - 220, W - 60, H - 70), 50, fill=ROUGE, outline='white', width=8)
-d.text((W - 240, H - 145), '20 MIN', font=font(96), fill='white', anchor='mm')
+d.text((W - 240, H - 145), os.environ.get('DIFF_MIN', '18') + ' MIN', font=font(96), fill='white', anchor='mm')
 # texte bas
 d.text((W // 2 + 60, H - 140), f'{len(G)} jeux !', font=font(110), fill='white', anchor='mm', stroke_width=12, stroke_fill=BLEU)
 # Louloup dans la tenue de la semaine (DIFF_THEME=noel ; Ivan, 15 déc.)

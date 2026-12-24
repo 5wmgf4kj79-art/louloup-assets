@@ -124,24 +124,32 @@ class TL:
             s.voice.append((tt / FPS, p)); times.append(tt); tt += d * FPS + g
         return times
 
+RAPIDES = 3          # nombre de premiers jeux avec 10 s de recherche au lieu de 25 (règle 42, Ivan, 24 déc.)
+def recherche_courte(tl):
+    """10 s de recherche exactement (240 images), Louloup toujours en mouvement. Renvoie l'instant du ding."""
+    s0 = tl.t
+    tl.clip('2_montre', speed=116 / 89); tl.clip('1_attente_coucou', speed=116 / 83)
+    tl.clip('3_reflechit_pouce', 2, 70); ding = tl.t; assert abs(ding - s0 - 10 * FPS) < 1
+    tl.clip('3_reflechit_pouce', 70, 118); return ding
+
 def build(games):
     tl = TL(); rng = random.Random(7)
-    # intro
-    tl.ev.append(('intro', tl.t))
-    tl.parle('intro_aujourdhui')          # intro courte (Ivan : l'intro de 20 s était beaucoup trop longue)
+    # aucun écran de titre : le 1er jeu est à l'image dès la 1re seconde (règle 42)
     starts = ['debut_maintenant', 'debut_yeux', 'debut_encore']; praises = ['bravo_oeil', 'bravo_genial', 'bravo_toutes', 'bravo']
     N = len(games)
     for i, g in enumerate(games):
         last = i == N - 1; hard = any(d['kind'] in ('retourne', 'petit') for d in g['diffs'])
-        sp = 'debut_trouve' if i == 0 else ('debut_derniere' if last else ('debut_difficile' if hard and rng.random() < 0.6 else starts[i % 3]))
+        sp = 'accroche_short' if i == 0 else ('debut_derniere' if last else ('debut_difficile' if hard and rng.random() < 0.6 else starts[i % 3]))
         tl.ev.append(('game', tl.t, i)); tl.parle(sp)
         s0 = tl.t
-        for c in ['2_montre', '1_attente_coucou', '3_reflechit_pouce', '2_montre']: tl.clip(c)
-        h = i % 3
-        if h == 0: tl.parle('indice_partout')
-        elif h == 1: tl.parle('indice_secondes')
-        else: tl.clip('1_attente_coucou', speed=1.15)
-        tl.clip('3_reflechit_pouce', 2, 70); ding = tl.t; tl.clip('3_reflechit_pouce', 70, 118)
+        if i < RAPIDES: ding = recherche_courte(tl)
+        else:
+            for c in ['2_montre', '1_attente_coucou', '3_reflechit_pouce', '2_montre']: tl.clip(c)
+            h = i % 3
+            if h == 0: tl.parle('indice_partout')
+            elif h == 1: tl.parle('indice_secondes')
+            else: tl.clip('1_attente_coucou', speed=1.15)
+            tl.clip('3_reflechit_pouce', 2, 70); ding = tl.t; tl.clip('3_reflechit_pouce', 70, 118)
         tl.ev.append(('search', s0, ding, i)); tl.dings.append(ding / FPS)
         for k in range(1, 6): tl.ticks.append(ding / FPS - k)
         tl.parle('reponses')
@@ -280,7 +288,7 @@ def frame_at(tl, t):
         nxt = [e for e in ev if e[0] == 'game']
         if nxt and t > nxt[0][1] - 8: w = (t - (nxt[0][1] - 8)) / 8; arr = arr * (1 - w) + game_screen(0, 0.0, [0, 0, 0], 0) * w
     elif mode in ('game', 'outro'):
-        appear = clamp((t - g0) / (0.4 * FPS), 0, 1)
+        appear = 1.0 if gi == 0 else clamp((t - g0) / (0.4 * FPS), 0, 1)       # 1er jeu visible dès la 1re image
         circ_t = [e[1] for e in ev if e[0] == 'circle' and e[2] == gi]
         progs = [pop((t - ct) / (0.3 * FPS)) for ct in circ_t]; found = sum(1 for ct in circ_t if t >= ct)
         arr = game_screen(gi, appear, progs, found)

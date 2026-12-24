@@ -45,10 +45,18 @@ Ces règles valent pour les prochaines vidéos : **ce qui est livré, publié ou
 26. « Qui se cache ? » : une ombre + 3 choix en images.
 27. **Chaque Short se comprend tout seul**, sans la chanson. Jamais 2 personnages qui se ressemblent dans les mêmes choix.
 28. Compte à rebours à l'écran : 7 s dans le quiz long, 5 s dans le jeu et les Shorts.
-29. « 3 différences » : 20 min, 25 jeux, **jamais 2 fois la même différence dans une vidéo**, différences créatives et bien visibles.
+29. « 3 différences » : 25 jeux, environ 18 min (écrire la vraie durée dans le titre et sur la miniature), **jamais 2 fois la même différence dans une vidéo**, différences créatives et bien visibles.
+
+## 5 bis. Démarrage direct (Ivan, 24 déc. : « faut que ça parte direct »)
+42. **Aucune attente au début, dans toutes les vidéos.** Il se passe quelque chose dès la 1re image :
+    - 3 différences (longues et Shorts) : pas d'écran de titre, le 1er jeu est là tout de suite ; **10 s de recherche** pour les 3 premiers jeux et dans les Shorts, 25 s ensuite ;
+    - « Qui se cache ? » : la 1re ombre et ses 3 images dès la 1re image, Louloup parle par-dessus ; pas de « Coucou » ni d'écran de titre ;
+    - Chanson : le titre s'affiche par-dessus Louloup et ses amis qui dansent, jamais sur un écran vide ; début musical coupé à 2 s au plus si la chanson le permet ; un ami visible avant 0:05 ;
+    - quiz de la fin de la chanson : 1re question 5 s au plus après la dernière parole chantée ;
+    - Shorts : la question est à l'écran dès la 1re image.
 
 ## 6. Titre, miniatures, textes
-30. Titre de la chanson : fondu doux, sans saut ni rebond.
+30. Titre de la chanson : par-dessus l'image qui bouge (règle 42), fondu doux, sans saut ni rebond.
 31. Miniatures : **toutes les couleurs différentes le même jour, vidéo longue comprise**, et une pose de Louloup différente à chaque fois. Rien de coupé, tout lisible.
 32. Textes : orthographe et hashtags vérifiés, chapitres justes, jamais d'appel à commenter.
 

@@ -57,10 +57,12 @@ Script V10 : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `re
 - Intro parlée trop forte (« il crie trop ») : baisser SEULEMENT la voix avec la piste demucs : `mix + (g − 1) · voix` (−4,5 dB, rampes 0,1 s). La voix demucs est **décalée** par rapport au MP3 (sous la mer : 1105 échantillons à 48 kHz = 23 ms) : mesurer le décalage par corrélation avant. Vérifier hors zone que les échantillons sont identiques (volumedetect avec -ss trompe).
 - Tempo : `librosa.beat.beat_track` → `ls/beats.npy` (sous la mer 152 BPM) pour les plans de fête.
 
+- **Démarrage direct (règle 42)** : début musical sans voix > 2 s = le couper sur un temps (fondu court), sans toucher aux paroles ; un ami à l'écran avant 0:05. Chanson + quiz : 1re question 5 s au plus après la dernière parole chantée (couper « Coucou… » et « Tu as bien chanté… » si besoin).
+
 **4.2 Les plans (liste `T`)** — types :
 | Code | Plan | Quand |
 |---|---|---|
-| `titre` | carton titre : fondu 0,5 s + zoom 0,90→1,00 lissé (smoothstep), très lente avancée, puis **fondu enchaîné ≈ 0,3 s** vers Louloup. JAMAIS de rebond (« à-coup bizarre ») | jusqu'à la 1re parole |
+| `titre` | **titre par-dessus Louloup et ses amis qui dansent, jamais sur un décor vide (règle 42)** : fondu 0,5 s + zoom 0,90→1,00 lissé (smoothstep), très lente avancée, puis **fondu enchaîné ≈ 0,3 s** vers Louloup. JAMAIS de rebond (« à-coup bizarre ») | jusqu'à la 1re parole |
 | `N:<clip>` / `N:?x` | Louloup chante avec SA VRAIE BOUCHE (clips `5_chante` / `7_parle_ecoute`), clip choisi et calé par `natif2.py` | là où la bouche suit bien la voix (corrélation ≥ 0,6) et sur les mots clés (« Loulou ») |
 | `D:<clip>:<début>:<vitesse>` | Louloup **danse** seul (`6_danse_marche`, `4_applaudit_saute`), zoom avant doux 1,00→1,12, pieds toujours visibles | **seulement sans voix** (règle 15) ; si la synchro est faible pendant la voix, montrer les amis |
 | `F:<clip>:<début>:<vitesse>:<amis>` | **fête** (Ivan, 19 déc. : **à chaque passage de musique seule, tous ensemble**, chaque ami avec sa vraie animation `<n>_danse` s'il l'a) : Louloup danse au centre + 4 ou 8 animaux autour (rang du fond plus petit, larges plafonnés), chacun **rebondit sur le temps** et se balance sur 2 temps, lent zoom arrière 1,10→1,00 | chaque passage sans voix, avec les 8 amis ; jamais pendant la voix |
@@ -89,7 +91,7 @@ Script V10 : copier `comptines/sous-la-mer/montage/render_chanson_v10.py` (+ `re
 |---|---|
 | sous-titres | `lignes.json` = [[début, fin, "ligne exacte des paroles"], …] tiré de `mots_v2.json` + `paroles.txt` (fin = min(fin, début suivant − 0,02)), puis `python sous_titres.py lignes.json chanson.ass "<Titre>" <CUT0>`. « Louloup » avec p à l'écran. Retirer les mots que Suno n'a pas chantés. |
 | Chanson + quiz (J4) | **référence sous la mer** : `chanson_j3.py` (images de la Chanson seule réutilisées jusqu'à la phrase du quiz, puis plans `N:`/`F:` + `natif_j3.py`), `quiz_j3.py` (écrans des Shorts en 16:9, Louloup en miroir en bas à gauche, compte 7 s, +4 dB sur le quiz), fondu 1 s + sous-titres par ffmpeg (`xfade`, `ass`). À changer : `QZ`, `INTRO`, `OUTRO`, `SONG_END`, `BED`, les plans de la phrase du quiz. |
-| Jeu « Qui se cache ? » (J6) | **référence sous la mer** : `jeu_j5.py` (rond de lumière + ombre + 3 choix + compte 5 s, fin avec les 8). Reprend `OMBRES` des Shorts ; changer `INTRO`, `OUTRO`. Son : `audio_mix.mix` puis loudnorm -16. |
+| Jeu « Qui se cache ? » (J6) | **référence sous la mer** : `jeu_j5.py` (rond de lumière + ombre + 3 choix + compte 5 s, fin avec les 8). Reprend `OMBRES` des Shorts ; changer `INTRO`, `OUTRO`. **Démarrage direct (règle 42)** : le plan `intro` montre déjà la 1re ombre et ses 3 images ; `INTRO` = seulement « C'est l'heure du jeu » + « Regarde bien l'ombre ». Son : `audio_mix.mix` puis loudnorm -16. |
 | `render_shorts_mer.py` (Shorts) | `QUIZ`, `QUIZ_HOOK`, `QUIZ_FIN`, `OMBRES`, `OMB_HOOK`, `OMB_FIN` (voir § Shorts). |
 | `audio_mix.py` | `LOULOUP_BED=<début>,<fin>` = 15 s de l'instrumental final (musique de fond, ≈ 0,22). |
 | `miniatures.py` | titres, personnages des cartes, couleurs (toutes différentes le même jour, vidéo longue comprise ; poses de Louloup toutes différentes). |

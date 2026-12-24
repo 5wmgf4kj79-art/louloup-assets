@@ -34,9 +34,7 @@ def build(games):
         tl.ev.append(('game', tl.t, i))
         tl.parle('accroche_short' if i == 0 else ('debut_maintenant', 'debut_encore', 'debut_yeux')[(i - 1) % 3])
         s0 = tl.t
-        for c in ['2_montre', '1_attente_coucou', '3_reflechit_pouce', '2_montre']: tl.clip(c)
-        tl.parle('indice_partout' if i % 2 == 0 else 'indice_secondes')
-        tl.clip('3_reflechit_pouce', 2, 70); ding = tl.t; tl.clip('3_reflechit_pouce', 70, 118)
+        ding = RL.recherche_courte(tl)          # 10 s (règle 42)
         tl.ev.append(('search', s0, ding, i)); tl.dings.append(ding / FPS)
         for k in range(1, 6): tl.ticks.append(ding / FPS - k)
         tl.parle('reponses')
