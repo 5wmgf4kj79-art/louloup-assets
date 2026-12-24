@@ -22,7 +22,6 @@ Légende : — / en cours / fini. Un thème « TERMINÉ » ne se refait jamais.
 4. Accepté par Ivan le 24 déc., pas encore fait : contrôle obligatoire avant livraison ; compteur de 2 essais (Kaggle et vidéos).
 
 ## Questions pour Ivan
-- Nouvel An (livré, pas encore publié) : refaire aussi avec le démarrage direct ? Ne rien toucher avant son oui.
 - Vidéos super-héros sans aucun chiffre dans YouTube Studio : sont-elles bien publiques ? (détail dans `louloup-videos/statistiques/`)
 - « Le défaut à traiter le jeudi » : aucune trace de cette règle ; demander à Ivan ce qu'il veut le jeudi.
 - Nouvel An (constaté à l'audit, rien n'a été touché) : `#quiseacache` à corriger en `#quisecache` dans le texte n° 11 au moment de le coller sur YouTube.

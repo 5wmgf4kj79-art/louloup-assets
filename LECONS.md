@@ -303,3 +303,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-24 : Ivan active le rappel mensuel des statistiques YouTube.
 - 2026-12-24 : premier relevé YouTube rapporté par Ivan (partiel), rangé et analysé dans `louloup-videos` ; test proposé pour les 3 différences de la montagne, en attente.
 - 2026-12-24 : Ivan : « faut que ça parte direct », raccourcir l'attente dans TOUTES les vidéos (règle 42). 3 différences : écran de titre retiré, 10 s au lieu de 25 pour les 3 premiers jeux et les Shorts ; 1re réponse vers 0:18 au lieu de 0:33 ; durée environ 18 min.
+- 2026-12-24 : Ivan garde les vidéos du Nouvel An telles quelles ; le démarrage direct commence avec la montagne.
