@@ -5,7 +5,9 @@ description: Lancer les animations Louloup sur Kaggle (GPU gratuit) via le robot
 
 # Animations sur Kaggle (via le robot GitHub)
 
-Kaggle = GPU T4 gratuit, **30 h par semaine, remis à zéro le samedi à 1 h**. Une comptine ≈ 3 h 30 (7 clips de Louloup ~20 min + 8 personnages ~13 min). Les lancements en arrière-plan peuvent attendre des heures en file : **lancer dès que les fichiers sont là**, ne pas attendre samedi.
+**Lis d'abord `REGLES.md`** (elle prime sur ce fichier).
+
+Kaggle = GPU T4 gratuit, **30 h par semaine, remis à zéro le samedi à 1 h**. Une comptine ≈ 7 h (vu à Noël et au Nouvel An : 4 h 38 pour 7 clips + 16 animations, puis environ 2 h 15 pour 8 danses) : tout mettre dans la même demande. Les lancements en arrière-plan peuvent attendre des heures en file : **lancer dès que les fichiers sont là**, ne pas attendre samedi.
 
 ## Quand lancer
 Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…`8_*.png` présents, et pas déjà de demande en cours ou finie pour ce thème (`runs/en_cours/`, `runs/fini/`).
@@ -27,10 +29,11 @@ Dans `comptines/<theme>/depot/` : `louloup.png` + les 8 personnages `1_*.png`…
 - Les 7 clips maîtres sont dans `notebooks/maitres/`.
 
 ## Si ça bloque
-- En file d'attente > 12 h : **relancer soi-même** la demande (workflow kaggle-lancer en workflow_dispatch avec run_file), pas besoin d'Ivan (8 déc.). Seulement si ça bloque encore : un seul message à Ivan (plan B : il ouvre le notebook sur kaggle.com et clique « Run All »).
+- En file d'attente > 12 h : **relancer soi-même** la demande (workflow kaggle-lancer en workflow_dispatch avec run_file).
+- **2 essais au plus** par demande, en attente ou en erreur : noter chaque essai et le message d'erreur exact dans `STATUT.md`. Après 2 échecs, arrêter et prévenir Ivan (règle 5) avec le message d'erreur. Une demande en erreur rangée dans `runs/fini/` n'est PAS finie : lire l'ETAT dans le titre de la release.
 - Erreur mémoire GPU : garder `--lowvram`, 640×368, cache_device cpu.
 - Fond néon / clip trop court : prompts 604/605 neutres, length 121.
 - ComfyUI tué par l'arrêt d'une cellule : le lancer avec `start_new_session=True`.
 
 ## Après
-Mettre à jour `STATUT.md` (lancé à …, fini à …, résultats dans `comptines/<theme>/anim/`). Vérifier quelques images de chaque clip (planche) avant le montage : bon personnage, boucle sans saut, fond vert propre pour Louloup.
+Mettre à jour `STATUT.md` (lancé à …, fini à …, résultats dans `comptines/<theme>/anim/`). Vérifier quelques images de chaque clip (planche) avant le montage : bon personnage, boucle sans saut, fond vert propre, et en pleine taille : visage entier, mains et pieds de la bonne couleur. Action ratée : la refaire une fois (`SEULEMENT`), sinon prendre sa danse (règle 21).

@@ -1,14 +1,16 @@
 ---
 name: kit-semaine
-description: Le lundi, préparer le kit de la prochaine comptine Louloup pour Ivan (paroles + style Suno, textes des images sur fond vert, texte de la voix off ElevenLabs, liste de ses tâches et des fichiers à déposer).
+description: Préparer le kit de la prochaine comptine Louloup pour Ivan (paroles + style Suno, textes des images sur fond vert, texte de la voix off ElevenLabs, liste de ses tâches et des fichiers à déposer).
 ---
 
-# Kit de la semaine (lundi)
+# Kit de la semaine
+
+**Lis d'abord `REGLES.md`** (elle prime sur ce fichier). Chaque kit est validé par Ivan (tenue + 8 amis, puis paroles et textes) avant qu'il ne génère quoi que ce soit.
 
 But : Ivan reçoit tout ce qu'il doit coller dans Suno, son outil d'images et ElevenLabs, et la liste exacte des fichiers à déposer avant samedi.
 
 ## 1. Choisir le thème
-- Prends le prochain thème de `THEMES.md` (celui annoncé à la fin de la voix off précédente : « La semaine prochaine, on … avec Loulou ! »). Garde toujours 2 thèmes d'avance dans `THEMES.md` ; ajoute-en si besoin (idées : sous la mer, banquise, pompier, chevalier, dinosaures, couleurs, famille…).
+- Prends le prochain thème de `THEMES.md` (celui annoncé à la fin de la voix off précédente : « La semaine prochaine, on … avec Loulou ! »). Garde toujours 2 thèmes d'avance dans `THEMES.md` ; ajoute-en si besoin (réserve dans `THEMES.md`).
 - Crée `comptines/<theme>/` avec `depot/` vide (fichier `.gitkeep`) et `kit.md`.
 
 ## 2. Paroles (inspiration : `comptines/sous-la-mer/paroles.txt`, à ne pas copier)
@@ -24,7 +26,6 @@ Structure ~2 min 20, en français simple pour 2-6 ans :
 - **Paroles créatives et originales, toujours enfantines** (Ivan, 12 déc.) : la chanson raconte une petite histoire, des images drôles ou étonnantes. Elle peut citer les personnages, mais jamais se contenter de les décrire. Exemple refusé : super-héros = « Loulou dans son costume rouge et or, avec le double L sur la poitrine » : juste une description, rien de créatif. Ne pas décrire le costume de Louloup non plus.
 - **Créativité (consignes d'Ivan, 6 et 12 déc.)** : jamais de description des vêtements ni des couleurs. Des paroles imaginatives qui collent au thème de la semaine. **Règles génériques pour tous les thèmes** : pas forcément de la magie, seulement si le thème s'y prête. Le refrain doit faire rêver, pas décrire Louloup. Relire et retravailler les paroles des kits faits d'avance avant de les donner à Ivan (règles du 12 déc. comprises : pas de « 3, 2, 1 » au début, pas de cris).
 - Style Suno : vérifier qu'il ne ressemble pas à celui de la semaine d'avant (ex. super-héros = synthwave → Noël = electro swing, pas electro-pop).
-- Cris : tranché le 12 déc., plus aucun cri nulle part (paroles, quiz, ombres).
 
 ## 3. Style Suno
 Une ligne, < 200 caractères, avec : **genre musical moderne et différent chaque semaine** (électro, pop-rock 2000, disco-funk, house, hip-hop orchestral…), jamais de style « comptine » (pas de « children's song », ukulélé, glockenspiel), + « catchy chorus, French lyrics, instrumental outro ». Voix : **toujours rappeler à Ivan de choisir la persona Suno « Voix de Louloup »** (en tête de la section Suno du kit ET dans la liste des tâches), sinon la voix change et il perd des crédits. Titre : « <Thème> avec Louloup ».
@@ -50,7 +51,7 @@ UN seul texte (une seule génération par semaine), modèle : `comptines/espace/
 - « Combien ? » : le compte « Un, deux, trois ! » dans une phrase à part (les numéros apparaissent sur ces mots) ;
 - « De quelle couleur ? » : seulement pour un personnage d'UNE couleur nette ; la bonne couleur (hex dans `theme.json`) = sa vraie couleur sur l'image d'Ivan, les 2 autres bien différentes ;
 - jamais une question qui renvoie à la chanson (« que fait la pieuvre dans la chanson ? ») : elle doit se comprendre seule en regardant l'écran.
-- Dans la chanson (Suno), mettre des mots en « ou / o » faciles à montrer (Loulou, glouglou…) et des passages « tout le monde danse » : au montage, Louloup y fait la fête avec les animaux.
+- Dans la chanson (Suno), mettre des mots en « ou / o » faciles à montrer (Loulou, bonjour, roule…) et des passages « tout le monde danse » : au montage, Louloup y fait la fête avec les animaux.
 Note dans `kit.md` la liste des 8 questions avec les 3 choix en images et la bonne réponse (servira au montage).
 
 ## 6. Liste des tâches d'Ivan (à mettre en tête du kit)
@@ -63,7 +64,10 @@ Note dans `kit.md` la liste des 8 questions avec les 3 choix en images et la bon
    - `decor_chanson.png` (+ `decor_quiz.png` et `decor_ombres.png` s'il les fait)
    - `1_<nom>.png` … `8_<nom>.png` dans l'ordre de la chanson (fond vert)
    (Plan B s'il préfère : `https://github.com/5wmgf4kj79-art/louloup-assets/upload/main/comptines/<theme>/depot`, mais personne ne surveille GitHub : c'est vu le samedi.)
-5. Dès que Louloup + les 8 personnages sont reçus, l'agent lance Kaggle ; dès que tout est là, il monte les 15 vidéos, puis **une seule notification** quand elles sont prêtes. Tout envoyer **avant samedi 13 h**.
+5. Dès que Louloup + les 8 personnages sont reçus, l'agent lance Kaggle ; dès que tout est là, il monte les 15 vidéos, puis **une seule notification** quand elles sont prêtes. Tout envoyer **avant samedi 13 h** ; Louloup + les 8 personnages **le mercredi soir** (Kaggle prend environ 7 h, plus le temps de refaire une animation ratée).
+
+## 6 bis. Images qui se détourent bien (audit du 24 déc.)
+Personnages à forme pleine et simple, visage sur une grande surface lisse, bras et pieds épais de la même couleur que le corps. Éviter : spirale ou trou au milieu du visage, objet fin ou transparent, mains blanches ou grises, fumée, objet tenu en main. « Nothing in his hands » pour Louloup.
 
 ## 7. Écrire aussi
 - `comptines/<theme>/theme.json` (modèle complet : `comptines/sous-la-mer/theme.json`) : theme, titre, dossier_pc, personnages (noms de fichiers sans extension), suivant, `tenue_en` (tenue de Louloup en anglais, avec « black glasses »), `actions` (une phrase anglaise par personnage = sa 1re ligne, sans parler du fond), **`extras` = la 2e action de chaque personnage** (règle d'Ivan : 2 actions par personnage, moins répétitif) : `"<n>_<nom>_b": ["<n>_<nom>", "<action 2 = le détail de sa 2e ligne>. Then it comes back to the exact same pose as the first frame."]` (modèle : `comptines/super-heros/theme.json`) **+ une danse par personnage** (Ivan, 19 déc. : tout le monde danse ensemble pendant la musique seule) : `"<n>_<nom>_danse": ["<n>_<nom>", "The <personnage> dances happily to the music: … in rhythm, waving its little arms. Then it comes back to the exact same pose as the first frame. It smiles and blinks."]` (modèle : `comptines/nouvel-an/theme.json`), `quiz` (8 × [question, [3 choix : couleurs hex | personnages | nombres], 'couleur'|'img'|'combien', personnage montré, index bonne réponse] — format Sous la mer, tranché le 12 déc. ; modèle : `comptines/sous-la-mer/theme.json`), `ombres_ordre`.
@@ -71,4 +75,4 @@ Note dans `kit.md` la liste des 8 questions avec les 3 choix en images et la bon
 - Mettre à jour `STATUT.md` (thème de la semaine, kit envoyé, fichiers attendus).
 
 ## 8. Envoyer
-Commit + push. Message à Ivan dans la conversation (**pas de notification** : la seule notification de la semaine, c'est « les 15 vidéos sont prêtes ») : « Le kit <thème> est prêt » + lien vers `comptines/<theme>/kit.md` sur GitHub. Le kit lui-même doit avoir chaque texte à coller dans son propre bloc de code, avec au-dessus le nom du champ où le coller.
+`python3 outils/regles/verifier_regles.py <theme>` doit donner 0 erreur. Commit + push. Message à Ivan dans la conversation (**pas de notification**) : « Le kit <thème> est prêt » + lien vers `comptines/<theme>/kit.md` sur GitHub. Le kit lui-même doit avoir chaque texte à coller dans son propre bloc de code, avec au-dessus le nom du champ où le coller.

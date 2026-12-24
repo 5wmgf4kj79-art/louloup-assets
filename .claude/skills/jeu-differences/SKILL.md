@@ -5,7 +5,7 @@ description: Monter les vidéos longues « Le jeu des 3 différences » (20 min,
 
 # Jeu des 3 différences (validé par Ivan le 4 déc. : « parfait les différences »)
 
-**Relis `LECONS.md` › « Jeu des 3 différences »**. Scripts : `outils/differences/` (`jeux.py` = fabrication + contrôle des jeux, `render_long.py` = vidéo, `miniature.py`). Éléments : `comptines/3-differences/` (décors, personnages, voix générique, musiques).
+**Lis d'abord `REGLES.md`** (elle prime sur ce fichier). Scripts : `outils/differences/` (`jeux.py` = fabrication + contrôle des jeux, `render_long.py` = vidéo, `miniature.py`). Éléments : `comptines/3-differences/` (décors, personnages, voix générique, musiques).
 
 ## Écran (maquette validée le 2 déc., ne pas changer sans maquette)
 Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506 cadre blanc côte à côte, Louloup **en tenue de la semaine** en bas à gauche (clips entiers vers l'avant, synchro labiale sur la voix générique, pouce levé au ding), compte à rebours au centre, 3 ronds qui se cochent à droite. Réponses : cercles rouges contour blanc sur les 2 images, un par un. **Intro courte** (Ivan : l'intro de la vidéo 1 était trop longue).
@@ -19,7 +19,7 @@ Fond en rayons, titre jaune « Trouve les 3 différences ! », 2 images 900×506
 - dans chaque monde, les jeux vont du plus facile (moins de personnages) au plus dur (`progression()`) ;
 - s'il reste une répétition : `python3 render_long.py reparer <dossier>` refait seulement les jeux en cause (même monde, même décor, de n personnages jusqu'à 3) puis remet la progression ;
 - `scenes_deja()` empêche de refaire une scène (même décor + mêmes personnages) des vidéos déjà faites.
-- (Vidéos 1 à 5 seulement, avant le 15 déc. : plusieurs mondes mélangés, ferme, vache et cheval… **c'est fini** : un seul monde, celui de la semaine.)
+- Un seul monde : celui de la semaine.
 
 ## Faire une vidéo
 ```bash
@@ -58,5 +58,5 @@ python3 render_short.py maquette <dossier> plan_video_03.json:0,plan_video_02.js
 python3 render_short.py video    <dossier> plan_video_03.json:0,plan_video_02.json:12 bleu    # -> short.mp4 (~2 min de rendu, ~12 Mo)
 ```
 - Contrôle : `jeux.controle` = [] pour les 2 jeux, planche (accroche, recherche, compte à 3, ding, 3 ronds de chaque jeu, fondu, fin), bouche de Louloup (3 phrases), `qc_saccades.py` (0 pic), -16,5 LUFS, 0 trou.
-- Miniatures : `DIFF_THEME=<theme> LOULOUP_CLIPS_HD=… python3 miniature_short.py <1|2> <sortie.jpg> <theme>` (réglages `SEMAINES` dans le script : 1er jeu de chaque Short) = titre « Trouve les 3 différences ! », les 2 images du 1er jeu en cartes inclinées, **Louloup qui fait le pouce en l'air** en bas (`3_reflechit_pouce` 72, et 85 en miroir pour le 2e) + gros « ? » rouge de l'autre côté. **Pas de loupe ni d'accessoire dessiné dans la main de Louloup** (Ivan, 5 déc. : « horrible »). Couleur de fond : bleu (Short 1) + orange (Short 2), différente de la miniature de la vidéo longue 3 différences sortie le même jour.
+- Miniatures : `DIFF_THEME=<theme> LOULOUP_CLIPS_HD=… python3 miniature_short.py <1|2> <sortie.jpg> <theme>` (réglages `SEMAINES` dans le script : 1er jeu de chaque Short) = titre « Trouve les 3 différences ! », les 2 images du 1er jeu en cartes inclinées, **Louloup qui fait le pouce en l'air** en bas (`3_reflechit_pouce` 72, et 85 en miroir pour le 2e) + gros « ? » rouge de l'autre côté. **Pas de loupe ni d'accessoire dessiné dans la main de Louloup** (Ivan, 5 déc. : « horrible »). Couleur de fond : bleu (Short 1) + orange (Short 2), différente de toutes les miniatures du même jour, vidéo longue comprise.
 - Musique : la chanson de la semaine sans la voix (~20 %). Voix off générique réutilisée chaque semaine (ne pas en redemander).

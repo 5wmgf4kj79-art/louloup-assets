@@ -1,6 +1,12 @@
-# Leçons apprises (mémoire de l'agent)
+# Historique des leçons (À NE PAS SUIVRE COMME RÈGLES)
 
-Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle » et « Dans l'espace » (répétition générale du 29 nov. au 1er déc. 2026). **Ces règles priment sur tes idées.** Ajoute les nouvelles en bas (Journal) et remonte les règles durables dans la bonne section.
+> **Ce fichier est l'histoire, pas les règles.** Les règles actives sont dans `REGLES.md`, les réglages dans `outils/TECHNIQUE.md`. Depuis le 24 déc. 2026, plusieurs lignes ci-dessous sont dépassées (cris, « 11 vidéos », défilé des 8, couleurs des miniatures, Louloup qui danse pendant la voix…). On garde tout pour savoir ce qu'Ivan a dit et quand. On ajoute seulement des lignes datées à la fin du Journal. Inutile de le lire en entier à chaque fois.
+
+---
+
+## Ancien texte (jusqu'au 24 déc. 2026)
+
+Tout ce qu'Ivan a validé ou refusé depuis « À la ferme », « Dans la jungle » et « Dans l'espace » (répétition générale du 29 nov. au 1er déc. 2026). 
 
 ## Ce qu'Ivan aime / déteste (général)
 - Il veut un travail soigné : « ne bâcle pas ». Vérifie toi-même avant d'envoyer.
@@ -290,3 +296,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-19 (production du samedi) : Nouvel An monté et livré 15/15. Appris : (1) la 2e demande Kaggle (8 `_danse`, sans Louloup) a mis ≈ 2 h 15 (QUEUED 15 min, puis chargement des modèles) : lancer les danses AVEC la 1re demande dès le kit (clé `extras`) ; (2) machine 2 CPU / 7 Go : jamais 3 rendus lourds (3 différences + aperçu chanson = processus tués) ; `render_short.py` découpe en 2 processus de 1,6 Go → `DIFF_K=1` quand un autre rendu tourne ; (3) `chanson_na.py` gardait les 3 canaux des alpha HD (vue numpy) = 4,9 Go → `np.ascontiguousarray` ; (4) `sync.seq3` (validée sur l'intro de Noël) bien meilleure que `seq2` sur toute la chanson (corrélation 0,6-0,9 contre 0,0-0,6) : utilisée partout, phrases longues coupées en 2 ; mesure « bouche qui bouge = voix » 95,1 % ; (5) plan de FÊTE : danseurs au fond posés à y ≥ 845 (sinon ils semblent debout sur la table du buffet), zoom arrière ancré en bas (pieds jamais coupés) ; (6) 3 différences Nouvel An : accessoire `chapeau_fete` (au lieu du bonnet de Noël), parties qui changent de couleur, éléments du décor ; refusés à l'œil : gâteau, pots, coussin, fleurs (rien ne se voit ou rectangle visible), ficelle du ballon (invisible), nœud de la trompette (recolorait la bouche → zone limitée), anneaux du lampion (recoloraient les yeux) ; (7) miniature du Short 3 diff. 2 en violet (la longue du même jour J5 est orange) ; (8) boule à facettes `_b` (halo cyan + visage effacé) non utilisée.
 - 2026-12-20 : Ivan ne voyait pas les 2 ZIP du Nouvel An : la production du samedi les avait envoyés dans SA conversation (tâche planifiée), pas celle où Ivan parle. Refaits (`zip_longues_shorts.py`) et renvoyés ici. Règle : si Ivan cherche ses ZIP, les refaire et les envoyer dans la conversation où il écrit, et lui dire où était l'envoi.
 - 2026-12-20 : Nouvel An : Ivan n'a rien programmé ; il demandait si tout était fini pour publier → revérifié, oui. Leçon : si une phrase d'Ivan est ambiguë (« c'est fait, c'est bon »), ne pas supposer, demander ou répondre aux deux sens.
+- 2026-12-24 : audit de l'agent demandé par Ivan, puis grand ménage. Il tranche 7 contradictions : (1) montagne le 7 janv., puis météo, cuisine, maison ; (2) Louloup ne danse jamais bouche fermée pendant la voix ; (3) action 2 ratée : refaite une fois, sinon sa danse ; (4) défaut après 2 essais : vidéo bloquée + une notification (quelle vidéo, quand, pourquoi), les autres livrées ; (5) compte à rebours : Louloup bouge toujours un peu, essai à montrer avant ; (6) aucun bruit enregistré, « La maison qui fait du bruit » devient « La maison rigolote » ; (7) miniatures d'un même jour toutes de couleurs différentes. Règles réunies dans `REGLES.md`.
