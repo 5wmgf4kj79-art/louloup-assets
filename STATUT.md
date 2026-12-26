@@ -8,7 +8,7 @@ Mise à jour : 24 déc. 2026. Détail des semaines passées : `historique/STATUT
 | super-heros | sam. 12 déc. | 17 → 23 déc. | prêt | complet | fini | ✅ TERMINÉ — ne rien refaire |
 | noel | sam. 19 déc. | 24 → 30 déc. | prêt | complet | fini | ✅ TERMINÉ — ne rien refaire |
 | nouvel-an | sam. 26 déc. | 31 déc. → 6 janv. | prêt | complet | fini | ✅ TERMINÉ — ne rien refaire (livré le 19 déc., `louloup-videos/nouvel-an/2_videos_pretes/`) |
-| montagne | sam. 2 janv. | 7 → 13 janv. | **prêt (24 déc.)** : `comptines/montagne/kit.md` (tenue, 8 amis et paroles validés par Ivan) | 0 reçu | — | — |
+| montagne | sam. 2 janv. | 7 → 13 janv. | **prêt (24 déc.)** : `comptines/montagne/kit.md` (tenue, 8 amis et paroles validés par Ivan) | 12 images reçues le 26 déc. (Louloup, 8 amis, 3 décors) ; **manque : chanson.mp3, voix_off.mp3** | lancé le 26 déc. (`runs/montagne_anim.json`, 7 clips + 24 animations) | — |
 | meteo | sam. 9 janv. | 14 → 20 janv. | à réécrire, après la montagne | 0 reçu | — | — |
 | cuisine | sam. 16 janv. | 21 → 27 janv. | à réécrire, après la météo | 0 reçu | — | — |
 | maison | sam. 23 janv. | 28 janv. → 3 févr. | à réécrire, après la cuisine | 0 reçu | — | — |

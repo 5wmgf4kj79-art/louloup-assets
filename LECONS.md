@@ -305,3 +305,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-24 : Ivan : « faut que ça parte direct », raccourcir l'attente dans TOUTES les vidéos (règle 42). 3 différences : écran de titre retiré, 10 s au lieu de 25 pour les 3 premiers jeux et les Shorts ; 1re réponse vers 0:18 au lieu de 0:33 ; durée environ 18 min.
 - 2026-12-24 : Ivan garde les vidéos du Nouvel An telles quelles ; le démarrage direct commence avec la montagne.
 - 2026-12-24 : Ivan enverra tout en une fois ; règle : tout reçu = production lancée tout de suite, sans attendre le samedi. Les 2 vidéos super-héros sans chiffres sont bien publiques : à revoir avec le relevé du 4 janv.
+- 2026-12-26 : montagne : 12 images reçues (Louloup, 8 amis, 3 décors), toutes bouches fermées du premier coup grâce aux nouveaux textes ; animations Kaggle lancées.

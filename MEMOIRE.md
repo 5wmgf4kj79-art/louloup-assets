@@ -5,7 +5,7 @@ Mise à jour : 24 déc. 2026.
 
 ## 1. OÙ J'EN SUIS
 - **Sous la mer, super-héros, Noël, Nouvel An : ✅ TERMINÉS, ne rien refaire.** Nouvel An : livré le 19 déc., à publier du jeu. 31 déc. au mer. 6 janv.
-- **Montagne** (production sam. 2 janv., publication 7 → 13 janv.) : tenue et 8 amis validés, **kit complet prêt** (24 déc.) ; j'attends ses fichiers : il envoie tout en une fois (vendredi ou samedi, au plus tard le 2 janv. 13 h) ; tout reçu = production lancée tout de suite (règle 2).
+- **Montagne** (production sam. 2 janv., publication 7 → 13 janv.) : tenue et 8 amis validés, **kit complet prêt** (24 déc.) ; 12 images reçues et bouches fermées vérifiées, animations Kaggle lancées le 26 déc. ; manquent la chanson et la voix off (au plus tard le 2 janv. 13 h) ; tout reçu = production lancée tout de suite (règle 2).
 - **Météo** (14 janv.), **cuisine** (21 janv.), **maison rigolote** (28 janv.) : kits à réécrire après la montagne ; rien reçu, rien généré.
 - **Audit du 24 déc.** : ménage des règles fait. Restent, acceptés par Ivan : contrôle obligatoire avant livraison, limite de 2 essais dans les scripts, essai « Louloup réfléchit en bougeant » à lui montrer.
 - **Production du samedi** : regarde d'abord si les fichiers sont là (`outils/regles/fichiers_prets.py`) ; sinon elle s'arrête tout de suite.
