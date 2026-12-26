@@ -159,7 +159,7 @@ def rebond(t, ph=0.0):
     if k < 0 or k + 1 >= len(BEATS): return 0.0
     u = (t - BEATS[k]) / (BEATS[k + 1] - BEATS[k]); return float(np.sin(np.pi * u))
 # places des danseurs autour de Louloup : (x centre, bas, hauteur) — rang du fond d'abord ; tous sur la neige
-PLACES = [(440, 792, 245), (1480, 792, 245), (150, 800, 240), (1770, 800, 240),      # rangs séparés : aucun visage caché
+PLACES = [(440, 792, 245), (1480, 792, 245), (180, 800, 235), (1740, 800, 235),      # rangs séparés : aucun visage caché
           (590, 1040, 270), (1330, 1040, 270), (250, 1050, 270), (1670, 1050, 270)]
 PLACES_AMIS = [(290, 742, 300), (735, 735, 300), (1185, 735, 300), (1630, 742, 300),
                (290, 1052, 325), (735, 1055, 325), (1185, 1055, 325), (1630, 1052, 325)]
@@ -180,7 +180,7 @@ def zoom_bas(img, z):
     return cv2.resize(img[y:y + h, x:x + w], (W, H), interpolation=cv2.INTER_LINEAR)
 def fete_plan(t, a, b, clip, st, v):
     lt = t - a; img = groupe(t, lt, PLACES, ORDRES[v], lambda im: lou_hd(clip, st + lt * 24, base=im))
-    u = smooth(lt / (b - a)); return zoom_bas(img, 1.07 - 0.07 * u if not v else 1.0 + 0.06 * u)
+    u = smooth(lt / (b - a)); return img if a == HEAD else zoom_bas(img, 1.05 - 0.05 * u if not v else 1.0 + 0.05 * u)   # 1er plan sans zoom : la tête ne passe pas sous le titre
 def amis_plan(t, a, b, v):
     lt = t - a; u = smooth(lt / (b - a)); return zoom_bas(groupe(t, lt, PLACES_AMIS, ORDRES[v]), 1.0 + 0.04 * u)
 def bravo(t, a, b):   # Louloup applaudit (clip entier), ses amis dansent autour, fondu au noir
