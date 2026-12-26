@@ -30,7 +30,9 @@ SEMAINES = {'sous-la-mer': SHORTS,
                      2: dict(SHORTS[2], jeu='plan_video_07.json:1', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))},
             'nouvel-an': {1: dict(SHORTS[1], jeu='plan_video_08.json:13', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
                           2: dict(SHORTS[2], jeu='plan_video_09.json:15', col=((175, 125, 235), (140, 90, 210)), deco='etoiles',   # violet : J5 = 3 différences longue en orange (ordre du 12 déc.)
-                              cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))}}
+                              cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))},
+            'montagne': {1: dict(SHORTS[1], jeu='plan_video_10.json:0', deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=840, q=(190, 1640)),
+                         2: dict(SHORTS[2], jeu='plan_video_11.json:4', col=((175, 125, 235), (140, 90, 210)), deco='etoiles', cy=(642, 1112), s=1.15, dy=135, x=240, q=(890, 1640))}}
 
 def lou(clip, i, miroir):
     cap = cv2.VideoCapture(HD + clip + '.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES, i); ok, f = cap.read()

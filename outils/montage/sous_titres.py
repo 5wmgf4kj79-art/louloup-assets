@@ -18,5 +18,5 @@ Style: T,Fredoka Light,54,&H003FD2FF,&H003FD2FF,&H006B3A1B,&H00000000,-1,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 ev = [f"Dialogue: 0,{ts(a)},{ts(b)},P,,0,0,0,,{t}" for a, b, t in L]
-ev.append(f"Dialogue: 0,{ts(L[0][0])},{ts(fin_titre)},T,,0,0,0,,{titre}")
+ev.append(f"Dialogue: 0,{ts(float(sys.argv[5]) if len(sys.argv) > 5 else L[0][0])},{ts(fin_titre)},T,,0,0,0,,{titre}")
 open(out, 'w').write(hdr + "\n".join(ev) + "\n")
