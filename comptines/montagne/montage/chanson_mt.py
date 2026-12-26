@@ -73,7 +73,7 @@ P = [(HEAD, 4.25, FETE(), None),                                    # titre par-
   (67.35, 69.15, ('C', '5_telecabine', 'danse'), None),
   (69.15, 71.62, ('C', '7_chalet', 'danse'), None),
   (71.62, 75.20, SY, 'L'),
-  (75.20, 77.20, ('C', '1_marmotte', 'danse'), None),
+  (75.20, 77.20, ('C', '1_marmotte', 'b'), None),            
   (77.20, 79.25, SY, 'M'),
   (79.25, 81.72, FETE(v=1), None),                                  # musique seule
   (81.72, 90.15, ('CC', '5_telecabine', 86.38), None),
@@ -93,7 +93,7 @@ else:
     P += [(CUT0, CUT0 + 4.09, FETE(), None), (CUT0 + 4.09, CUT0 + 8.18, FETE(v=1), None), (CUT0 + 8.18, DUR, ('BRAVO',), None)]
 T = [e[:3] for e in P]; R.T = T; R.FRAMING = {e[:3]: e[3] for e in P if e[3]}
 SEQS = {}
-RONDS = [(9.80, 10.30), (14.95, 15.50), (66.20, 67.05), (133.30, 133.98), (144.45, 145.02)]   # « Loulou » : bouche ronde tenue
+RONDS = [(9.80, 10.30), (14.95, 15.50), (66.30, 66.75), (133.30, 133.98), (144.45, 145.02)]   # « Loulou » : bouche ronde tenue
 for e in P:
     if e[2] == SY:
         rr = [r for r in RONDS if e[0] <= r[0] < e[1]]
@@ -165,6 +165,7 @@ PLACES_AMIS = [(290, 742, 300), (735, 735, 300), (1185, 735, 300), (1630, 742, 3
                (290, 1052, 325), (735, 1055, 325), (1185, 1055, 325), (1630, 1052, 325)]
 ORDRES = [['8_montagne', '7_chalet', '5_telecabine', '2_bouquetin', '1_marmotte', '3_renard', '6_chocolat_chaud', '4_luge'],
           ['3_renard', '6_chocolat_chaud', '1_marmotte', '4_luge', '8_montagne', '5_telecabine', '2_bouquetin', '7_chalet']]
+VOIX = {'1_marmotte': '1_marmotte_b'}     # pendant la voix : la marmotte rit dans sa danse -> on prend son action 2, bouche fermée (règle 40)
 def groupe(t, lt, places, amis, milieu=None):
     img = R.bg.astype(np.float32).copy(); o = sorted(range(8), key=lambda j: places[j][1])
     for g in (o[:4], None, o[4:]):
@@ -182,7 +183,7 @@ def fete_plan(t, a, b, clip, st, v):
     lt = t - a; img = groupe(t, lt, PLACES, ORDRES[v], lambda im: lou_hd(clip, st + lt * 24, base=im))
     u = smooth(lt / (b - a)); return img if a == HEAD else zoom_bas(img, 1.05 - 0.05 * u if not v else 1.0 + 0.05 * u)   # 1er plan sans zoom : la tête ne passe pas sous le titre
 def amis_plan(t, a, b, v):
-    lt = t - a; u = smooth(lt / (b - a)); return zoom_bas(groupe(t, lt, PLACES_AMIS, ORDRES[v]), 1.0 + 0.04 * u)
+    lt = t - a; u = smooth(lt / (b - a)); return zoom_bas(groupe(t, lt, PLACES_AMIS, [VOIX.get(n, n) for n in ORDRES[v]]), 1.0 + 0.04 * u)
 def bravo(t, a, b):   # Louloup applaudit (clip entier), ses amis dansent autour, fondu au noir
     lt = t - a; p = 2 + 116 * min(1, lt / (b - a))
     img = groupe(t, lt, PLACES, ORDRES[0], lambda im: lou_hd('4_applaudit_saute', p, base=im))

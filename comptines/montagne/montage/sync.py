@@ -48,14 +48,12 @@ def seq2(a, b, S0=14, S1=89, vmax=1.5, vmin=0.75):
 # pendant la voix (images 51-52, 63-64, 75-77 du clip) et restait ouverte dans les pauses.
 # seq3 = méthode V10 validée (Sous la mer, natif2) : vitesse qui change DOUCEMENT (accélération ≤ 1/8 d'image par image,
 # 0,75×-1,5×), toujours vers l'avant, images entières, cible avancée d'1 image, bouche ronde TENUE sur « Loulou »
-# (images rondes 78-87 de 5_chante Noël, vitesse jusqu'à 0,375× seulement là).
-# Ouverture de la bouche de 5_chante (Noël) notée à l'œil sur la planche des bouches (0 fermée … 1 grande ouverte) :
-OUV_CHANTE = np.zeros(121)
-for (i0, i1), o in {(14, 14): .8, (15, 21): .7, (22, 35): .95, (36, 38): .8, (39, 45): .95, (46, 49): .7, (50, 50): .5,
-                    (51, 52): .25, (53, 59): .7, (60, 60): .5, (61, 61): .4, (62, 62): .3, (63, 64): .12, (65, 73): .95,
-                    (74, 74): .6, (75, 77): .3, (78, 87): .6, (88, 88): .4, (89, 89): .3, (90, 90): .12}.items():
+# (images rondes 78-89 de 5_chante montagne, vitesse jusqu'à 0,375× seulement là).
+# Ouverture de la bouche de 5_chante notée à l'œil sur la planche des bouches (0 fermée … 1 grande ouverte) :
+OUV_CHANTE = np.zeros(121)     # MONTAGNE (26 déc.) : clip au bonnet, noté à l'œil sur la planche des bouches
+for (i0, i1), o in {(14, 14): 0.7, (15, 16): 0.9, (17, 18): 0.95, (19, 19): 0.7, (20, 20): 0.4, (21, 21): 0.5, (22, 24): 0.8, (25, 25): 0.6, (26, 26): 0.5, (27, 27): 0.35, (28, 28): 0.7, (29, 30): 0.85, (31, 33): 0.95, (34, 34): 0.8, (35, 35): 0.6, (36, 36): 0.4, (37, 37): 0.5, (38, 43): 0.95, (44, 45): 0.6, (46, 46): 0.7, (47, 48): 0.9, (49, 49): 0.7, (50, 50): 0.45, (51, 51): 0.35, (52, 52): 0.5, (53, 53): 0.7, (54, 57): 0.95, (58, 58): 0.6, (59, 59): 0.4, (60, 60): 0.3, (61, 61): 0.35, (62, 62): 0.4, (63, 63): 0.8, (64, 67): 0.95, (68, 68): 0.6, (69, 69): 0.35, (70, 70): 0.5, (71, 73): 0.95, (74, 74): 0.45, (75, 75): 0.35, (76, 76): 0.3, (77, 77): 0.35, (78, 78): 0.7, (79, 89): 0.65, (90, 90): 0.3}.items():
     OUV_CHANTE[i0:i1 + 1] = o
-ROND_CHANTE = set(range(78, 88))
+ROND_CHANTE = set(range(78, 90))
 
 def seq3(a, b, ronds=(), Q=8):
     """ronds = [(t0, t1)] : mots en « ou / o » (bouche ronde tenue). Renvoie (images, corrélation, vitesse moyenne)."""

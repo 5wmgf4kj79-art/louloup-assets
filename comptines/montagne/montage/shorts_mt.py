@@ -169,7 +169,7 @@ OPAIRS = [(0, 1), (2, 3), (4, 5), (6, 7)]
 def parle(a, b):
     """Règle d'or de la bouche (Ivan, 12 déc.) : 7_parle_ecoute seulement si la phrase tient dans sa zone bouche (≈ 0,7 s)."""
     return '7_parle_ecoute' if b - a <= 0.9 else '5_chante'
-import plan_lou; plan_lou.TALK['7_parle_ecoute'] = (33, 50)   # zone où la bouche de 7_parle_ecoute bouge sans se fermer
+import plan_lou; plan_lou.TALK['7_parle_ecoute'] = (33, 49)   # zone où la bouche de 7_parle_ecoute bouge sans se fermer
 
 def silhouette(im):
     a = np.asarray(im).copy(); al = a[..., 3].astype(np.float32)
