@@ -96,6 +96,49 @@ def chapeau_fete(im, u, v, w, pente=-12, couleur=(60, 150, 235, 255)):
     return _finish(im, L)
 DESSINS['chapeau_fete'] = chapeau_fete
 
+def bonnet_laine(im, u, v, w, pente=-6, couleur=(45, 105, 215, 255), bord=(255, 214, 64, 255)):
+    """Bonnet de laine à pompon (montagne, 26 déc.) : bleu, bord et pompon jaunes, bas centré en (u, v), largeur w."""
+    B = Image.new('RGBA', (1000, 900), (0, 0, 0, 0)); d = ImageDraw.Draw(B); lw = 20
+    d.pieslice((110, 200, 890, 1200), 180, 360, fill=couleur, outline=CONTOUR, width=lw)
+    for x in (300, 500, 700): d.arc((x - 60 - abs(500 - x) // 3, 260, x + 60 + abs(500 - x) // 3, 1100), 200, 340, fill=(30, 75, 165, 255), width=10)
+    d.rounded_rectangle((70, 640, 930, 820), 80, fill=bord, outline=CONTOUR, width=lw)
+    for x in range(170, 900, 95): d.line([(x, 665), (x, 795)], fill=(225, 170, 30, 255), width=12)
+    d.ellipse((390, 60, 610, 280), fill=bord, outline=CONTOUR, width=lw)
+    B = B.crop((40, 40, 960, 840)).rotate(pente, resample=Image.BICUBIC, expand=True)
+    L = _canvas(im); W, H = L.size; bw = int(w * W); bh = int(B.height * bw / B.width); B = B.resize((bw, bh), Image.LANCZOS)
+    L.alpha_composite(B, (int(u * W - bw / 2), max(0, int(v * H - bh * 0.90))))
+    return _finish(im, L)
+DESSINS['bonnet_laine'] = bonnet_laine
+
+def objet(rgb, box, nom):
+    """Dessine un objet en plus dans le décor (montagne, 26 déc.) : soleil, drapeau, montgolfiere, boules (sur un sapin)."""
+    im = Image.fromarray(rgb).convert('RGBA'); x0, y0, x1, y1 = box
+    L = Image.new('RGBA', ((x1 - x0) * SS, (y1 - y0) * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(L); w, h = L.size; m = min(w, h); lw = max(6, int(m * 0.02))
+    if nom == 'soleil':
+        cx, cy, R = w / 2, h / 2, m * 0.27
+        for k in range(12):
+            a = 2 * np.pi * k / 12; f = lambda r, da: (cx + r * np.cos(a + da), cy + r * np.sin(a + da))
+            d.polygon([f(R * 1.18, -0.14), f(R * 1.75, 0), f(R * 1.18, 0.14)], fill=(255, 170, 30, 255), outline=CONTOUR)
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(255, 214, 64, 255), outline=CONTOUR, width=lw)
+    elif nom == 'drapeau':
+        d.line([(w * 0.25, h * 0.98), (w * 0.25, h * 0.05)], fill=CONTOUR, width=int(m * 0.07)); d.line([(w * 0.25, h * 0.97), (w * 0.25, h * 0.06)], fill=(170, 110, 60, 255), width=int(m * 0.04))
+        P = [(w * 0.28, h * 0.08), (w * 0.95, h * 0.28), (w * 0.28, h * 0.50)]; d.polygon(P, fill=(232, 65, 60, 255)); d.line(P + [P[0]], fill=CONTOUR, width=lw, joint='curve')
+    elif nom == 'montgolfiere':
+        cx, R = w / 2, w * 0.42; cy = R + lw
+        d.polygon([(cx - R * 0.93, cy + R * 0.38), (cx + R * 0.93, cy + R * 0.38), (cx + R * 0.24, h * 0.80), (cx - R * 0.24, h * 0.80)], fill=(232, 65, 60, 255), outline=CONTOUR)
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(232, 65, 60, 255), outline=CONTOUR, width=lw)
+        d.polygon([(cx - R * 0.93, cy + R * 0.36), (cx + R * 0.93, cy + R * 0.36), (cx + R * 0.24, h * 0.79), (cx - R * 0.24, h * 0.79)], fill=(232, 65, 60, 255))
+        d.line([(cx - R * 0.93, cy + R * 0.38), (cx - R * 0.24, h * 0.80), (cx + R * 0.24, h * 0.80), (cx + R * 0.93, cy + R * 0.38)], fill=CONTOUR, width=lw)
+        d.ellipse((cx - R * 0.42, cy - R + lw, cx + R * 0.42, cy + R), fill=(255, 214, 64, 255)); d.polygon([(cx - R * 0.42, cy), (cx + R * 0.42, cy), (cx + R * 0.12, h * 0.79), (cx - R * 0.12, h * 0.79)], fill=(255, 214, 64, 255))
+        for s_ in (-1, 1): d.line([(cx + s_ * R * 0.2, h * 0.80), (cx + s_ * R * 0.2, h * 0.88)], fill=CONTOUR, width=lw)
+        d.rounded_rectangle((cx - R * 0.3, h * 0.87, cx + R * 0.3, h * 0.99), 14, fill=(170, 110, 60, 255), outline=CONTOUR, width=lw)
+    elif nom == 'boules':
+        R = w * 0.085
+        for (u, v), c in zip([(0.50, 0.10), (0.36, 0.33), (0.64, 0.40), (0.30, 0.62), (0.52, 0.68), (0.74, 0.76)], [(232, 65, 60), (255, 214, 64), (60, 150, 235), (240, 110, 200), (255, 214, 64), (232, 65, 60)]):
+            x, y = u * w, v * h; d.ellipse((x - R, y - R, x + R, y + R), fill=c + (255,), outline=CONTOUR, width=lw); d.ellipse((x - R * .5, y - R * .6, x, y - R * .15), fill=(255, 255, 255, 190))
+    im.alpha_composite(L.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
+    return np.asarray(im.convert('RGB'))
+
 def ajoute(im, det):
     """det = (nom, paramètres) -> image du personnage avec le détail. Paramètre `pad` (fraction de la hauteur) :
     marge transparente ajoutée en haut quand le détail dépasse (bonnet) ; l'image rendue est alors (1 + pad) fois plus haute."""

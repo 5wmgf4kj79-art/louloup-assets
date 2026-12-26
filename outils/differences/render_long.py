@@ -15,7 +15,7 @@ R = '/home/user/louloup-assets/'
 THEME = os.environ.get('DIFF_THEME', 'sous-la-mer')
 CLIPS = R + f'comptines/{THEME}/anim/louloup/'
 # clip où Louloup parle + images où sa bouche bouge. Noël : 7_parle_ecoute a la bouche fermée au milieu (51-63) -> 5_chante 14-88
-PARLE = {'noel': ('5_chante', 14, 88), 'nouvel-an': ('5_chante', 14, 88)}.get(THEME, ('7_parle_ecoute', 33, 90))
+PARLE = {'noel': ('5_chante', 14, 88), 'nouvel-an': ('5_chante', 14, 88), 'montagne': ('5_chante', 14, 88)}.get(THEME, ('7_parle_ecoute', 33, 90))
 VOIX = R + 'comptines/3-differences/voix/voix_off.mp3'
 PHR = json.load(open(R + 'comptines/3-differences/voix/phrases.json'))
 MUS = R + 'comptines/3-differences/musiques/'
@@ -46,7 +46,7 @@ def make_plan(seed, ordre=ORDRE, sauf=None, essais=40):
     rng = random.Random(seed); games = []; deja = scenes_deja(sauf); c = rng.randrange(len(COMBOS)); vus = Counter(); sortes = Counter()
     def un_jeu(monde, decs, j, k, nf, interdits=(), tours=400):
         n = nf[0] if nf else (4 if j < 2 else (5 if j < k - 2 else 5 + (monde in ('sous-la-mer', 'espace'))))
-        for nn in (n, n - 1, n - 2):
+        for nn in [x for x in (n, n - 1, n - 2) if x >= 3]:
             crea = jeux.MONDES[monde].get('creatif')        # différences créatives (15 déc.) : pas de combinaison imposée
             for types in ((None,) if crea else (COMBOS[c % len(COMBOS)], None)):
                 try: return jeux.make_game(monde, rng, n=nn, decor=decs[j % len(decs)], types=types, deja=deja, interdits=interdits,

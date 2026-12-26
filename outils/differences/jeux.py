@@ -37,10 +37,15 @@ MONDES = {
     'nouvel-an': dict(decors=['decor_chanson.png', 'decor_quiz.png', 'decor_ombres.png'], flottant=False, sol=(665, 885), volants=['ballon'],
                       ymin=60, ymax=885, k=0.9, creatif=True,
                       pas_retourne=['ballon', 'boule_a_facettes', 'chapeau', 'feu_d_artifice', 'horloge', 'lampion', 'serpentin', 'trompette']),
+    # La montagne (26 déc.) : neige de jour / forêt / nuit de lune ; renard et bouquetin presque de face -> jamais retourné
+    'montagne': dict(decors=['decor_chanson.png', 'decor_quiz.png', 'decor_ombres.png'], flottant=False, sol=(610, 885), volants=[],
+                     ymin=60, ymax=885, kn={3: 0.9, 4: 0.82, 5: 0.74, 6: 0.72},   # 8 amis tous posés : plus petits quand ils sont nombreux
+                     creatif=True,
+                     pas_retourne=['marmotte', 'bouquetin', 'renard', 'luge', 'telecabine', 'chocolat_chaud', 'chalet', 'montagne']),
 }
 # amis de l'écran titre / de fin : 2 par monde de la vidéo (rangée 1 = le 1er de chaque monde, rangée 2 = le 2e)
 AMIS = {'sous-la-mer': ('poisson_clown', 'pieuvre'), 'dans-la-jungle': ('singe', 'perroquet'), 'a-la-ferme': ('cochon', 'poule'),
-        'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion'), 'noel': ('bonhomme_de_neige', 'cadeau'), 'nouvel-an': ('lampion', 'ballon')}
+        'espace': ('fusee', 'alien'), 'super-heros': ('guepard', 'lion'), 'noel': ('bonhomme_de_neige', 'cadeau'), 'nouvel-an': ('lampion', 'ballon'), 'montagne': ('marmotte', 'renard')}
 def amis(mondes):
     """8 amis (monde, nom) pour l'écran de début / de fin. Règle d'Ivan (15 déc.) : vidéo d'un seul monde (celui de la
     semaine) -> ses 8 personnages, jamais ceux des autres semaines. Ancien mode (plusieurs mondes) : 2 par monde."""
@@ -60,7 +65,25 @@ FAMILLE = {'cache': 'presence', 'ajout': 'presence', 'remplace': 'presence', 'co
 # différences », ex. 3 boules de Noël sur le sapin ; jamais 2 fois la même différence dans une vidéo de 20 min)
 import accessoires as ACC
 # détails dessinés sur un personnage : (dessin, réglages en fraction de l'image du personnage) — placés à l'œil sur une planche
-DETAILS = {'noel': {
+DETAILS = {'montagne': {
+    'bouquetin': [('lunettes', dict(yeux=[(0.47, 0.3), (0.71, 0.29)], r=0.09)), ('moustache', dict(u=0.635, v=0.375, w=0.3)),
+        ('noeud', dict(u=0.6, v=0.54, w=0.36))],
+    'chalet': [('lunettes', dict(yeux=[(0.371, 0.484), (0.629, 0.484)], r=0.08)), ('moustache', dict(u=0.5, v=0.565, w=0.26)),
+        ('noeud', dict(u=0.5, v=0.7, w=0.28))],
+    'chocolat_chaud': [('lunettes', dict(yeux=[(0.302, 0.475), (0.569, 0.475)], r=0.085)), ('moustache', dict(u=0.435, v=0.555, w=0.24)),
+        ('noeud', dict(u=0.435, v=0.72, w=0.3))],
+    'luge': [('lunettes', dict(yeux=[(0.4, 0.31), (0.62, 0.31)], r=0.085)), ('moustache', dict(u=0.51, v=0.375, w=0.28)),
+        ('noeud', dict(u=0.53, v=0.52, w=0.4, couleur=(45, 105, 215, 255))), ('bonnet_laine', dict(u=0.52, v=0.06, w=0.62, pad=0.25))],
+    'marmotte': [('lunettes', dict(yeux=[(0.4, 0.222), (0.66, 0.222)], r=0.09)), ('moustache', dict(u=0.535, v=0.3, w=0.3)),
+        ('noeud', dict(u=0.53, v=0.47, w=0.38)), ('bonnet_laine', dict(u=0.54, v=0.085, w=0.52, pad=0.25))],
+    'montagne': [('lunettes', dict(yeux=[(0.385, 0.45), (0.62, 0.45)], r=0.075)), ('moustache', dict(u=0.5, v=0.525, w=0.26)),
+        ('noeud', dict(u=0.5, v=0.68, w=0.3)), ('bonnet_laine', dict(u=0.5, v=0.12, w=0.36, pad=0.25))],
+    'renard': [('lunettes', dict(yeux=[(0.5, 0.27), (0.715, 0.265)], r=0.085)), ('moustache', dict(u=0.665, v=0.35, w=0.28)),
+        ('noeud', dict(u=0.63, v=0.485, w=0.36))],
+    'telecabine': [('lunettes', dict(yeux=[(0.43, 0.55), (0.69, 0.55)], r=0.08)), ('moustache', dict(u=0.56, v=0.625, w=0.26)),
+        ('noeud', dict(u=0.56, v=0.75, w=0.3)), ('bonnet_laine', dict(u=0.48, v=0.05, w=0.44, pad=0.25))],
+},
+'noel': {
     'baguette': [('lunettes', dict(yeux=[(0.37, 0.205), (0.62, 0.205)], r=0.095)), ('moustache', dict(u=0.48, v=0.245, w=0.36)),
                  ('noeud', dict(u=0.47, v=0.62, w=0.45))],
     'balai': [('lunettes', dict(yeux=[(0.29, 0.33), (0.51, 0.33)], r=0.13)), ('bonnet', dict(u=0.235, v=0.05, w=0.6, pente=-10, pad=0.14))],
@@ -97,7 +120,23 @@ DETAILS = {'noel': {
 FAM_CAP = {'presence': 24, 'couleur': 14, 'taille': 8, 'orientation': 8, 'position': 6, 'detail': 19, 'decor': 11}
 DETAIL_MAX = {'lunettes': 5, 'moustache': 5}      # un même dessin au plus 4 fois par vidéo (variété)
 # une PARTIE du personnage change de couleur : (partie, règle du masque, (opération, valeurs), touche le bord de la silhouette)
-PARTIES = {'noel': {
+PARTIES = {'montagne': {      # réglé à l'œil le 26 déc.
+    'marmotte': [('pelage', dict(h=(10, 45), smin=0.18), ('teinte', [180, 230]), True),
+                 ('ventre', dict(h=(20, 45), smin=0.15, smax=0.5, vmin=0.75, box=(0.2, 0.42, 0.85, 0.92)), ('colorise', [330, 200], 0.45), False)],
+    'bouquetin': [('cornes', dict(h=(5, 45), smin=0.25, vmax=0.75, box=(0, 0, 1, 0.215)), ('colorise', [350, 260], 0.7), True)],
+    'renard': [('pelage', dict(h=(10, 38), smin=0.55), ('teinte', [190, 250, 110]), True),
+               ('pattes', dict(h=(0, 360), smin=0.0, vmax=0.36, box=(0.2, 0.52, 1, 1)), ('colorise', [215, 350], 0.8), True)],
+    'luge': [('corps', dict(h=(340, 18), smin=0.35, vmin=0.4), ('teinte', [120, 280, 40]), True)],
+    'telecabine': [('corps', dict(h=(28, 62), smin=0.45), ('teinte', [280, 70, 220]), True),
+                   ('vitre', dict(h=(170, 205), smin=0.2, vmin=0.6), ('teinte', [140, 270]), False)],
+    'chocolat_chaud': [('tasse', dict(h=(265, 310), smin=0.25), ('teinte', [170, 270, 230]), True),
+                       ('guimauve', dict(h=(0, 360), smin=0.0, smax=0.22, vmin=0.62, box=(0.35, 0, 0.66, 0.21)), ('colorise', [335], 0.5), True)],
+    'chalet': [('bois', dict(h=(8, 45), smin=0.35, vmin=0.25), ('teinte', [190, 250]), True),
+               ('neige', dict(h=(0, 360), smin=0.0, smax=0.22, vmin=0.62, box=(0, 0, 1, 0.42)), ('colorise', [335, 45], 0.5), True)],
+    'montagne': [('corps', dict(h=(190, 235), smin=0.12, vmax=0.8), ('colorise', [130, 25], 0.55), True),
+                 ('neige', dict(h=(0, 360), smin=0.0, smax=0.22, vmin=0.7, box=(0.2, 0, 0.8, 0.34)), ('colorise', [335, 45], 0.5), True)],
+},
+'noel': {
     'baguette': [('etoile', dict(h=(35, 65), smin=0.35), ('teinte', [150, 270]), True),
                  ('manche', dict(h=(8, 42), smin=0.3, vmax=0.75, box=(0, 0.45, 1, 1)), ('teinte', [180, 120]), True)],
     'balai': [('noeud', dict(h=(340, 15), smin=0.45), ('teinte', [220, 120]), False),
@@ -125,7 +164,23 @@ PARTIES = {'noel': {
     'serpentin': [('bandes_roses', dict(h=(320, 360), smin=0.15), ('teinte', [120, 200]), False)],
 }}
 # un élément du DÉCOR change : (nom, boîte dans la scène 1600x900, règle du masque, opération). Même nom = même différence.
-DECOR_EL = {'noel': {
+_VERT = dict(h=(70, 200), smin=0.10, vmax=0.72)
+DECOR_EL = {'montagne': {      # réglé à l'œil le 26 déc.
+    'decor_chanson.png': [
+        ('grand_sapin', (20, 130, 315, 655), dict(_VERT, poly=[(171, 135), (215, 300), (255, 430), (300, 560), (315, 645), (15, 650), (40, 560), (85, 420), (125, 290)]), ('colorise', 335, 0.55)),
+        ('grand_sapin_droite', (1310, 145, 1580, 620), dict(_VERT, poly=[(1437, 150), (1480, 290), (1530, 420), (1580, 560), (1575, 615), (1310, 615), (1320, 560), (1360, 420), (1395, 290)]), ('colorise', 25, 0.65)),
+        ('drapeau', (1090, 70, 1240, 215), None, ('objet', 'drapeau')),
+        ('soleil', (690, 25, 890, 225), None, ('objet', 'soleil'))],
+    'decor_quiz.png': [
+        ('sapin_foret', (345, 65, 560, 565), dict(_VERT, poly=[(440, 65), (470, 180), (510, 320), (545, 450), (560, 560), (345, 560), (355, 450), (385, 320), (412, 180)]), ('colorise', 280, 0.5)),
+        ('boules_du_sapin', (1070, 200, 1290, 560), None, ('objet', 'boules')),
+        ('montgolfiere', (700, 40, 900, 300), None, ('objet', 'montgolfiere'))],
+    'decor_ombres.png': [
+        ('lune', (950, 95, 1075, 225), dict(h=(0, 360), smin=0.0, smax=0.35, vmin=0.6), ('colorise', 25, 0.7)),
+        ('sapin_de_nuit', (335, 120, 590, 565), dict(h=(170, 260), smin=0.2, vmax=0.62, poly=[(451, 125), (478, 240), (515, 350), (555, 460), (590, 560), (335, 560), (345, 460), (385, 350), (425, 240)]), ('colorise', 330, 0.6)),
+        ('etoiles', (560, 40, 900, 230), None, ('etoiles', 3))],
+},
+'noel': {
     'decor_chanson.png': [
         ('feu', (345, 555, 482, 662), dict(h=(8, 62), smin=0.45, vmin=0.86), ('teinte', 190)),
         ('fauteuil', (60, 560, 345, 845), dict(h=(5, 45), smin=0.25, vmin=0.12, poly=[(80, 600), (130, 568), (215, 575), (255, 600), (262, 672), (318, 680), (340, 712), (300, 760), (240, 790), (205, 835), (150, 840), (110, 800), (88, 740)]), ('teinte', 200)),
@@ -282,6 +337,9 @@ _pm = {}; _im = {}; _dm = {}
 def part_spec(monde, name, part):
     return next(x for x in PARTIES[monde][name] if x[0] == part)
 
+def sat_part(monde, name, part):
+    op = part_spec(monde, name, part)[2]; return op[2] if len(op) > 2 else 0.8
+
 def part_mask(monde, name, part):
     k = (monde, name, part)
     if k not in _pm:
@@ -303,7 +361,7 @@ def img_mod(monde, it):
         im = perso(monde)[name]['img']; pad = 0
         if part:
             a = np.asarray(im); m = part_mask(monde, name, part[0]); op = part_spec(monde, name, part[0])[2][0]
-            rgb = ACC.teinte(a[..., :3], m, part[1]) if op == 'teinte' else ACC.colorise(a[..., :3], m, part[1], 0.8, vmin=0.45)
+            rgb = ACC.teinte(a[..., :3], m, part[1]) if op == 'teinte' else ACC.colorise(a[..., :3], m, part[1], sat_part(monde, name, part[0]), vmin=0.45 if sat_part(monde, name, part[0]) > 0.6 else 0.0)
             im = Image.fromarray(np.dstack([rgb, a[..., 3]]), 'RGBA')
         if det:
             spec = detail_spec(monde, name, det); pad = spec[1].get('pad', 0); im = ACC.ajoute(im, spec)
@@ -316,6 +374,7 @@ def decor_mod(monde, dec, el):
     if k not in _dm:
         base = decor_arr(monde, dec); nom, box, rule, op = next(x for x in DECOR_EL[monde][dec] if x[0] == el)
         if op[0] == 'etoiles': out = ACC.etoiles(base, box, op[1])
+        elif op[0] == 'objet': out = ACC.objet(base, box, op[1])
         else:
             r = dict(rule); m = ACC.masque_teinte(base, None, box=box, **r)
             out = ACC.teinte(base, m, op[1]) if op[0] == 'teinte' else ACC.colorise(base, m, op[1], op[2])
@@ -337,12 +396,12 @@ def box_item(P, it, monde=None):
 
 def part_val(monde, dec, P, it, part, fonds=None):
     """Valeur (décalage de teinte / teinte imposée) la plus visible pour cette partie ; None si rien ne se voit bien."""
-    spec = part_spec(monde, it['name'], part); op, vals = spec[2]; bord = spec[3]
+    spec = part_spec(monde, it['name'], part); op, vals = spec[2][:2]; bord = spec[3]
     if not bord: return vals[0]
     fonds = fonds or fond_autour(monde, dec, P, it); m = part_mask(monde, it['name'], part) > 0.5
     a = np.asarray(P[it['name']]['img'])
     for v in vals:
-        rgb = ACC.teinte(a[..., :3], m.astype(np.float32), v) if op == 'teinte' else ACC.colorise(a[..., :3], m.astype(np.float32), v, 0.8, vmin=0.45)
+        rgb = ACC.teinte(a[..., :3], m.astype(np.float32), v) if op == 'teinte' else ACC.colorise(a[..., :3], m.astype(np.float32), v, sat_part(monde, it['name'], part), vmin=0.45 if sat_part(monde, it['name'], part) > 0.6 else 0.0)
         px = to_lab(rgb)[m]
         if len(px) < 50: return None
         px = px[np.random.default_rng(0).choice(len(px), min(4000, len(px)), replace=False)]
@@ -429,7 +488,7 @@ def make_game(monde, rng, n=5, difficile=False, decor=None, types=None, deja=(),
         rempl = names[n + 1] if len(names) > n + 1 else None
         dec = decor or rng.choice(cfg['decors'])
         if (monde, dec, frozenset(pick + ([extra] if extra else []))) in deja: continue
-        area = {3: 115000, 4: 102000, 5: 84000, 6: 70000}[n] * cfg.get('k', 1.0)
+        area = {3: 115000, 4: 102000, 5: 84000, 6: 70000}[n] * (cfg['kn'][n] if 'kn' in cfg else cfg.get('k', 1.0))
         items, boxes = [], []
         reserve = []                   # mode créatif : 2 fois sur 3, on garde libre un élément du décor pas encore utilisé
         if cfg.get('creatif') and rng.random() < 0.67:
