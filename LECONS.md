@@ -306,3 +306,4 @@ Les comptines démarrent le jeudi (espace : 3 → 9 déc.).
 - 2026-12-24 : Ivan garde les vidéos du Nouvel An telles quelles ; le démarrage direct commence avec la montagne.
 - 2026-12-24 : Ivan enverra tout en une fois ; règle : tout reçu = production lancée tout de suite, sans attendre le samedi. Les 2 vidéos super-héros sans chiffres sont bien publiques : à revoir avec le relevé du 4 janv.
 - 2026-12-26 : montagne : 12 images reçues (Louloup, 8 amis, 3 décors), toutes bouches fermées du premier coup grâce aux nouveaux textes ; animations Kaggle lancées.
+- 2026-12-26 : montagne : chanson et voix off reçues et vérifiées (paroles complètes, voix de 4,3 s à 145,8 s, 25 s de musique seule à la fin) ; production EN COURS. Au montage : couper environ 2 s du début (règle 42).
